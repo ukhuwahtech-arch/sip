@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * src/app/globals.css
+ * Neumorphic Theme & Global Styles
+ */
+
+:root {
+  /* Colors */
+  --neu-bg-base: #e6e9ef;
+  --neu-text-primary: #2d3436;
+  --neu-text-secondary: #636e72;
+  --neu-text-inverse: #ffffff;
+
+  /* Surface Colors */
+  --neu-surface-flat: #e6e9ef;
+  --neu-surface-emboss: #e6e9ef;
+  --neu-surface-deboss: #d8dde8;
+
+  /* Shadow Colors */
+  --neu-shadow-light: rgba(255, 255, 255, 0.9);
+  --neu-shadow-dark: rgba(163, 177, 198, 0.5);
+
+  /* Border Radius */
+  --neu-border-radius-sm: 0.25rem;
+  --neu-border-radius-md: 0.5rem;
+  --neu-border-radius-lg: 1rem;
+  --neu-border-radius-xl: 1.5rem;
+
+  /* Typography */
+  --neu-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --neu-font-weight-normal: 400;
+  --neu-font-weight-medium: 500;
+  --neu-font-weight-bold: 700;
+  
+  --neu-text-base: 0.9375rem;
+  --neu-text-lg: 1.0625rem;
+  --neu-text-xl: 1.125rem;
+  --neu-text-2xl: 1.25rem;
+
+  /* Spacing */
+  --neu-space-1: 0.25rem;
+  --neu-space-2: 0.5rem;
+  --neu-space-3: 0.75rem;
+  --neu-space-4: 1rem;
+  --neu-space-6: 1.5rem;
+  --neu-space-8: 2rem;
+
+  /* Container widths */
+  --neu-container-sm: 30ch;
+  --neu-container-md: 45ch;
+  --neu-container-lg: 70ch;
+
+  /* Shadow Systems */
+  --neu-shadow-convex: 8px 8px 16px var(--neu-shadow-dark), 
+                       -8px -8px 16px var(--neu-shadow-light);
+  
+  --neu-shadow-concave: inset 6px 6px 12px var(--neu-shadow-dark), 
+                        inset -6px -6px 12px var(--neu-shadow-light);
+
+  --neu-shadow-hover-convex: 10px 10px 20px var(--neu-shadow-dark), 
+                             -10px -10px 20px var(--neu-shadow-light);
+  
+  --neu-shadow-pressed-concave: inset 3px 3px 6px var(--neu-shadow-dark), 
+                                inset -3px -3px 6px var(--neu-shadow-light);
+
+  --neu-section-divider: 1px solid rgba(0, 0, 0, 0.05);
+
+  /* Button Backgrounds (Gradients) */
+  --neu-button-primary-bg: linear-gradient(135deg, #6b7280 0%, #4a5568 100%);
+  --neu-button-secondary-bg: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  --neu-button-danger-bg: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--neu-font-family);
+    font-size: var(--neu-text-base);
+    font-weight: var(--neu-font-weight-normal);
+    line-height: 1.5;
+    color: var(--neu-text-primary);
+    background-color: var(--neu-bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--neu-font-weight-bold);
+    line-height: 1.2;
+    color: var(--neu-text-primary);
+    margin-bottom: var(--neu-space-4);
+  }
+
+  h1 { font-size: var(--neu-text-2xl); }
+  h2 { font-size: var(--neu-text-xl); }
+  h3 { font-size: var(--neu-text-lg); }
+  h4 { font-size: var(--neu-text-base); }
+
+  p {
+    margin-bottom: var(--neu-space-4);
+  }
+}
+
+@layer components {
+  /* --- Basic Building Blocks --- */
+
+  .neu-flat {
+    background-color: var(--neu-surface-flat);
+  }
+
+  .neu-emboss {
+    background-color: var(--neu-surface-emboss);
+    box-shadow: var(--neu-shadow-convex);
+  }
+
+  .neu-deboss {
+    background-color: var(--neu-surface-deboss);
+    box-shadow: var(--neu-shadow-concave);
+  }
+
+  /* --- Layout & Containers --- */
+
+  .neu-card {
+    background-color: var(--neu-surface-flat);
+    border-radius: var(--neu-border-radius-lg);
+    padding: var(--neu-space-6);
+    box-shadow: var(--neu-shadow-convex);
+  }
+
+  .neu-section {
+    padding: var(--neu-space-6) 0;
+    border-bottom: var(--neu-section-divider);
+  }
+
+  .neu-container {
+    max-width: var(--neu-container-md);
+    margin: 0 auto;
+    padding: var(--neu-space-4);
+  }
+
+  .neu-container-sm {
+    max-width: var(--neu-container-sm);
+    margin: 0 auto;
+    padding: var(--neu-space-4);
+  }
+
+  .neu-container-lg {
+    max-width: var(--neu-container-lg);
+    margin: 0 auto;
+    padding: var(--neu-space-6);
+  }
+
+  /* --- Interactive Elements --- */
+
+  .neu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--neu-space-3) var(--neu-space-6);
+    border: none;
+    border-radius: var(--neu-border-radius-md);
+    cursor: pointer;
+    font-weight: var(--neu-font-weight-medium);
+    transition: all 0.2s ease;
+    min-height: 44px;
+    font-family: inherit;
+  }
+
+  .neu-button-primary {
+    background: var(--neu-button-primary-bg);
+    color: white;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .neu-button-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--neu-shadow-hover-convex);
+  }
+
+  .neu-button-secondary {
+    background: var(--neu-surface-flat);
+    color: var(--neu-text-primary);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1), -2px -2px 5px rgba(255, 255, 255, 0.9);
+  }
+
+  .neu-button-secondary:hover:not(:disabled) {
+    box-shadow: var(--neu-shadow-hover-convex);
+  }
+
+  .neu-button-danger {
+    background: var(--neu-button-danger-bg);
+    color: white;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .neu-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .neu-button-pressed {
+    box-shadow: var(--neu-shadow-pressed-concave);
+    transform: translateY(1px);
+  }
+
+  /* --- Form Elements --- */
+
+  .neu-input {
+    width: 100%;
+    padding: var(--neu-space-3) var(--neu-space-4);
+    border: none;
+    border-radius: var(--neu-border-radius-md);
+    background: var(--neu-surface-flat);
+    box-shadow: var(--neu-shadow-concave);
+    font-size: var(--neu-text-base);
+    color: var(--neu-text-primary);
+    transition: box-shadow 0.2s ease;
+    outline: none;
+  }
+
+  .neu-input::placeholder {
+    color: var(--neu-text-secondary);
+  }
+
+  .neu-input:focus {
+    box-shadow: var(--neu-shadow-concave), 0 0 0 2px var(--neu-shadow-light);
+  }
+
+  .neu-input:disabled {
+    background: var(--neu-surface-deboss);
+    color: var(--neu-text-secondary);
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --neu-container-sm: 24ch;
+    --neu-container-md: 35ch;
+    --neu-container-lg: 55ch;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}

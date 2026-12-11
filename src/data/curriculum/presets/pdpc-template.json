@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "erph-combined-pdpc-templates",
+  "placeholders": {
+    "[op]": "Frasa kata kerja Objektif Pembelajaran (contoh: 'menyelesaikan masalah melibatkan wang')",
+    "[OP]": "Objektif Pembelajaran / Standard Pembelajaran",
+    "[tajuk]": "Tajuk atau aktiviti pelajaran",
+    "[bahan]": "Bahan rujukan (contoh: BT/BA)",
+    "[subject]": "Nama mata pelajaran"
+  },
+  "sections": {
+    "induksi": {
+      "step": "Set Induksi",
+      "options": [
+        {
+          "id": "induksi-1",
+          "label": "Imbas Kembali",
+          "template": "Guru mengimbas kembali isi pelajaran yang telah dipelajari sebelum ini dan menghubungkaitkannya dengan pelajaran hari ini."
+        },
+        {
+          "id": "induksi-2",
+          "label": "Bahan Ransangan & Soal Jawab",
+          "template": "Guru menunjukkan bahan ransangan berkaitan dan bersoal jawab dengan murid bagi menarik minat terhadap pelajaran hari ini."
+        },
+        {
+          "id": "induksi-3",
+          "label": "Pengalaman atau Situasi Harian",
+          "template": "Guru mengaitkan pengalaman atau situasi harian murid sebelum memulakan sesi pembelajaran."
+        },
+        {
+          "id": "induksi-4",
+          "label": "Aktiviti Ringkas",
+          "template": "Guru menjalankan aktiviti ringkas bersama murid untuk merangsang pemikiran dan memfokuskan perhatian mereka terhadap topik baharu."
+        },
+        {
+          "id": "induksi-5",
+          "label": "Soalan atau Bahan Pendek",
+          "template": "Guru mengemukakan soalan atau bahan pendek yang berkaitan dan membimbing murid mengaitkannya dengan isi pelajaran hari ini."
+        }
+      ]
+    },
+    "langkah1": {
+      "step": "Langkah 1",
+      "templateName": "Langkah 1 Template (3 Options)",
+      "defaultContext": {
+        "subject": "bahasa-melayu",
+        "subjectLabel": "Bahasa Melayu",
+        "schoolLevel": "sr",
+        "year": 3,
+        "sourceFile": "sr-bm-year-3.json"
+      },
+      "placeholderMapping": {
+        "[tajuk]": "aktiviti",
+        "[bahan]": [
+          "ref-bt",
+          "ref-ba"
+        ],
+        "[OP]": "standardPembelajaran",
+        "[op]": "standardPembelajaran",
+        "[subject]": "subjectLabel",
+        "week": "week",
+        "tema": "tema",
+        "unit": "unit",
+        "standardContent": "standardContent",
+        "themeFieldTitle": "themeFieldTitle"
+      },
+      "options": [
+        {
+          "option": 1,
+          "leadTemplate": "Guru menerangkan dan membimbing murid berkaitan tajuk pelajaran pada sesi ini, iaitu [tajuk] menggunakan [bahan] sebagai rujukan utama.",
+          "groupTemplates": [
+            "Kumpulan 1: Murid menerangkan dan memperkenalkan isi [OP] merujuk [bahan] dengan bantuan guru.",
+            "Kumpulan 2: Murid menerangkan dan membincangkan isi [OP] merujuk [bahan] dengan bimbingan guru."
+          ]
+        },
+        {
+          "option": 2,
+          "leadTemplate": "Guru menerangkan dan membimbing murid untuk memahami fokus pelajaran kali ini, iaitu [tajuk] menggunakan [bahan] sebagai rujukan utama.",
+          "groupTemplates": [
+            "Kumpulan 1: Murid menerangkan dan memperkenalkan isi [OP] merujuk [bahan] dengan bantuan guru.",
+            "Kumpulan 2: Murid menerangkan dan membincangkan isi [OP] merujuk [bahan] dengan bimbingan guru."
+          ]
+        },
+        {
+          "option": 3,
+          "leadTemplate": "Guru menerangkan dan membimbing murid memahami tajuk pembelajaran kali ini, iaitu [tajuk] menggunakan [bahan] sebagai rujukan utama.",
+          "groupTemplates": [
+            "Kumpulan 1: Murid menerangkan dan memperkenalkan isi [OP] merujuk [bahan] dengan bantuan guru.",
+            "Kumpulan 2: Murid menerangkan dan membincangkan isi [OP] merujuk [bahan] dengan bimbingan guru.",
+            "Kumpulan 3: Murid meneliti dan meneroka isi [OP] merujuk [bahan] tanpa bantuan guru."
+          ]
+        }
+      ]
+    },
+    "langkah2And3": {
+      "steps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "placeholder": "[op]",
+      "placeholderNote": "Gantikan [op] dengan frasa kata kerja Objektif Pembelajaran (contoh: 'menyelesaikan masalah melibatkan wang').",
+      "totalMethods": 61,
+      "methods": [
+        {
+          "id": "pak21-kom-01",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Think-Pair-Share",
+          "description": "Murid berfikir secara individu, berbincang dengan pasangan, kemudian berkongsi idea dengan kelas.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berpasangan, murid berfikir secara individu dan berbincang bersama rakan untuk [op] sebelum berkongsi idea dengan kelas.",
+            "langkah3": "Murid membandingkan dapatan pasangan masing-masing dengan pasangan lain bagi mengukuhkan penguasaan dalam [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-02",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Hot Seat",
+          "description": "Seorang murid menjadi pakar atau watak di hadapan kelas untuk menjawab soalan rakan-rakan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Seorang wakil murid dipilih duduk di kerusi panas untuk menerangkan cara [op] dan menjawab soalan rakan sekelas.",
+            "langkah3": "Murid lain mengajukan soalan lanjutan di kerusi panas bagi menguji ketepatan pemahaman berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-03",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Pembentangan / Persembahan Lisan",
+          "description": "Murid membentangkan hasil kerja melalui lisan, main peranan, sketsa, atau multimedia.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menyediakan bahan dan membentangkan hasil perbincangan berkaitan [op] di hadapan kelas.",
+            "langkah3": "Setiap kumpulan mempersembahkan rumusan tugasan mereka secara lisan dengan sebutan jelas bagi membuktikan keupayaan [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-04",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Role-Play / Simulasi / Drama",
+          "description": "Murid melakonkan situasi, dialog, atau watak berdasarkan topik pelajaran.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid melakonkan situasi atau simulasi berpandukan tugasan untuk [op].",
+            "langkah3": "Murid mempersembahkan main peranan mengikut konteks sebenar bagi mengaplikasikan kemahiran [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-05",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Circle Time / Bulatan Masa",
+          "description": "Murid duduk dalam bulatan untuk berkongsi pandangan secara bergilir.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid duduk dalam bulatan dan berkongsi pandangan secara bergilir-gilir mengenai cara [op].",
+            "langkah3": "Dalam sesi bulatan masa, murid merumuskan pengalaman dan dapatan utama mereka berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-06",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Shout Out / Laungan Idea",
+          "description": "Murid menyuarakan idea secara pantas dalam sesi sumbang saran sebelum disusun semula.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menyuarakan idea secara pantas dalam sesi laungan idea untuk mengenal pasti langkah [op].",
+            "langkah3": "Murid menyusun dan mengklasifikasikan semula idea yang dikumpul bagi mengukuhkan kefahaman tentang [op]."
+          }
+        },
+        {
+          "id": "pak21-kom-07",
+          "framework": "PAK21",
+          "category": "Komunikasi",
+          "name": "Three Stray, One Stay",
+          "description": "Seorang ahli kekal menerangkan hasil kumpulan manakala tiga ahli lain bergerak menyoal kumpulan lain.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Setiap kumpulan menyiapkan hasil tugasan berkaitan [op] dan melantik seorang wakil pembentang.",
+            "langkah3": "Seorang wakil kekal menerangkan dapatan [op] manakala tiga ahli lain bergerak menyoal dan mengumpul maklumat daripada kumpulan lain."
+          }
+        },
+        {
+          "id": "pak21-kol-01",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Gallery Walk",
+          "description": "Kumpulan mempamerkan hasil kerja di dinding dan bergerak memberi ulasan menggunakan nota pelekat.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Dalam kumpulan kecil, murid berbincang dan menghasilkan bahan paparan berkaitan [op] di sudut kelas.",
+            "langkah3": "Murid bergerak ke setiap stesen kumpulan untuk meneliti hasil kerja berkaitan [op] dan meninggalkan ulasan menggunakan nota pelekat."
+          }
+        },
+        {
+          "id": "pak21-kol-02",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Round Table",
+          "description": "Ahli kumpulan menulis idea masing-masing secara bergilir di atas sehelai kertas yang sama.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid bergilir-gilir menulis idea dan langkah penyelesaian di atas kertas yang sama bagi [op].",
+            "langkah3": "Setiap kumpulan menyemak dan membentangkan catatan pusingan meja mereka untuk memastikan ketepatan dalam [op]."
+          }
+        },
+        {
+          "id": "pak21-kol-03",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Round Robin",
+          "description": "Ahli kumpulan mengemukakan idea secara lisan mengikut pusingan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Ahli kumpulan mengemukakan idea secara lisan mengikut pusingan bagi menyumbang langkah untuk [op].",
+            "langkah3": "Setiap kumpulan merumuskan idea lisan yang dikumpul dalam pusingan bagi menyelesaikan tugasan [op]."
+          }
+        },
+        {
+          "id": "pak21-kol-04",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Jigsaw",
+          "description": "Setiap ahli menguasai satu subtopik dalam kumpulan pakar sebelum mengajar semula ahli kumpulan asal.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid berbincang dalam kumpulan pakar untuk menguasai bahagian tugasan khusus berkaitan [op].",
+            "langkah3": "Murid kembali ke kumpulan asal dan mengajar semula rakan sepasukan sehingga semua ahli menguasai [op]."
+          }
+        },
+        {
+          "id": "pak21-kol-05",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Cafe / Kedai Kopi",
+          "description": "Murid duduk berkumpulan seperti di kafe untuk membincangkan topik terbuka dan mencatat idea.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Dalam suasana perbincangan kumpulan santai, murid bertukar pandangan dan mencatat idea bagi [op].",
+            "langkah3": "Murid berpindah meja untuk menambah baik catatan kumpulan lain berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kol-06",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Chart and Share",
+          "description": "Kumpulan melengkapkan borang carta dan berkongsi maklumat dengan kumpulan lain.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid melengkapkan carta maklumat berdasarkan panduan guru untuk [op].",
+            "langkah3": "Setiap kumpulan berkongsi dan membandingkan carta dapatan mereka berkaitan [op] bersama kumpulan lain."
+          }
+        },
+        {
+          "id": "pak21-kol-07",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Table Cloth / Alas Meja",
+          "description": "Murid menulis jawapan atau pandangan masing-masing di atas kertas sebak besar di tengah meja.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mencatat jawapan dan jalan kerja masing-masing di atas kertas sebak di tengah meja bagi [op].",
+            "langkah3": "Ahli kumpulan mensintesis semua catatan di atas kertas sebak menjadi satu jawapan sepakat untuk [op]."
+          }
+        },
+        {
+          "id": "pak21-kol-08",
+          "framework": "PAK21",
+          "category": "Kolaboratif",
+          "name": "Rally Robin / Rally Table",
+          "description": "Pasangan murid bergilir-gilir memberi jawapan secara lisan atau bertulis.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berpasangan, murid bergilir-gilir menyenaraikan jawapan atau langkah kerja bagi [op].",
+            "langkah3": "Pasangan murid menyemak silang senarai jawapan mereka untuk mengukuhkan kemahiran [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-01",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Six Thinking Hats",
+          "description": "Murid menganalisis isu daripada enam sudut pandangan berbeza berdasarkan warna topi.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menganalisis situasi tugasan daripada pelbagai sudut pandangan untuk [op].",
+            "langkah3": "Murid membentangkan rumusan penilaian berdasarkan perspektif masing-masing berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-02",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Analisis SWOT",
+          "description": "Murid menilai kekuatan, kelemahan, halangan, dan cadangan tindakan terhadap sesuatu situasi.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Dalam kumpulan, murid mengenal pasti kekuatan, kelemahan, peluang, dan cabaran bagi menyelesaikan tugasan [op].",
+            "langkah3": "Murid mencadangkan tindakan penambahbaikan berdasarkan analisis SWOT berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-03",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Attitude Movement",
+          "description": "Murid bergerak ke stesen kenyataan yang dipersetujui dan mempertahankan pilihan mereka.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid memilih stesen jawapan atau pendirian yang tepat berkaitan [op] dan berbincang dalam kumpulan.",
+            "langkah3": "Murid mengemukakan hujah dan bukti bagi mempertahankan pilihan stesen mereka dalam [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-04",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Make Predictions",
+          "description": "Murid membuat ramalan awal sebelum eksperimen atau bacaan dan menyemak ketepatannya selepas itu.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid membuat ramalan awal dan menguji andaian mereka melalui aktiviti terancang untuk [op].",
+            "langkah3": "Murid membandingkan ramalan awal dengan dapatan sebenar bagi merumuskan konsep [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-05",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Debat / Perbahasan Mini",
+          "description": "Murid berhujah menyokong atau membangkang sesuatu isu berpandukan fakta.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid mengumpul fakta dan bukti bagi menyokong hujah berkaitan [op].",
+            "langkah3": "Murid menjalankan sesi perbahasan mini dengan mengemukakan hujah rasional tentang [op]."
+          }
+        },
+        {
+          "id": "pak21-kri-06",
+          "framework": "PAK21",
+          "category": "Pemikiran Kritis",
+          "name": "Diamond Ranking",
+          "description": "Murid menyusun sembilan idea mengikut tahap keutamaan berbentuk berlian.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Dalam kumpulan, murid menyusun kad maklumat mengikut tahap keutamaan untuk [op].",
+            "langkah3": "Murid menjelaskan rasional susunan keutamaan kumpulan mereka berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-kre-01",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "Brainstorming / Sumbang Saran",
+          "description": "Menjana pelbagai idea asli secara terbuka tanpa sekatan awal.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menjalankan sesi sumbang saran bagi menjana pelbagai idea untuk [op].",
+            "langkah3": "Murid menapis dan memilih idea paling kreatif serta praktikal bagi menyempurnakan tugasan [op]."
+          }
+        },
+        {
+          "id": "pak21-kre-02",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "Drawing Posters / Lakaran",
+          "description": "Murid menghasilkan poster atau ilustrasi visual tanpa teks panjang untuk menerangkan konsep.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid melakar poster atau ilustrasi visual yang menerangkan konsep [op].",
+            "langkah3": "Murid mempamerkan dan mentafsir maksud lakaran visual mereka berkaitan [op] kepada kelas."
+          }
+        },
+        {
+          "id": "pak21-kre-03",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "Artscape",
+          "description": "Murid melakar atau mewarna gambaran kefahaman mereka sambil mendengar muzik latar.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menterjemahkan kefahaman mereka tentang [op] dalam bentuk lukisan atau lakaran kreatif.",
+            "langkah3": "Murid berkongsi cerita di sebalik hasil lakaran masing-masing bagi mengukuhkan penguasaan [op]."
+          }
+        },
+        {
+          "id": "pak21-kre-04",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "GRASPS",
+          "description": "Tugasan projek berasaskan peranan, audiens, situasi, produk, dan kriteria kejayaan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid merancang penghasilan tugasan mengikut peranan dan situasi yang ditetapkan untuk [op].",
+            "langkah3": "Murid membentangkan produk akhir tugasan berdasarkan kriteria kejayaan bagi [op]."
+          }
+        },
+        {
+          "id": "pak21-kre-05",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "Penciptaan Model / Bahan Maujud",
+          "description": "Membina prototaip, carta, atau bahan kreatif bagi menyelesaikan tugasan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid membina model atau bahan bantu maujud untuk [op].",
+            "langkah3": "Murid mendemonstrasikan fungsi model yang dibina bagi menjelaskan langkah [op]."
+          }
+        },
+        {
+          "id": "pak21-kre-06",
+          "framework": "PAK21",
+          "category": "Kreativiti",
+          "name": "Peta Minda Kreatif",
+          "description": "Menggunakan warna, simbol, dan cabang visual untuk menghubungkan konsep.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menghasilkan peta minda bercabang menggunakan warna dan simbol bagi mengorganisasikan maklumat untuk [op].",
+            "langkah3": "Murid menerangkan perkaitan antara cabang peta minda mereka bagi merumuskan [op]."
+          }
+        },
+        {
+          "id": "pak21-nil-01",
+          "framework": "PAK21",
+          "category": "Nilai Murni dan Etika",
+          "name": "Ulasan Rakan Sebaya (Peer Assessment)",
+          "description": "Memberi komen membina dan sopan terhadap hasil kerja rakan menggunakan nota pelekat.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menyemak hasil kerja pasangan atau kumpulan menggunakan senarai semak bagi [op].",
+            "langkah3": "Murid memberi maklum balas membina secara sopan dan adil terhadap tugasan rakan berkaitan [op]."
+          }
+        },
+        {
+          "id": "pak21-nil-02",
+          "framework": "PAK21",
+          "category": "Nilai Murni dan Etika",
+          "name": "Pembahagian Peranan Kumpulan",
+          "description": "Melaksanakan tanggungjawab ketua, pencatat, pembentang, dan penjaga masa secara amanah.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid melaksanakan tugas mengikut peranan masing-masing secara bekerjasama dan bertanggungjawab untuk [op].",
+            "langkah3": "Ahli kumpulan saling membantu rakan yang memerlukan bimbingan sehingga tugasan [op] selesai dengan jayanya."
+          }
+        },
+        {
+          "id": "pak21-nil-03",
+          "framework": "PAK21",
+          "category": "Nilai Murni dan Etika",
+          "name": "Refleksi Kendiri & Pelan Tindakan",
+          "description": "Murid menilai amalan diri dan merancang langkah penambahbaikan peribadi.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mengenal pasti kekuatan dan aspek yang perlu diperbaiki semasa melaksanakan aktiviti [op].",
+            "langkah3": "Murid membuat refleksi kendiri mengenai nilai murni yang diamalkan sepanjang proses [op]."
+          }
+        },
+        {
+          "id": "pak21-nil-04",
+          "framework": "PAK21",
+          "category": "Nilai Murni dan Etika",
+          "name": "Kajian Kes Dilema Moral",
+          "description": "Membincangkan situasi harian dan memilih tindakan yang beretika.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid membincangkan situasi dilema yang diberikan dan mengaitkannya dengan [op].",
+            "langkah3": "Murid mewajarkan pilihan tindakan yang beretika dan bertanggungjawab dalam konteks [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-01",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Bulatan (Circle Map)",
+          "description": "Mendefinisikan konsep mengikut konteks dan menjana pengetahuan sedia ada.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid melengkapkan Peta Bulatan bagi menyenaraikan maklumat berkaitan [op].",
+            "langkah3": "Murid membentangkan dapatan pada Peta Bulatan dan menambah maklumat baharu tentang [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-02",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Buih (Bubble Map)",
+          "description": "Menerangkan ciri-ciri atau sifat sesuatu perkara menggunakan kata adjektif.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid melengkapkan Peta Buih untuk menghuraikan ciri-ciri penting berkaitan [op].",
+            "langkah3": "Murid menjelaskan setiap ciri yang dicatatkan dalam Peta Buih bagi mengukuhkan kefahaman tentang [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-03",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Buih Berganda (Double Bubble Map)",
+          "description": "Membanding dan membezakan dua konsep atau objek.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menggunakan Peta Buih Berganda untuk membanding dan membezakan maklumat bagi [op].",
+            "langkah3": "Murid merumuskan persamaan dan perbezaan utama daripada Peta Buih Berganda berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-04",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Pokok (Tree Map)",
+          "description": "Mengelas dan mengumpulkan maklumat mengikut kategori.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mengklasifikasikan maklumat ke dalam kategori yang sesuai menggunakan Peta Pokok untuk [op].",
+            "langkah3": "Murid menyemak dan mewajarkan pengelasan maklumat pada Peta Pokok berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-05",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Dakap (Brace Map)",
+          "description": "Menganalisis hubungan bahagian-keseluruhan bagi objek fizikal.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mencerakinkan komponen utama kepada bahagian kecil menggunakan Peta Dakap bagi [op].",
+            "langkah3": "Murid menerangkan hubungan antara bahagian dengan keseluruhan berdasarkan Peta Dakap untuk [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-06",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Alir (Flow Map)",
+          "description": "Menyusun urutan langkah, proses, atau kronologi peristiwa.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menyusun urutan langkah yang betul dalam Peta Alir untuk [op].",
+            "langkah3": "Murid menerangkan turutan proses kerja berpandukan Peta Alir bagi membuktikan penguasaan [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-07",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Pelbagai Alir (Multi-Flow Map)",
+          "description": "Menganalisis punca (sebab) dan kesan (akibat) sesuatu kejadian.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menganalisis punca dan kesan sesuatu situasi menggunakan Peta Pelbagai Alir untuk [op].",
+            "langkah3": "Murid membentangkan perkaitan sebab dan akibat daripada Peta Pelbagai Alir berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-ithink-08",
+          "framework": "KBAT",
+          "category": "Peta Pemikiran i-THINK",
+          "name": "Peta Titi (Bridge Map)",
+          "description": "Mengenal pasti analogi dan faktor penghubung antara pasangan konsep.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mengenal pasti faktor penghubung antara pasangan konsep menggunakan Peta Titi untuk [op].",
+            "langkah3": "Murid membina contoh analogi baharu pada Peta Titi bagi mengukuhkan kefahaman tentang [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-01",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "PMI (Plus, Minus, Interesting)",
+          "description": "Menilai kebaikan, keburukan, dan aspek menarik sesuatu idea.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menilai aspek kebaikan, keburukan, dan perkara menarik (PMI) bagi [op].",
+            "langkah3": "Murid membuat keputusan berdasarkan penilaian PMI yang telah dibincangkan berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-02",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "CAF (Consider All Factors)",
+          "description": "Menyenaraikan semua faktor sebelum membuat keputusan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menyenaraikan semua faktor yang perlu diambil kira sebelum melaksanakan tugasan [op].",
+            "langkah3": "Murid memilih tindakan terbaik berdasarkan pertimbangan menyeluruh berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-03",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "C&S (Consequence and Sequel)",
+          "description": "Meramal kesan jangka pendek dan jangka panjang sesuatu tindakan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid meramal kesan jangka pendek dan jangka panjang daripada situasi yang diberi bagi [op].",
+            "langkah3": "Murid membentangkan rumusan ramalan kesan dan mencadangkan langkah kawalan berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-04",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "OPV (Other People's Views)",
+          "description": "Memahami perspektif pihak lain yang terlibat dalam sesuatu situasi.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid meneroka sudut pandangan pihak berbeza terhadap situasi tugasan untuk [op].",
+            "langkah3": "Murid merumuskan pandangan pelbagai pihak bagi menghasilkan penyelesaian adil dalam [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-05",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "Carta Tulang Ikan (Ishikawa)",
+          "description": "Menganalisis punca utama kepada sesuatu masalah.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid mengenal pasti punca utama masalah menggunakan Carta Tulang Ikan bagi [op].",
+            "langkah3": "Murid mencadangkan langkah penyelesaian berdasarkan analisis punca pada Carta Tulang Ikan untuk [op]."
+          }
+        },
+        {
+          "id": "kbat-cort-06",
+          "framework": "KBAT",
+          "category": "Alat Berfikir CoRT & Grafik",
+          "name": "Carta T / Carta Y / Rajah Venn",
+          "description": "Pengurusan grafik untuk perbandingan dan pengelasan pantas.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menyusun dan membandingkan maklumat menggunakan pengurusan grafik yang sesuai untuk [op].",
+            "langkah3": "Murid membentangkan hasil perbandingan grafik bagi mengukuhkan kefahaman tentang [op]."
+          }
+        },
+        {
+          "id": "kbat-str-01",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Penyoalan Sokratik",
+          "description": "Rangkaian soalan terbuka untuk mencungkil andaian, bukti, dan penaakulan murid.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Guru mengemukakan soalan berfokus untuk mencungkil penaakulan murid semasa [op].",
+            "langkah3": "Murid menjawab soalan lanjutan dengan mengemukakan bukti dan hujah logik berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-str-02",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Soalan Mencapah (Mengapa / Bagaimana)",
+          "description": "Soalan terbuka yang memerlukan jawapan pelbagai dan alasan kukuh.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid berbincang dalam kumpulan untuk menjawab soalan mencapah berkaitan cara [op].",
+            "langkah3": "Murid memberi alasan dan mewajarkan jawapan mereka terhadap soalan KBAT mengenai [op]."
+          }
+        },
+        {
+          "id": "kbat-str-03",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Pembelajaran Berasaskan Masalah (PBL)",
+          "description": "Murid menyiasat masalah dunia sebenar dan merangka penyelesaian.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menganalisis situasi masalah harian dan merancang strategi untuk [op].",
+            "langkah3": "Murid membentangkan langkah penyelesaian masalah serta mewajarkan pilihan kaedah bagi [op]."
+          }
+        },
+        {
+          "id": "kbat-str-04",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Pembelajaran Berasaskan Projek",
+          "description": "Tugasan jangka masa tertentu untuk menghasilkan produk atau kajian menyeluruh.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid bekerjasama membangunkan tugasan mini projek berpandukan kriteria untuk [op].",
+            "langkah3": "Murid mempamerkan hasil projek dan menjelaskan aplikasi konsep [op] dalam tugasan tersebut."
+          }
+        },
+        {
+          "id": "kbat-str-05",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Pembelajaran Inkuiri & Eksperimen",
+          "description": "Murid menyoal, memerhati, menguji hipotesis, dan membuat kesimpulan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menjalankan aktiviti penerokaan dan mengumpul data pemerhatian untuk [op].",
+            "langkah3": "Murid menganalisis dapatan penyiasatan dan membuat kesimpulan tepat berkaitan [op]."
+          }
+        },
+        {
+          "id": "kbat-str-06",
+          "framework": "KBAT",
+          "category": "Strategi & Penyoalan KBAT",
+          "name": "Kajian Masa Depan",
+          "description": "Meramal senario masa hadapan dan merancang langkah pencegahan atau persediaan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid meramal perubahan atau kesan masa hadapan berdasarkan situasi untuk [op].",
+            "langkah3": "Murid mencadangkan pelan persediaan atau penyelesaian inovatif berkaitan [op]."
+          }
+        },
+        {
+          "id": "emk-bah-01",
+          "framework": "EMK",
+          "category": "Bahasa",
+          "name": "Penggunaan Istilah & Tatabahasa Tepat",
+          "description": "Menekankan sebutan jelas, struktur ayat betul, dan istilah khusus mata pelajaran.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menggunakan istilah dan struktur ayat yang tepat semasa berbincang dalam kumpulan untuk [op].",
+            "langkah3": "Murid membentangkan hasil tugasan dengan sebutan jelas, intonasi sesuai, dan laras bahasa betul bagi [op]."
+          }
+        },
+        {
+          "id": "emk-ala-01",
+          "framework": "EMK",
+          "category": "Kelestarian Alam Sekitar",
+          "name": "Kesedaran & Amalan Penjagaan Alam",
+          "description": "Menghubungkan topik dengan pemeliharaan alam sekitar dan penggunaan sumber berhemah.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menganalisis situasi atau menggunakan bahan mesra alam semasa menjalankan aktiviti untuk [op].",
+            "langkah3": "Murid merumuskan kepentingan menjaga kelestarian alam sekitar yang dikaitkan dengan [op]."
+          }
+        },
+        {
+          "id": "emk-nil-01",
+          "framework": "EMK",
+          "category": "Nilai Murni",
+          "name": "Penerapan Nilai Kemanusiaan & Kerjasama",
+          "description": "Mengamalkan sikap hormat-menghormati, jujur, dan bekerjasama dalam tugasan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid bekerjasama, bertolak ansur, dan saling membantu dalam kumpulan semasa melaksanakan tugasan [op].",
+            "langkah3": "Murid menghargai pandangan rakan dan mengamalkan sikap jujur ketika menyemak hasil [op]."
+          }
+        },
+        {
+          "id": "emk-sai-01",
+          "framework": "EMK",
+          "category": "Sains dan Teknologi",
+          "name": "Aplikasi Kaedah Saintifik & Teknologi",
+          "description": "Menggunakan kemahiran saintifik, ketepatan data, dan alat teknologi dalam PdPc.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mengaplikasikan konsep sains atau alat teknologi yang sesuai bagi menyempurnakan aktiviti [op].",
+            "langkah3": "Murid membentangkan dapatan tugasan secara sistematik dan tepat berdasarkan prinsip saintifik untuk [op]."
+          }
+        },
+        {
+          "id": "emk-pat-01",
+          "framework": "EMK",
+          "category": "Patriotisme",
+          "name": "Semangat Cinta akan Negara & Perpaduan",
+          "description": "Mengaitkan isi pelajaran dengan identiti kebangsaan, pencapaian negara, dan perpaduan.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid meneroka contoh berkaitan konteks tempatan dan pencapaian negara semasa aktiviti [op].",
+            "langkah3": "Murid menzahirkan semangat perpaduan dan rasa bangga sebagai warganegara melalui tugasan [op]."
+          }
+        },
+        {
+          "id": "emk-kre-01",
+          "framework": "EMK",
+          "category": "Kreativiti dan Inovasi",
+          "name": "Penjanaan Idea Baharu & Penambahbaikan",
+          "description": "Menggalakkan murid mencipta idea asli atau mengubah suai penyelesaian sedia ada.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Secara berkumpulan, murid menjana idea kreatif dan inovatif bagi menyelesaikan tugasan [op].",
+            "langkah3": "Murid mempersembahkan hasil inovasi atau pendekatan baharu mereka dalam menguasai [op]."
+          }
+        },
+        {
+          "id": "emk-keu-01",
+          "framework": "EMK",
+          "category": "Keusahawanan",
+          "name": "Amalan & Pemikiran Keusahawanan",
+          "description": "Memupuk sikap rajin, amanah, berdaya tahan, serta kemahiran merancang kos dan projek.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid mengaplikasikan sikap berdaya usaha, teliti, dan perancangan sistematik dalam aktiviti [op].",
+            "langkah3": "Murid membentangkan hasil tugasan dengan penuh keyakinan serta menilai kebolehlaksanaan bagi [op]."
+          }
+        },
+        {
+          "id": "emk-tmk-01",
+          "framework": "EMK",
+          "category": "Teknologi Maklumat dan Komunikasi (TMK)",
+          "name": "Penggunaan Aplikasi & Sumber Digital",
+          "description": "Menggunakan peranti, perisian, atau kuiz interaktif digital sebagai pengupaya PdPc.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menggunakan peranti atau aplikasi digital yang disediakan untuk meneroka dan melaksanakan [op].",
+            "langkah3": "Murid melengkapkan tugasan atau kuiz interaktif digital bagi mengukuhkan penguasaan [op]."
+          }
+        },
+        {
+          "id": "emk-glo-01",
+          "framework": "EMK",
+          "category": "Kelestarian Global",
+          "name": "Kesedaran Isu Global & Penggunaan Lestari",
+          "description": "Menghubungkan pembelajaran dengan isu semasa tempatan-global dan kewarganegaraan global.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid membincangkan perkaitan tugasan dengan isu semasa dan amalan lestari bagi [op].",
+            "langkah3": "Murid mencadangkan tindakan bertanggungjawab sebagai warganegara global berkaitan [op]."
+          }
+        },
+        {
+          "id": "emk-kew-01",
+          "framework": "EMK",
+          "category": "Pendidikan Kewangan",
+          "name": "Pengurusan Wang & Keputusan Kewangan Bijak",
+          "description": "Mengaplikasikan kemahiran mengira kos, bajet, simpanan, dan perbelanjaan berhemat.",
+          "suitableSteps": [
+            "Langkah 2",
+            "Langkah 3"
+          ],
+          "templates": {
+            "langkah2": "Murid menyelesaikan situasi pengurusan wang, bajet, atau perbandingan harga dalam aktiviti [op].",
+            "langkah3": "Murid mewajarkan keputusan perbelanjaan berhemat berdasarkan pengiraan bagi [op]."
+          }
+        }
+      ]
+    },
+    "langkah4": {
+      "step": "Langkah 4",
+      "title": "Latihan Buku Aktiviti",
+      "options": [
+        {
+          "option": 1,
+          "text": "Langkah 4: Latihan Buku Aktiviti — Murid melengkapkan latihan dalam buku aktiviti [subject]."
+        },
+        {
+          "option": 2,
+          "text": "Langkah 4: Latihan Buku Aktiviti — Guru membimbing murid melengkapkan latihan dalam buku aktiviti [subject]."
+        },
+        {
+          "option": 3,
+          "text": "Langkah 4: Latihan Buku Aktiviti — Murid menyiapkan latihan dalam buku aktiviti [subject] dengan bimbingan guru."
+        }
+      ]
+    },
+    "penutup": {
+      "step": "Penutup",
+      "options": [
+        {
+          "option": 1,
+          "text": "Guru membuat rumusan pengajaran hari ini dengan bertanya semula kepada murid perkara yang dipelajari, lalu memberi pujian kepada murid yang dapat menyebut dengan baik."
+        },
+        {
+          "option": 2,
+          "text": "Guru merumuskan isi pelajaran hari ini melalui soal jawab ringkas bersama murid serta memberikan pujian atas jawapan yang baik."
+        },
+        {
+          "option": 3,
+          "text": "Murid bersama guru membuat rumusan perkara yang dipelajari pada hari ini dan guru memberikan pujian kepada murid yang dapat menyatakannya dengan jelas."
+        },
+        {
+          "option": 4,
+          "text": "Guru membimbing murid merumuskan aktiviti pembelajaran hari ini dengan bertanya semula isi utama dan memberi pujian kepada murid yang berjaya menjawab dengan baik."
+        },
+        {
+          "option": 5,
+          "text": "Guru membuat rumusan pengajaran hari ini dengan menyoal kembali perkara yang telah dipelajari serta memberi galakan dan pujian kepada murid yang dapat menyebutnya dengan baik."
+        }
+      ]
+    },
+    "refleksi": {
+      "step": "Refleksi",
+      "options": [
+        {
+          "id": "refleksi-1",
+          "label": "Objektif, Latihan & Pemulihan Kelas",
+          "template": "___ / ___ orang murid dapat mencapai objektif pembelajaran yang ditetapkan.\n___ / ___ orang murid boleh melengkapkan latihan yang diberikan.\n\nIntervensi: ___ orang murid diberi latihan pemulihan di dalam kelas."
+        },
+        {
+          "id": "refleksi-2",
+          "label": "Objektif, Latihan & Bimbingan Berfokus",
+          "template": "___ / ___ orang murid dapat mencapai objektif pembelajaran yang ditetapkan.\n___ / ___ orang murid boleh melengkapkan latihan yang diberikan.\n\nIntervensi: ___ orang murid dibimbing secara berfokus oleh guru di dalam kelas."
+        },
+        {
+          "id": "refleksi-3",
+          "label": "Objektif, Latihan & Pengayaan / Susulan",
+          "template": "___ / ___ orang murid dapat mencapai objektif pembelajaran yang ditetapkan.\n___ / ___ orang murid boleh melengkapkan latihan yang diberikan.\n\nIntervensi: ___ orang murid diberi latihan pengayaan manakala ___ orang murid diberi bimbingan susulan."
+        },
+        {
+          "id": "refleksi-4",
+          "label": "PdPc Ditangguhkan & Intervensi",
+          "template": "Aktiviti PdPc tidak dapat dijalankan seperti yang dirancang.\n\nIntervensi: ____________________________________ dan akan diteruskan pada sesi pembelajaran berikutnya."
+        },
+        {
+          "id": "refleksi-5",
+          "label": "Tiada Pengajaran Berjadual",
+          "template": "Tiada pengajaran berjadual."
+        }
+      ]
+    }
+  }
+}
