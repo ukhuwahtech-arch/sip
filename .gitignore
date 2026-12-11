@@ -45,3 +45,5 @@ yarn-error.log*
 # Temporary files
 .cache/
 .eslintcache
+
+temp_page.txt
