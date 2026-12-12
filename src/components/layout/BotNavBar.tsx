@@ -110,7 +110,7 @@ export function BotNavBar({
     <nav
       aria-label="Navigasi Utama eRPH"
       style={{ fontFamily: 'var(--neu-font-family)' }}
-      className={`pointer-events-none sticky bottom-[0.5rem] z-30 w-full px-[0.75rem] pb-[0.25rem] text-[1rem] lg:hidden ${className}`.trim()}
+      className={`uni-font-scope pointer-events-none sticky bottom-[0.5rem] z-30 w-full px-[0.75rem] pb-[0.25rem] font-normal lg:hidden ${className}`.trim()}
     >
       <div
         className="neu-flat neu-emboss pointer-events-auto mx-auto grid w-full max-w-2xl grid-cols-4 items-center justify-items-center gap-[0.375rem] rounded-full p-[0.375rem]"
@@ -127,7 +127,7 @@ export function BotNavBar({
               aria-label={tab.label}
               aria-selected={isActive}
               disabled={isDisabled}
-              className={`neu-button relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full !p-0 text-[1rem] ${
+              className={`neu-button relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full !p-0 font-normal ${
                 isActive ? 'neu-button-pressed' : 'neu-button-secondary'
               }`}
               role="tab"
@@ -143,7 +143,7 @@ export function BotNavBar({
                 {typeof tab.badgeCount === 'number' && tab.badgeCount > 0 ? (
                   <span
                     aria-label={`${tab.badgeCount} item`}
-                    className="neu-button-primary absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[1rem] leading-4"
+                    className="neu-button-primary absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 leading-4 font-normal"
                   >
                     {tab.badgeCount > 99 ? '99+' : tab.badgeCount}
                   </span>

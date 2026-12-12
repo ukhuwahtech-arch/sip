@@ -86,7 +86,7 @@ export function RphFormExport({
     <div
       ref={menuRef}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`relative inline-flex min-w-0 flex-col text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope relative inline-flex min-w-0 flex-col font-normal ${className}`.trim()}
     >
       <button
         type="button"
@@ -94,7 +94,7 @@ export function RphFormExport({
         disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        className="neu-button neu-button-primary w-full whitespace-nowrap rounded-[0.75rem] px-[0.95em] py-[0.55em] text-[1rem] font-medium leading-none sm:rounded-[0.75rem] sm:px-[1.25em] sm:py-[0.65em] sm:text-[1rem]"
+        className="neu-button neu-button-primary w-full whitespace-nowrap rounded-[0.75rem] px-[0.95em] py-[0.55em] font-normal leading-none sm:rounded-[0.75rem] sm:px-[1.25em] sm:py-[0.65em]"
       >
         {label}
       </button>
@@ -109,7 +109,7 @@ export function RphFormExport({
             role="menuitem"
             onClick={handleDocxClick}
             disabled={disabled}
-            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center text-[1rem] leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em] sm:text-[1rem]"
+            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em]"
           >
             .docx
           </button>
@@ -119,7 +119,7 @@ export function RphFormExport({
             role="menuitem"
             onClick={handlePdfClick}
             disabled={disabled}
-            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center text-[1rem] leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em] sm:text-[1rem]"
+            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em]"
           >
             .pdf
           </button>

@@ -231,7 +231,8 @@ export function RphFormExportDocx({
       type="button"
       onClick={() => void handleClick()}
       disabled={disabled || isExporting}
-      className={`neu-button neu-button-primary ${className}`.trim()}
+      style={{ fontFamily: "var(--neu-font-family)" }}
+      className={`uni-font-scope neu-button neu-button-primary font-normal ${className}`.trim()}
     >
       {isExporting ? "Menjana DOCX..." : label}
     </button>

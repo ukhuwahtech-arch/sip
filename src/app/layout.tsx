@@ -21,7 +21,7 @@ export interface LayoutProps {
 export default function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="ms" className={poppins.variable}>
-      <body className={`${poppins.className} text-[1rem] antialiased`}>
+      <body className={`${poppins.className} antialiased`}>
         {children}
       </body>
     </html>

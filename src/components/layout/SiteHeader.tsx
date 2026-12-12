@@ -26,7 +26,7 @@ export function SiteHeader({
 
   return (
     <header
-      className={`neu-flat neu-emboss sticky top-4 z-20 rounded-2xl text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope neu-flat neu-emboss sticky top-4 z-20 rounded-2xl font-normal ${className}`.trim()}
       style={{
         fontFamily: 'var(--neu-font-family)',
         borderBottom: 'var(--neu-section-divider)',
@@ -42,7 +42,7 @@ export function SiteHeader({
             className="h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10"
           />
           <p
-            className="mb-0 truncate text-[1rem] leading-tight font-bold tracking-wide uppercase sm:text-[1rem]"
+            className="mb-0 truncate leading-tight font-normal tracking-wide uppercase"
             style={{ color: 'var(--neu-text-primary)' }}
           >
             {displayLabel}
@@ -52,7 +52,7 @@ export function SiteHeader({
         {onOpenSettings ? (
           <button
             aria-label="Buka Tetapan"
-            className="inline-flex shrink-0 items-center justify-center bg-transparent p-1.5 text-[1rem] transition-transform hover:scale-105 focus:outline-none sm:p-1"
+            className="inline-flex shrink-0 items-center justify-center bg-transparent p-1.5 font-normal transition-transform hover:scale-105 focus:outline-none sm:p-1"
             style={{ color: 'var(--neu-text-primary)' }}
             type="button"
             onClick={onOpenSettings}

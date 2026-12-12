@@ -56,11 +56,11 @@ function renderResolvedComponent(
     return (
       <div
         role="alert"
-        className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+        className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 font-normal text-amber-900"
       >
-        Komponen <code className="font-mono font-medium">{componentName}</code>{' '}
+        Komponen <code className="font-mono font-normal">{componentName}</code>{' '}
         tidak ditemui atau gagal dimuatkan. Semak eksport bernama{' '}
-        <code className="font-mono font-medium">{componentName}</code> dan import
+        <code className="font-mono font-normal">{componentName}</code> dan import
         berkaitan.
       </div>
     );
@@ -170,26 +170,27 @@ export function RpMainContainer({
 
   return (
     <section
-      className={`neu-card w-full overflow-x-auto !ml-0 !mr-0 !px-0 ${className}`.trim()}
+      style={{ fontFamily: 'var(--neu-font-family)' }}
+      className={`uni-font-scope neu-card !ml-0 !mr-0 w-full overflow-x-auto !px-0 font-normal ${className}`.trim()}
     >
-      <div className="mb-4 flex flex-wrap items-center gap-2 px-[1.5rem]">
-        <h2 className="m-0 text-xl font-medium text-slate-900">
+      <div className="mb-4 flex w-full flex-row flex-wrap items-center justify-center gap-2 px-[1.5rem] text-center">
+        <h2 className="m-0 whitespace-nowrap text-center font-normal text-slate-900">
           Rancangan Pengajaran
         </h2>
 
-        <div ref={dropdownRef} className="relative inline-block">
+        <div ref={dropdownRef} className="relative inline-flex justify-center">
           <button
             type="button"
             onClick={() => setIsDropdownOpen((prev) => !prev)}
             aria-expanded={isDropdownOpen}
             aria-haspopup="listbox"
             aria-label="Pilih jenis Rancangan Pengajaran"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1 text-xl font-medium text-slate-900 shadow-2xs transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1 font-normal text-slate-900 shadow-2xs transition hover:bg-slate-50"
           >
             <span>{activeOption.label}</span>
             <span
               aria-hidden="true"
-              className={`text-xs text-slate-600 transition-transform duration-150 ${
+              className={`text-slate-600 transition-transform duration-150 ${
                 isDropdownOpen ? 'rotate-180' : ''
               }`}
             >
@@ -201,7 +202,7 @@ export function RpMainContainer({
             <div
               role="listbox"
               aria-label="Senarai jenis Rancangan Pengajaran"
-              className="absolute top-full left-0 z-30 mt-1.5 min-w-44 rounded-lg border border-slate-300 bg-white py-1 shadow-lg"
+              className="absolute top-full left-1/2 z-30 mt-1.5 min-w-44 -translate-x-1/2 rounded-lg border border-slate-300 bg-white py-1 shadow-lg"
             >
               {RP_CATEGORY_OPTIONS.map((option) => {
                 const isSelected = option.key === activeCategory;
@@ -212,15 +213,15 @@ export function RpMainContainer({
                     role="option"
                     aria-selected={isSelected}
                     onClick={() => handleSelectCategory(option.key)}
-                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-sm transition ${
+                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left font-normal transition ${
                       isSelected
-                        ? 'bg-slate-100 font-medium text-slate-900'
+                        ? 'bg-slate-100 text-slate-900'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span>{option.label}</span>
                     {isSelected && (
-                      <span aria-hidden="true" className="text-xs text-slate-900">
+                      <span aria-hidden="true" className="text-slate-900">
                         ✓
                       </span>
                     )}

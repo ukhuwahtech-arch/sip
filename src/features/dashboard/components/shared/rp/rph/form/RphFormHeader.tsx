@@ -86,7 +86,7 @@ export function RphFormHeader({
   return (
     <header
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className="grid w-full min-w-0 grid-cols-[1fr_auto_1fr] grid-rows-[auto_auto_auto] items-stretch text-[0.7rem] text-slate-900 sm:text-[1rem]"
+      className="uni-font-scope grid w-full min-w-0 grid-cols-[1fr_auto_1fr] grid-rows-[auto_auto_auto] items-stretch font-normal text-slate-900"
     >
       {/* Row 1, Col 1: Empty */}
       <div
@@ -121,7 +121,7 @@ export function RphFormHeader({
               borderRadius: "var(--neu-border-radius-sm)",
               fontFamily: "var(--neu-font-family)",
             }}
-            className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.75em] !py-[0.5em] text-[0.7rem] font-medium leading-none sm:!px-[1.25em] sm:!py-[0.6em] sm:text-[1rem]"
+            className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.75em] !py-[0.5em] font-normal leading-none sm:!px-[1.25em] sm:!py-[0.6em]"
           >
             Muat Turun
           </button>
@@ -140,7 +140,7 @@ export function RphFormHeader({
                   borderRadius: "var(--neu-border-radius-sm)",
                   fontFamily: "var(--neu-font-family)",
                 }}
-                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center text-[0.7rem] leading-none sm:!px-[1em] sm:!py-[0.5em] sm:text-[1rem]"
+                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center font-normal leading-none sm:!px-[1em] sm:!py-[0.5em]"
               >
                 .docx
               </button>
@@ -153,7 +153,7 @@ export function RphFormHeader({
                   borderRadius: "var(--neu-border-radius-sm)",
                   fontFamily: "var(--neu-font-family)",
                 }}
-                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center text-[0.7rem] leading-none sm:!px-[1em] sm:!py-[0.5em] sm:text-[1rem]"
+                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center font-normal leading-none sm:!px-[1em] sm:!py-[0.5em]"
               >
                 .pdf
               </button>
@@ -170,7 +170,7 @@ export function RphFormHeader({
 
       {/* Row 2, Col 2: KEMENTERIAN PENDIDIKAN MALAYSIA */}
       <div className="col-start-2 row-start-2 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]">
-        <p className="mb-0 w-full text-center text-[0.7rem] font-bold leading-none tracking-wide text-slate-500 sm:text-[1.2rem]">
+        <p className="mb-0 w-full text-center font-normal leading-none tracking-wide text-slate-500">
           KEMENTERIAN PENDIDIKAN MALAYSIA
         </p>
       </div>
@@ -192,7 +192,7 @@ export function RphFormHeader({
 
       {/* Row 3, Col 2: RANCANGAN PENGAJARAN HARIAN (MINGGU X) */}
       <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]">
-        <p className="mb-0 w-full text-center text-[0.7rem] font-bold leading-tight tracking-wide text-slate-900 sm:text-[1.2rem]">
+        <p className="mb-0 w-full text-center font-normal leading-tight tracking-wide text-slate-900">
           RANCANGAN PENGAJARAN HARIAN (MINGGU {minggu})
         </p>
       </div>

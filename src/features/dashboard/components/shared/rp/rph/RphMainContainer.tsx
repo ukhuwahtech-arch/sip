@@ -28,7 +28,8 @@ export function RphMainContainer({
 }: RphMainContainerProps) {
   return (
     <div
-      className={`m-0 w-full min-w-0 p-0 sm:flex sm:min-w-full sm:justify-center ${className}`.trim()}
+      style={{ fontFamily: 'var(--neu-font-family)' }}
+      className={`uni-font-scope m-0 w-full min-w-0 p-0 font-normal sm:flex sm:min-w-full sm:justify-center ${className}`.trim()}
     >
       <RphForm
         {...(minggu !== undefined ? { minggu } : {})}

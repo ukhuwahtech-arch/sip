@@ -161,7 +161,7 @@ function renderFieldError(error?: string, showErrors = true): React.ReactNode {
   return (
     <span
       role="alert"
-      className="mt-0.5 block max-w-full break-words px-[0.25rem] text-[0.65rem] leading-tight text-red-600 sm:text-[0.8rem]"
+      className="mt-0.5 block max-w-full break-words px-[0.25rem] font-normal leading-tight text-red-600"
     >
       {error}
     </span>
@@ -178,7 +178,7 @@ export function RphTopFieldInput({
   const borderStateClass = error
     ? "border border-red-600 focus:border-red-600"
     : "border-0 focus:outline-none";
-  const sharedClass = `block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.25rem] py-[0.125rem] text-[0.7rem] leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.25rem] py-[0.125rem] font-normal leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -221,7 +221,7 @@ export function RphMidFieldInput({
   const borderStateClass = error
     ? "border border-red-600 focus:border-red-600"
     : "border-0 focus:outline-none";
-  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top font-normal leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] ${className}`.trim();
 
   if (field.inputType === "textarea") {
     if (value !== undefined || onChange !== undefined) {
@@ -308,7 +308,7 @@ export function RphBotFieldInput({
   const borderStateClass = error
     ? "border border-red-600 focus:border-red-600"
     : "border-0 focus:outline-none";
-  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top font-normal leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -524,10 +524,10 @@ export function RphFormMainContain({
   const rowClass = "h-auto";
 
   const buildLabelCellClass = (minHeightClass = ""): string =>
-    `w-[8.1em] min-w-0 max-w-full overflow-hidden border border-slate-300 p-0 text-left align-top text-[0.7rem] font-medium text-slate-900 transition-colors duration-150 sm:text-[1rem] ${minHeightClass}`.trim();
+    `w-[8.1em] min-w-0 max-w-full overflow-hidden border border-slate-300 p-0 text-left align-top font-normal text-slate-900 transition-colors duration-150 ${minHeightClass}`.trim();
 
   const buildValueCellClass = (minHeightClass = ""): string =>
-    `min-w-0 max-w-full overflow-hidden border border-slate-300 bg-white p-0 align-top text-[0.7rem] text-slate-900 sm:text-[1rem] ${minHeightClass}`.trim();
+    `min-w-0 max-w-full overflow-hidden border border-slate-300 bg-white p-0 align-top font-normal text-slate-900 ${minHeightClass}`.trim();
 
   const topLabelClass = buildLabelCellClass("min-h-[2em]");
   const topValueClass = buildValueCellClass("min-h-[2em]");
@@ -541,7 +541,7 @@ export function RphFormMainContain({
   const refleksiValueClass = buildValueCellClass("min-h-[5em]");
 
   const labelInnerClass =
-    "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.35rem] py-[0.25rem] text-left leading-snug sm:px-[0.5rem] sm:py-[0.3rem]";
+    "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.35rem] py-[0.25rem] text-left font-normal leading-snug sm:px-[0.5rem] sm:py-[0.3rem]";
   const valueInnerClass =
     "flex w-full min-w-0 max-w-full flex-col items-stretch justify-start overflow-hidden p-[0.125rem] sm:p-0 [&>*:first-child]:w-full [&>*:first-child]:min-w-0 [&>*:first-child]:max-w-full";
   const headerCellStyle: React.CSSProperties = {
@@ -631,13 +631,13 @@ export function RphFormMainContain({
       data-pulling={isAnyPulling ? "true" : "false"}
       data-pull-count={String(pullErrors.length)}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`w-full min-w-0 max-w-full overflow-hidden text-[0.7rem] sm:text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope w-full min-w-0 max-w-full overflow-hidden font-normal ${className}`.trim()}
     >
       {showErrors && pullErrors.length > 0 && (
         <div
           role="status"
           aria-live="polite"
-          className="border-b border-red-300 bg-red-50 px-[0.5rem] py-[0.25rem] text-[0.7rem] text-red-700 sm:text-[0.875rem]"
+          className="border-b border-red-300 bg-red-50 px-[0.5rem] py-[0.25rem] font-normal text-red-700"
         >
           {pullErrors.map((msg, idx) => (
             <div key={`${msg}-${idx}`}>{msg}</div>
@@ -651,7 +651,7 @@ export function RphFormMainContain({
           data-has-pull-handler={Boolean(handlePullAll)}
           data-has-validate-handler={Boolean(handleValidateAll)}
           data-has-reset-handler={Boolean(handleResetAll)}
-          className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white text-[0.7rem] text-slate-900 sm:text-[1rem]"
+          className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white font-normal text-slate-900"
         >
           <colgroup>
             <col className="w-[8.1em]" />

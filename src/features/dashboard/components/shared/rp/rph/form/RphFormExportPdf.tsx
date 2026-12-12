@@ -380,7 +380,8 @@ export function RphFormExportPdf({
       type="button"
       onClick={() => void handleClick()}
       disabled={disabled || isExporting}
-      className={`neu-button neu-button-secondary ${className}`.trim()}
+      style={{ fontFamily: "var(--neu-font-family)" }}
+      className={`uni-font-scope neu-button neu-button-secondary font-normal ${className}`.trim()}
     >
       {isExporting ? "Menjana PDF..." : label}
     </button>

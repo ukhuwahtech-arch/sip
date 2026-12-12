@@ -22,7 +22,7 @@ export function RphFormDelete({
       onClick={onDelete}
       disabled={disabled}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`neu-button neu-button-danger text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope neu-button neu-button-danger font-normal ${className}`.trim()}
     >
       {label}
     </button>

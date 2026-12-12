@@ -40,6 +40,13 @@
   --neu-text-xl: 1rem;
   --neu-text-2xl: 1rem;
 
+  /* Unified Font Scale Tokens */
+  --uni-font-very-small: 0.5rem;
+  --uni-font-small: 0.9rem;
+  --uni-font-normal: 1rem;
+  --uni-font-big: 1.2rem;
+  --uni-font-very-big: 1.5rem;
+
   /* Spacing */
   --neu-space-1: 0.25rem;
   --neu-space-2: 0.5rem;
@@ -124,6 +131,54 @@
 }
 
 @layer components {
+  /* --- Unified Scoped Font Scale --- */
+
+  .uni-font-scope {
+    --uni-font-size: var(--uni-font-very-small);
+    font-size: var(--uni-font-size);
+  }
+
+  @media (min-width: 640px) {
+    .uni-font-scope {
+      --uni-font-size: var(--uni-font-small);
+    }
+  }
+
+  .uni-font-scope,
+  .uni-font-scope * {
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-very-small,
+  .uni-font-very-small * {
+    --uni-font-size: var(--uni-font-very-small);
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-small,
+  .uni-font-small * {
+    --uni-font-size: var(--uni-font-small);
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-normal,
+  .uni-font-normal * {
+    --uni-font-size: var(--uni-font-normal);
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-big,
+  .uni-font-big * {
+    --uni-font-size: var(--uni-font-big);
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-very-big,
+  .uni-font-very-big * {
+    --uni-font-size: var(--uni-font-very-big);
+    font-size: var(--uni-font-size);
+  }
+
   /* --- Basic Building Blocks --- */
 
   .neu-flat {

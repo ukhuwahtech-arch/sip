@@ -119,7 +119,7 @@ export function AppShell({
 
   return (
     <div
-      className={`neu-flat flex min-h-dvh flex-col text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope neu-flat flex min-h-dvh flex-col font-normal ${className}`.trim()}
       style={{
         fontFamily: 'var(--neu-font-family)',
         backgroundColor: 'var(--neu-bg-base)',
@@ -162,7 +162,7 @@ export function AppShell({
             ) : null}
 
             <main
-              className={`min-w-0 flex-1 !pr-0 text-[1rem] lg:!pl-[1rem] ${
+              className={`min-w-0 flex-1 !pr-0 font-normal lg:!pl-[1rem] ${
                 showBotNav
                   ? 'pb-[4.5rem] lg:!pb-0'
                   : 'pb-[3.5rem] sm:pb-[2.5rem] lg:!pb-0'

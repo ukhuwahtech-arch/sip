@@ -16,7 +16,7 @@ export interface RphFormFooterProps {
 }
 
 const MATCHED_BUTTON_CLASSES =
-  "[&_button]:!h-auto [&_button]:!min-h-0 [&_button]:w-fit [&_button]:whitespace-nowrap [&_button]:!rounded-[var(--neu-border-radius-sm)] [&_button]:!px-[0.75em] [&_button]:!py-[0.45em] [&_button]:text-[0.7rem] [&_button]:font-medium [&_button]:leading-none sm:[&_button]:!px-[1.25em] sm:[&_button]:!py-[0.65em] sm:[&_button]:text-[1rem]";
+  "[&_button]:!h-auto [&_button]:!min-h-0 [&_button]:w-fit [&_button]:whitespace-nowrap [&_button]:!rounded-[var(--neu-border-radius-sm)] [&_button]:!px-[0.75em] [&_button]:!py-[0.45em] [&_button]:font-normal [&_button]:leading-none sm:[&_button]:!px-[1.25em] sm:[&_button]:!py-[0.65em]";
 
 export function RphFormFooter({
   data,
@@ -29,7 +29,7 @@ export function RphFormFooter({
     <footer
       aria-label="Tindakan Borang RPH"
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`flex w-full min-w-0 items-center justify-between gap-[0.75rem] px-0 py-[0.1875rem] text-[0.7rem] sm:gap-[1rem] sm:py-[0.25rem] sm:text-[1rem] ${MATCHED_BUTTON_CLASSES}`}
+      className={`uni-font-scope flex w-full min-w-0 items-center justify-between gap-[0.75rem] px-0 py-[0.1875rem] font-normal sm:gap-[1rem] sm:py-[0.25rem] ${MATCHED_BUTTON_CLASSES}`}
     >
       <RphFormDelete
         {...(onDelete !== undefined ? { onDelete } : {})}

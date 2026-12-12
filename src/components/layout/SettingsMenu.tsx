@@ -86,7 +86,7 @@ export function SettingsMenu({
   return (
     <aside
       aria-label="Menu Tetapan"
-      className={`neu-flat neu-emboss px-4 py-3 text-[1rem] ${className}`.trim()}
+      className={`uni-font-scope neu-flat neu-emboss px-4 py-3 font-normal ${className}`.trim()}
       style={{
         fontFamily: 'var(--neu-font-family)',
         borderBottom: 'var(--neu-section-divider)',
@@ -95,13 +95,13 @@ export function SettingsMenu({
       <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p
-            className="mb-0 truncate text-[1rem]"
+            className="mb-0 truncate font-normal"
             style={{ color: 'var(--neu-text-primary)' }}
           >
             {userEmail ? userEmail : 'Mod Workspace Aktif'}
           </p>
           <p
-            className="mb-0 truncate text-[1rem]"
+            className="mb-0 truncate font-normal"
             style={{ color: 'var(--neu-text-secondary)' }}
           >
             Peranan: {roleLabel}
@@ -112,7 +112,7 @@ export function SettingsMenu({
           {userEmail ? (
             <>
               <button
-                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 text-[1rem]"
+                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
                 disabled={isSigningOut}
                 type="button"
                 onClick={() => {
@@ -124,7 +124,7 @@ export function SettingsMenu({
               </button>
 
               <button
-                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 text-[1rem]"
+                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
                 disabled={isSigningOut}
                 type="button"
                 onClick={() => {
@@ -136,7 +136,7 @@ export function SettingsMenu({
               </button>
 
               <button
-                className="neu-button neu-button-danger min-h-9 gap-1.5 px-3 py-1.5 text-[1rem]"
+                className="neu-button neu-button-danger min-h-9 gap-1.5 px-3 py-1.5 font-normal"
                 disabled={isSigningOut}
                 type="button"
                 onClick={() => {
@@ -149,7 +149,7 @@ export function SettingsMenu({
             </>
           ) : (
             <a
-              className="neu-button neu-button-primary min-h-9 px-3.5 py-1.5 text-[1rem]"
+              className="neu-button neu-button-primary min-h-9 px-3.5 py-1.5 font-normal"
               href="/login"
             >
               Log Masuk
@@ -159,7 +159,7 @@ export function SettingsMenu({
           {onClose ? (
             <button
               aria-label="Tutup Menu Tetapan"
-              className="neu-button neu-button-secondary min-h-9 px-3 py-1.5 text-[1rem]"
+              className="neu-button neu-button-secondary min-h-9 px-3 py-1.5 font-normal"
               disabled={isSigningOut}
               type="button"
               onClick={onClose}
