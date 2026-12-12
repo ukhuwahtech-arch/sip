@@ -1,4 +1,4 @@
-// src/features/dashboard/components/shared/rp/rph/form/ui/PaletteUi.tsx
+// src/features/dashboard/components/ui/PaletteUi.tsx
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -19,18 +19,21 @@ export interface PaletteUiProps {
 }
 
 const DEFAULT_PALETTE_ICON_SRC = "/icons/palette.svg";
-const DEFAULT_TABLE_HEADER_COLOR = "#f1f5f9";
+const DEFAULT_TABLE_HEADER_COLOR = "#dcfce7";
 
 export const DEFAULT_PALETTE_COLORS: readonly PaletteColorOption[] = [
+  { name: "Soft Green", hex: "#dcfce7" },
   { name: "Slate", hex: "#f1f5f9" },
   { name: "Blue", hex: "#dbeafe" },
   { name: "Sky", hex: "#e0f2fe" },
   { name: "Indigo", hex: "#e0e7ff" },
   { name: "Teal", hex: "#ccfbf1" },
-  { name: "Emerald", hex: "#d1fae5" },
   { name: "Amber", hex: "#fef3c7" },
   { name: "Rose", hex: "#ffe4e6" },
 ] as const;
+
+const RAINBOW_GRADIENT =
+  "conic-gradient(from 0deg, #ff4d4d, #ffa940, #ffec3d, #52c41a, #1890ff, #722ed1, #eb2f96, #ff4d4d)";
 
 export function PaletteUi({
   value,
@@ -93,13 +96,7 @@ export function PaletteUi({
         aria-haspopup="dialog"
         aria-label={`Pilih ${label.toLowerCase()} RPH`}
         title={`Pilih ${label.toLowerCase()} (${activeColor})`}
-        style={{
-          borderWidth: "1px",
-          borderStyle: "solid",
-          borderColor: "#3b82f6",
-          padding: 0,
-        }}
-        className="m-0 inline-flex h-full w-auto shrink-0 items-center justify-center rounded-[0.25rem] border border-blue-500 bg-transparent px-[0.3rem] py-[0.1rem] leading-none shadow-none transition hover:opacity-80 sm:px-[0.45rem] sm:py-[0.15rem]"
+        className="m-0 inline-flex h-full w-auto shrink-0 items-center justify-center rounded-[0.25rem] border-0 bg-transparent px-[0.3rem] py-[0.1rem] leading-none shadow-none transition hover:opacity-80 sm:px-[0.45rem] sm:py-[0.15rem]"
       >
         <span className="m-0 flex h-full w-auto items-center justify-center gap-[0.3rem] p-0 leading-none sm:gap-[0.45rem]">
           <img
@@ -121,16 +118,9 @@ export function PaletteUi({
         <div
           role="dialog"
           aria-label={`Palet ${label.toLowerCase()} RPH`}
-          className="fixed inset-x-[1rem] top-[4.5rem] z-30 mx-auto max-w-[15rem] rounded-[0.5rem] border border-slate-300 bg-white p-[0.75rem] text-left shadow-lg sm:absolute sm:inset-x-auto sm:top-full sm:left-0 sm:mx-0 sm:mt-[0.375rem] sm:w-[15rem] sm:max-w-none"
+          className="absolute top-full left-0 z-30 mt-[0.25rem] w-[12.5rem] max-w-[calc(100vw-1rem)] rounded-[0.5rem] border border-slate-300 bg-white p-[0.65rem] text-left shadow-lg sm:mt-[0.375rem] sm:w-[14rem] sm:max-w-none sm:p-[0.75rem]"
         >
-          <div className="mb-[0.5rem] flex items-center justify-between text-[0.75rem] font-medium text-slate-700">
-            <span>{label}</span>
-            <span className="font-mono uppercase text-slate-500">
-              {activeColor}
-            </span>
-          </div>
-
-          <div className="mb-[0.75rem] grid grid-cols-4 gap-[0.5rem]">
+          <div className="grid grid-cols-4 place-items-center gap-[0.45rem] sm:gap-[0.5rem]">
             {colors.map((swatch) => {
               const isSelected =
                 activeColor.toLowerCase() === swatch.hex.toLowerCase();
@@ -145,7 +135,7 @@ export function PaletteUi({
                   aria-label={swatch.name}
                   title={swatch.name}
                   style={{ backgroundColor: swatch.hex }}
-                  className={`h-[1.75rem] w-full rounded-[0.25rem] border transition ${
+                  className={`h-[1.75rem] w-[1.75rem] shrink-0 rounded-full border transition sm:h-[2rem] sm:w-[2rem] ${
                     isSelected
                       ? "border-slate-900 ring-2 ring-slate-400"
                       : "border-slate-300 hover:scale-105"
@@ -153,18 +143,22 @@ export function PaletteUi({
                 />
               );
             })}
-          </div>
 
-          <label className="flex cursor-pointer items-center justify-between rounded-[0.25rem] border border-slate-200 px-[0.5rem] py-[0.25rem] text-[0.75rem] text-slate-700 hover:bg-slate-50">
-            <span>Warna Kustom</span>
-            <input
-              type="color"
-              value={activeColor}
-              onChange={(e) => handleSelectColor(e.target.value)}
-              aria-label="Warna kustom jadual"
-              className="h-[1.25rem] w-[1.75rem] cursor-pointer border-0 bg-transparent p-0"
-            />
-          </label>
+            <label
+              title="Custom color"
+              aria-label="Custom color"
+              style={{ background: RAINBOW_GRADIENT }}
+              className="relative flex h-[1.75rem] w-[1.75rem] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-slate-300 transition hover:scale-105 sm:h-[2rem] sm:w-[2rem]"
+            >
+              <input
+                type="color"
+                value={activeColor}
+                onChange={(e) => handleSelectColor(e.target.value)}
+                aria-label="Custom color"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+            </label>
+          </div>
         </div>
       )}
     </div>

@@ -24,7 +24,7 @@ export function RphFormHeader({
   data,
   pdfOptions,
   disabled = false,
-  tableHeaderColor = "#f1f5f9",
+  tableHeaderColor = "#dcfce7",
   onTableHeaderColorChange,
 }: RphFormHeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -86,16 +86,16 @@ export function RphFormHeader({
   return (
     <header
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className="grid w-full min-w-0 grid-cols-[1fr_auto_1fr] grid-rows-[auto_auto_auto] items-stretch border border-red-500 text-[0.7rem] text-slate-900 sm:text-[1rem]"
+      className="grid w-full min-w-0 grid-cols-[1fr_auto_1fr] grid-rows-[auto_auto_auto] items-stretch text-[0.7rem] text-slate-900 sm:text-[1rem]"
     >
       {/* Row 1, Col 1: Empty */}
       <div
-        className="col-start-1 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]"
+        className="col-start-1 row-start-1 flex h-full min-w-0 items-center justify-center px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]"
         aria-hidden="true"
       />
 
       {/* Row 1, Col 2: Jata Negara */}
-      <div className="col-start-2 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]">
+      <div className="col-start-2 row-start-1 flex h-full min-w-0 items-center justify-center px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]">
         {!imgFailed && (
           <img
             src={JATA_NEGARA_SRC}
@@ -109,7 +109,7 @@ export function RphFormHeader({
       </div>
 
       {/* Row 1, Col 3: Muat Turun button at top-right with --neu-border-radius-sm */}
-      <div className="col-start-3 row-start-1 flex h-full min-w-0 items-start justify-end border-b border-red-500 p-0">
+      <div className="col-start-3 row-start-1 flex h-full min-w-0 items-start justify-end p-0">
         <div ref={menuRef} className="relative inline-flex flex-col items-end">
           <button
             type="button"
@@ -164,25 +164,25 @@ export function RphFormHeader({
 
       {/* Row 2, Col 1: Empty */}
       <div
-        className="col-start-1 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
+        className="col-start-1 row-start-2 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
         aria-hidden="true"
       />
 
       {/* Row 2, Col 2: KEMENTERIAN PENDIDIKAN MALAYSIA */}
-      <div className="col-start-2 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]">
-        <p className="mb-0 w-full text-center text-[0.7rem] font-medium leading-none tracking-wide text-slate-500 sm:text-[1rem]">
+      <div className="col-start-2 row-start-2 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]">
+        <p className="mb-0 w-full text-center text-[0.7rem] font-bold leading-none tracking-wide text-slate-500 sm:text-[1.2rem]">
           KEMENTERIAN PENDIDIKAN MALAYSIA
         </p>
       </div>
 
       {/* Row 2, Col 3: Empty */}
       <div
-        className="col-start-3 row-start-2 flex h-full min-w-0 items-center justify-center border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
+        className="col-start-3 row-start-2 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
         aria-hidden="true"
       />
 
-      {/* Row 3, Col 1: Palet warna aligned flush left so blue border meets red cell borders */}
-      <div className="col-start-1 row-start-3 flex h-full min-w-0 items-stretch justify-start border-r border-red-500 p-0">
+      {/* Row 3, Col 1: Palet warna aligned flush left */}
+      <div className="col-start-1 row-start-3 flex h-full min-w-0 items-stretch justify-start p-0">
         <PaletteUi
           value={tableHeaderColor}
           onChange={onTableHeaderColorChange}
@@ -191,8 +191,8 @@ export function RphFormHeader({
       </div>
 
       {/* Row 3, Col 2: RANCANGAN PENGAJARAN HARIAN (MINGGU X) */}
-      <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center border-r border-red-500 px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]">
-        <p className="mb-0 w-full text-center text-[0.7rem] font-medium leading-tight tracking-wide text-slate-900 sm:text-[1rem]">
+      <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]">
+        <p className="mb-0 w-full text-center text-[0.7rem] font-bold leading-tight tracking-wide text-slate-900 sm:text-[1.2rem]">
           RANCANGAN PENGAJARAN HARIAN (MINGGU {minggu})
         </p>
       </div>

@@ -176,9 +176,9 @@ export function RphTopFieldInput({
   className = "",
 }: RphTopInputProps) {
   const borderStateClass = error
-    ? "border-red-600 focus:border-red-600"
-    : "border-black focus:border-black";
-  const sharedClass = `block w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.25rem] py-[0.125rem] text-[0.7rem] leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-[1rem] ${className}`.trim();
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const sharedClass = `block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.25rem] py-[0.125rem] text-[0.7rem] leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-[1rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -219,9 +219,9 @@ export function RphMidFieldInput({
   const syncHeight = useRowSyncedTextareaHeight(textareaRef, value);
 
   const borderStateClass = error
-    ? "border-red-600 focus:border-red-600"
-    : "border-purple-500 focus:border-purple-600";
-  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
 
   if (field.inputType === "textarea") {
     if (value !== undefined || onChange !== undefined) {
@@ -306,9 +306,9 @@ export function RphBotFieldInput({
         : "min-h-[3.5em]";
 
   const borderStateClass = error
-    ? "border-red-600 focus:border-red-600"
-    : "border-yellow-500 focus:border-yellow-600";
-  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -441,7 +441,7 @@ export function renderBotFieldInput(
 
 export function RphFormMainContain({
   className = "",
-  headerColor = "#f1f5f9",
+  headerColor = "#dcfce7",
   showErrors = true,
   initialTopValues,
   initialMidValues,
@@ -523,28 +523,22 @@ export function RphFormMainContain({
 
   const rowClass = "h-auto";
 
-  const buildLabelCellClass = (
-    borderColorClass: string,
-    minHeightClass = "",
-  ): string =>
-    `w-[8.1em] min-w-0 max-w-full overflow-hidden border ${borderColorClass} p-0 text-left align-top text-[0.7rem] font-medium text-slate-900 transition-colors duration-150 sm:text-[1rem] ${minHeightClass}`.trim();
+  const buildLabelCellClass = (minHeightClass = ""): string =>
+    `w-[8.1em] min-w-0 max-w-full overflow-hidden border border-slate-300 p-0 text-left align-top text-[0.7rem] font-medium text-slate-900 transition-colors duration-150 sm:text-[1rem] ${minHeightClass}`.trim();
 
-  const buildValueCellClass = (
-    borderColorClass: string,
-    minHeightClass = "",
-  ): string =>
-    `min-w-0 max-w-full overflow-hidden border ${borderColorClass} bg-white p-0 align-top text-[0.7rem] text-slate-900 sm:text-[1rem] ${minHeightClass}`.trim();
+  const buildValueCellClass = (minHeightClass = ""): string =>
+    `min-w-0 max-w-full overflow-hidden border border-slate-300 bg-white p-0 align-top text-[0.7rem] text-slate-900 sm:text-[1rem] ${minHeightClass}`.trim();
 
-  const topLabelClass = buildLabelCellClass("border-black");
-  const topValueClass = buildValueCellClass("border-black");
-  const midLabelClass = buildLabelCellClass("border-purple-500", "min-h-[3.5em]");
-  const midValueClass = buildValueCellClass("border-purple-500", "min-h-[3.5em]");
-  const objLabelClass = buildLabelCellClass("border-yellow-500", "min-h-[3.5em]");
-  const objValueClass = buildValueCellClass("border-yellow-500", "min-h-[3.5em]");
-  const aktivitiLabelClass = buildLabelCellClass("border-yellow-500", "min-h-[8em]");
-  const aktivitiValueClass = buildValueCellClass("border-yellow-500", "min-h-[8em]");
-  const refleksiLabelClass = buildLabelCellClass("border-yellow-500", "min-h-[5em]");
-  const refleksiValueClass = buildValueCellClass("border-yellow-500", "min-h-[5em]");
+  const topLabelClass = buildLabelCellClass("min-h-[2em]");
+  const topValueClass = buildValueCellClass("min-h-[2em]");
+  const midLabelClass = buildLabelCellClass("min-h-[3.5em]");
+  const midValueClass = buildValueCellClass("min-h-[3.5em]");
+  const objLabelClass = buildLabelCellClass("min-h-[3.5em]");
+  const objValueClass = buildValueCellClass("min-h-[3.5em]");
+  const aktivitiLabelClass = buildLabelCellClass("min-h-[8em]");
+  const aktivitiValueClass = buildValueCellClass("min-h-[8em]");
+  const refleksiLabelClass = buildLabelCellClass("min-h-[5em]");
+  const refleksiValueClass = buildValueCellClass("min-h-[5em]");
 
   const labelInnerClass =
     "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.35rem] py-[0.25rem] text-left leading-snug sm:px-[0.5rem] sm:py-[0.3rem]";
@@ -637,7 +631,7 @@ export function RphFormMainContain({
       data-pulling={isAnyPulling ? "true" : "false"}
       data-pull-count={String(pullErrors.length)}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`w-full min-w-0 max-w-full overflow-hidden border border-green-500 text-[0.7rem] sm:text-[1rem] ${className}`.trim()}
+      className={`w-full min-w-0 max-w-full overflow-hidden text-[0.7rem] sm:text-[1rem] ${className}`.trim()}
     >
       {showErrors && pullErrors.length > 0 && (
         <div
@@ -657,7 +651,7 @@ export function RphFormMainContain({
           data-has-pull-handler={Boolean(handlePullAll)}
           data-has-validate-handler={Boolean(handleValidateAll)}
           data-has-reset-handler={Boolean(handleResetAll)}
-          className="w-full min-w-0 max-w-full table-fixed border-collapse border border-green-500 bg-white text-[0.7rem] text-slate-900 sm:text-[1rem]"
+          className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white text-[0.7rem] text-slate-900 sm:text-[1rem]"
         >
           <colgroup>
             <col className="w-[8.1em]" />

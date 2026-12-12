@@ -29,7 +29,7 @@ export function RphFormFooter({
     <footer
       aria-label="Tindakan Borang RPH"
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`flex w-full min-w-0 items-center justify-between gap-[0.75rem] border border-pink-500 px-0 py-[0.1875rem] text-[0.7rem] sm:gap-[1rem] sm:py-[0.25rem] sm:text-[1rem] ${MATCHED_BUTTON_CLASSES}`}
+      className={`flex w-full min-w-0 items-center justify-between gap-[0.75rem] px-0 py-[0.1875rem] text-[0.7rem] sm:gap-[1rem] sm:py-[0.25rem] sm:text-[1rem] ${MATCHED_BUTTON_CLASSES}`}
     >
       <RphFormDelete
         {...(onDelete !== undefined ? { onDelete } : {})}

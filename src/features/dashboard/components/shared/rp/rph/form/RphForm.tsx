@@ -27,7 +27,7 @@ export function RphForm({
   downloadDisabled = false,
   className = "",
 }: RphFormProps) {
-  const [headerColor, setHeaderColor] = useState("#f1f5f9");
+  const [headerColor, setHeaderColor] = useState("#dcfce7");
 
   return (
     <section
