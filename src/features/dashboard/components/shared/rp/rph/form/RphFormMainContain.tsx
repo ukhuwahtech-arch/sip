@@ -161,7 +161,7 @@ function renderFieldError(error?: string, showErrors = true): React.ReactNode {
   return (
     <span
       role="alert"
-      className="mt-0.5 block px-[0.25rem] text-[0.65rem] leading-tight text-red-600 sm:text-[0.8rem]"
+      className="mt-0.5 block max-w-full break-words px-[0.25rem] text-[0.65rem] leading-tight text-red-600 sm:text-[0.8rem]"
     >
       {error}
     </span>
@@ -178,7 +178,7 @@ export function RphTopFieldInput({
   const borderStateClass = error
     ? "border-red-600 focus:border-red-600"
     : "border-black focus:border-black";
-  const sharedClass = `block w-full min-w-0 rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.125rem] text-[0.7rem] leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.25rem] py-[0.125rem] text-[0.7rem] leading-tight text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-[1rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -221,7 +221,7 @@ export function RphMidFieldInput({
   const borderStateClass = error
     ? "border-red-600 focus:border-red-600"
     : "border-purple-500 focus:border-purple-600";
-  const sharedClass = `block min-h-[3.5em] w-full min-w-0 resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.2rem] text-[0.7rem] leading-snug text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.25rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
 
   if (field.inputType === "textarea") {
     if (value !== undefined || onChange !== undefined) {
@@ -271,7 +271,7 @@ export function RphMidFieldInput({
         value={value ?? ""}
         onChange={(e) => onChange?.(e.target.value)}
         style={{ fontFamily: "var(--neu-font-family)" }}
-        className={`block min-h-[3.5em] w-full min-w-0 rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.2rem] text-[0.7rem] leading-snug text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.25rem] sm:text-[1rem] ${className}`.trim()}
+        className={sharedClass}
       />
     );
   }
@@ -283,7 +283,7 @@ export function RphMidFieldInput({
       aria-label={field.label}
       placeholder={field.placeholder}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`block min-h-[3.5em] w-full min-w-0 rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.2rem] text-[0.7rem] leading-snug text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.25rem] sm:text-[1rem] ${className}`.trim()}
+      className={sharedClass}
     />
   );
 }
@@ -308,7 +308,7 @@ export function RphBotFieldInput({
   const borderStateClass = error
     ? "border-red-600 focus:border-red-600"
     : "border-yellow-500 focus:border-yellow-600";
-  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.2rem] text-[0.7rem] leading-snug text-slate-900 focus:outline-none sm:px-[0.5rem] sm:py-[0.25rem] sm:text-[1rem] ${className}`.trim();
+  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden rounded-[0.25rem] border ${borderStateClass} bg-white px-[0.35rem] py-[0.25rem] text-left align-top text-[0.7rem] leading-snug text-slate-900 placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] sm:text-[1rem] ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -527,13 +527,13 @@ export function RphFormMainContain({
     borderColorClass: string,
     minHeightClass = "",
   ): string =>
-    `w-[8.1em] border ${borderColorClass} p-0 text-left align-stretch text-[0.7rem] font-medium text-slate-900 transition-colors duration-150 sm:text-[1rem] ${minHeightClass}`.trim();
+    `w-[8.1em] min-w-0 max-w-full overflow-hidden border ${borderColorClass} p-0 text-left align-top text-[0.7rem] font-medium text-slate-900 transition-colors duration-150 sm:text-[1rem] ${minHeightClass}`.trim();
 
   const buildValueCellClass = (
     borderColorClass: string,
     minHeightClass = "",
   ): string =>
-    `border ${borderColorClass} bg-white p-0 align-stretch text-[0.7rem] text-slate-900 sm:text-[1rem] ${minHeightClass}`.trim();
+    `min-w-0 max-w-full overflow-hidden border ${borderColorClass} bg-white p-0 align-top text-[0.7rem] text-slate-900 sm:text-[1rem] ${minHeightClass}`.trim();
 
   const topLabelClass = buildLabelCellClass("border-black");
   const topValueClass = buildValueCellClass("border-black");
@@ -547,9 +547,9 @@ export function RphFormMainContain({
   const refleksiValueClass = buildValueCellClass("border-yellow-500", "min-h-[5em]");
 
   const labelInnerClass =
-    "flex h-full w-full min-w-0 items-start whitespace-pre-line px-[0.35rem] py-[0.2rem] leading-snug sm:px-[0.5rem] sm:py-[0.25rem]";
+    "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.35rem] py-[0.25rem] text-left leading-snug sm:px-[0.5rem] sm:py-[0.3rem]";
   const valueInnerClass =
-    "flex h-full w-full min-w-0 flex-col p-[0.125rem] sm:p-0 [&>*:first-child]:w-full [&>*:first-child]:min-w-0";
+    "flex w-full min-w-0 max-w-full flex-col items-stretch justify-start overflow-hidden p-[0.125rem] sm:p-0 [&>*:first-child]:w-full [&>*:first-child]:min-w-0 [&>*:first-child]:max-w-full";
   const headerCellStyle: React.CSSProperties = {
     backgroundColor: headerColor,
     fontFamily: "var(--neu-font-family)",
@@ -637,7 +637,7 @@ export function RphFormMainContain({
       data-pulling={isAnyPulling ? "true" : "false"}
       data-pull-count={String(pullErrors.length)}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`w-full min-w-0 border border-green-500 text-[0.7rem] sm:text-[1rem] ${className}`.trim()}
+      className={`w-full min-w-0 max-w-full overflow-hidden border border-green-500 text-[0.7rem] sm:text-[1rem] ${className}`.trim()}
     >
       {showErrors && pullErrors.length > 0 && (
         <div
@@ -651,19 +651,19 @@ export function RphFormMainContain({
         </div>
       )}
 
-      <div className="w-full min-w-0 overflow-x-auto">
+      <div className="w-full min-w-0 max-w-full overflow-x-auto">
         <table
           aria-label="Jadual Rancangan Pengajaran Harian"
           data-has-pull-handler={Boolean(handlePullAll)}
           data-has-validate-handler={Boolean(handleValidateAll)}
           data-has-reset-handler={Boolean(handleResetAll)}
-          className="w-full min-w-0 table-fixed border-collapse border border-green-500 bg-white text-[0.7rem] text-slate-900 sm:text-[1rem]"
+          className="w-full min-w-0 max-w-full table-fixed border-collapse border border-green-500 bg-white text-[0.7rem] text-slate-900 sm:text-[1rem]"
         >
           <colgroup>
             <col className="w-[8.1em]" />
-            <col />
+            <col className="min-w-0" />
             <col className="w-[3.75rem] sm:w-[8rem]" />
-            <col />
+            <col className="min-w-0" />
           </colgroup>
           <tbody>
             <tr className={rowClass}>

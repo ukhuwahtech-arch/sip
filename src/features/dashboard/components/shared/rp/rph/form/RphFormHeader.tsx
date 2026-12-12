@@ -90,20 +90,20 @@ export function RphFormHeader({
     >
       {/* Row 1, Col 1: Empty */}
       <div
-        className="col-start-1 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.1875rem] sm:px-[0.5rem] sm:py-[0.25rem]"
+        className="col-start-1 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]"
         aria-hidden="true"
       />
 
       {/* Row 1, Col 2: Jata Negara */}
-      <div className="col-start-2 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.1875rem] sm:px-[0.5rem] sm:py-[0.25rem]">
+      <div className="col-start-2 row-start-1 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.375rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]">
         {!imgFailed && (
           <img
             src={JATA_NEGARA_SRC}
             alt="Jata Negara"
-            width={72}
-            height={60}
+            width={104}
+            height={88}
             onError={() => setImgFailed(true)}
-            className="mx-auto h-[2.25rem] w-auto shrink-0 object-contain sm:h-[4rem]"
+            className="mx-auto h-[3.049rem] w-auto shrink-0 object-contain sm:h-[5.445rem]"
           />
         )}
       </div>
@@ -121,7 +121,7 @@ export function RphFormHeader({
               borderRadius: "var(--neu-border-radius-sm)",
               fontFamily: "var(--neu-font-family)",
             }}
-            className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.75em] !py-[0.55em] text-[0.7rem] font-medium leading-none sm:!px-[1.25em] sm:!py-[0.65em] sm:text-[1rem]"
+            className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.75em] !py-[0.5em] text-[0.7rem] font-medium leading-none sm:!px-[1.25em] sm:!py-[0.6em] sm:text-[1rem]"
           >
             Muat Turun
           </button>
@@ -164,20 +164,20 @@ export function RphFormHeader({
 
       {/* Row 2, Col 1: Empty */}
       <div
-        className="col-start-1 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-[0.1875rem] sm:px-[0.75rem] sm:py-[0.25rem]"
+        className="col-start-1 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
         aria-hidden="true"
       />
 
       {/* Row 2, Col 2: KEMENTERIAN PENDIDIKAN MALAYSIA */}
-      <div className="col-start-2 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-[0.1875rem] sm:px-[0.75rem] sm:py-[0.25rem]">
-        <p className="mb-0 w-full text-center text-[0.7rem] font-medium leading-tight tracking-wide text-slate-900 sm:text-[1rem]">
+      <div className="col-start-2 row-start-2 flex h-full min-w-0 items-center justify-center border-r border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]">
+        <p className="mb-0 w-full text-center text-[0.7rem] font-medium leading-none tracking-wide text-slate-500 sm:text-[1rem]">
           KEMENTERIAN PENDIDIKAN MALAYSIA
         </p>
       </div>
 
       {/* Row 2, Col 3: Empty */}
       <div
-        className="col-start-3 row-start-2 flex h-full min-w-0 items-center justify-center border-b border-red-500 px-[0.5rem] py-[0.1875rem] sm:px-[0.75rem] sm:py-[0.25rem]"
+        className="col-start-3 row-start-2 flex h-full min-w-0 items-center justify-center border-b border-red-500 px-[0.5rem] py-0 sm:px-[0.75rem] sm:py-[0.0625rem]"
         aria-hidden="true"
       />
 
@@ -191,7 +191,7 @@ export function RphFormHeader({
       </div>
 
       {/* Row 3, Col 2: RANCANGAN PENGAJARAN HARIAN (MINGGU X) */}
-      <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center border-r border-red-500 px-[0.5rem] py-[0.1875rem] sm:px-[0.75rem] sm:py-[0.25rem]">
+      <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center border-r border-red-500 px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]">
         <p className="mb-0 w-full text-center text-[0.7rem] font-medium leading-tight tracking-wide text-slate-900 sm:text-[1rem]">
           RANCANGAN PENGAJARAN HARIAN (MINGGU {minggu})
         </p>
@@ -199,7 +199,7 @@ export function RphFormHeader({
 
       {/* Row 3, Col 3: Empty */}
       <div
-        className="col-start-3 row-start-3 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-[0.1875rem] sm:px-[0.75rem] sm:py-[0.25rem]"
+        className="col-start-3 row-start-3 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]"
         aria-hidden="true"
       />
     </header>

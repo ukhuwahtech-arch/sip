@@ -99,20 +99,20 @@ export function PaletteUi({
           borderColor: "#3b82f6",
           padding: 0,
         }}
-        className="m-0 inline-flex h-full w-auto shrink-0 items-center justify-center rounded-[0.25rem] border border-blue-500 bg-transparent px-[0.2rem] py-0 leading-none shadow-none transition hover:opacity-80"
+        className="m-0 inline-flex h-full w-auto shrink-0 items-center justify-center rounded-[0.25rem] border border-blue-500 bg-transparent px-[0.3rem] py-[0.1rem] leading-none shadow-none transition hover:opacity-80 sm:px-[0.45rem] sm:py-[0.15rem]"
       >
-        <span className="m-0 flex h-full w-auto items-center justify-center gap-[0.2rem] p-0 leading-none sm:gap-[0.3rem]">
+        <span className="m-0 flex h-full w-auto items-center justify-center gap-[0.3rem] p-0 leading-none sm:gap-[0.45rem]">
           <img
             src={iconSrc}
             alt="Palet warna"
-            width={16}
-            height={16}
-            className="m-0 block h-[0.6rem] w-[0.6rem] shrink-0 object-contain p-0 sm:h-[1.1rem] sm:w-[1.1rem]"
+            width={24}
+            height={24}
+            className="m-0 block h-[0.9rem] w-[0.9rem] shrink-0 object-contain p-0 sm:h-[1.45rem] sm:w-[1.45rem]"
           />
           <span
             aria-hidden="true"
             style={{ backgroundColor: activeColor }}
-            className="m-0 inline-block h-[0.6rem] w-[0.6rem] shrink-0 rounded-full border-0 p-0 ring-0 sm:h-[1.1rem] sm:w-[1.1rem]"
+            className="m-0 inline-block h-[0.9rem] w-[0.9rem] shrink-0 rounded-full border border-slate-300 p-0 ring-0 sm:h-[1.45rem] sm:w-[1.45rem]"
           />
         </span>
       </button>
