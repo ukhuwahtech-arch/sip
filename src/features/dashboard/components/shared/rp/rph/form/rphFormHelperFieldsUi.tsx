@@ -453,6 +453,7 @@ export function RphTopFieldInput({
 }: RphTopInputProps) {
   const isDateOrTimeInput =
     field.inputType === "date" || field.inputType === "time";
+  const resolvedPlaceholder = field.key === "subjek" ? "" : field.placeholder;
   const borderStateClass = error
     ? "border border-red-600 focus:border-red-600"
     : "border-0 focus:outline-none";
@@ -460,7 +461,7 @@ export function RphTopFieldInput({
     ? "cursor-not-allowed bg-slate-50 text-slate-700"
     : "bg-white text-slate-900";
   const responsiveSpacingClass = isDateOrTimeInput
-    ? "px-[0.15rem] py-[0.125rem] text-[0.75rem] tracking-tight sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-sm sm:tracking-normal"
+    ? "appearance-none px-[0.1rem] py-[0.125rem] text-[0.6875rem] tracking-tighter sm:appearance-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-sm sm:tracking-normal"
     : "px-[0.25rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]";
   const sharedClass = `box-border block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} text-left font-normal leading-tight focus:outline-none ${className}`.trim();
 
@@ -474,7 +475,7 @@ export function RphTopFieldInput({
         aria-disabled={disabled}
         disabled={disabled}
         readOnly={disabled}
-        placeholder={field.placeholder}
+        placeholder={resolvedPlaceholder}
         value={value ?? ""}
         onChange={(e) => onChange?.(e.target.value)}
         style={{
@@ -496,7 +497,7 @@ export function RphTopFieldInput({
       aria-disabled={disabled}
       disabled={disabled}
       readOnly={disabled}
-      placeholder={field.placeholder}
+      placeholder={resolvedPlaceholder}
       style={{
         fontFamily: "var(--neu-font-family)",
         textAlign: "left",

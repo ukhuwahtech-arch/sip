@@ -4,7 +4,7 @@ import type React from "react";
 export const RPH_ROW_CLASS = "h-auto";
 
 export function buildRphLabelCellClass(minHeightClass = ""): string {
-  return `w-[4.25rem] sm:w-[8.1em] min-w-0 max-w-full overflow-hidden border border-slate-300 p-0 text-left align-top font-normal text-slate-900 transition-colors duration-150 ${minHeightClass}`.trim();
+  return `w-[5.25rem] sm:w-[8.1em] min-w-0 max-w-full border border-slate-300 p-0 text-left align-top font-normal text-slate-900 transition-colors duration-150 ${minHeightClass}`.trim();
 }
 
 export function buildRphValueCellClass(minHeightClass = ""): string {
@@ -23,7 +23,7 @@ export const RPH_TABLE_CLASSES = {
   refleksiLabel: buildRphLabelCellClass("min-h-[5em]"),
   refleksiValue: buildRphValueCellClass("min-h-[5em]"),
   labelInner:
-    "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.3rem] py-[0.25rem] text-left font-normal leading-snug sm:px-[0.5rem] sm:py-[0.3rem]",
+    "flex w-full min-w-0 max-w-full items-start justify-start whitespace-pre-line break-words px-[0.35rem] py-[0.25rem] text-left font-normal leading-snug sm:px-[0.5rem] sm:py-[0.3rem]",
   valueInner:
     "flex w-full min-w-0 max-w-full flex-col items-stretch justify-start p-[0.125rem] sm:p-0 [&>*:first-child]:w-full [&>*:first-child]:min-w-0 [&>*:first-child]:max-w-full",
 } as const;
