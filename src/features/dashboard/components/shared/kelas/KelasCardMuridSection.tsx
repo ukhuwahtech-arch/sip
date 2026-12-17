@@ -7,27 +7,8 @@ import type { KelasMuridEntry } from './KelasCard';
 export interface KelasCardMuridSectionProps {
   namaKelas: string;
   muridEntries: readonly KelasMuridEntry[];
+  accentHex?: string | undefined;
   defaultExpanded?: boolean | undefined;
-}
-
-function ShowIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      aria-hidden="true"
-      className="h-4 w-4 shrink-0"
-    >
-      <path
-        d="M2.25 10C3.95 6.65 6.75 4.75 10 4.75C13.25 4.75 16.05 6.65 17.75 10C16.05 13.35 13.25 15.25 10 15.25C6.75 15.25 3.95 13.35 2.25 10Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="10" r="2.25" />
-    </svg>
-  );
 }
 
 function HideIcon() {
@@ -52,6 +33,7 @@ function HideIcon() {
 export function KelasCardMuridSection({
   namaKelas,
   muridEntries,
+  accentHex = '#cbd5e1',
   defaultExpanded = false,
 }: KelasCardMuridSectionProps) {
   const [showMurid, setShowMurid] = useState<boolean>(defaultExpanded);
@@ -72,14 +54,15 @@ export function KelasCardMuridSection({
           aria-expanded={showMurid}
           aria-pressed={showMurid}
           aria-label={`Togol Senarai Murid ${namaKelas}`}
-          title={showMurid ? 'Hide' : 'Show'}
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-md border transition focus:outline-none ${
+          title={showMurid ? 'Sembunyi' : 'Papar'}
+          style={{ borderColor: accentHex }}
+          className={`inline-flex h-7 w-7 items-center justify-center rounded-[var(--neu-border-radius-sm)] border transition focus:outline-none ${
             showMurid
-              ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
-              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              ? 'bg-emerald-600 text-white shadow-inner hover:bg-emerald-700'
+              : 'bg-white/95 text-slate-700 shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.9)] hover:bg-white active:shadow-inner'
           }`}
         >
-          {showMurid ? <ShowIcon /> : <HideIcon />}
+          <HideIcon />
         </button>
       </div>
 

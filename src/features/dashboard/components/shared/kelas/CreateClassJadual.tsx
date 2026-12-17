@@ -126,14 +126,6 @@ function splitClassNameLines(namaKelas: string): string[] {
   return [firstWord!, restWords.join(' ')];
 }
 
-/**
- * Enforces one contiguous (merged) block per day on the current card:
- * - If no slot is selected on `hari` yet, any free slot on `hari` is allowed
- *   (even if another class uses a different time on the same `hari`).
- * - Once a slot/block is selected on `hari`, only an immediately adjacent free slot
- *   (`minIdx - 1` or `maxIdx + 1`) is allowed so the current card never has
- *   two separate (unmerged) slots on the same day.
- */
 export function canAddPeriodToDayWithoutSplitting(
   hari: (typeof JADUAL_HARI_LIST)[number],
   targetIndex: number,
@@ -382,12 +374,15 @@ export function CreateClassJadual({
 }: CreateClassJadualProps) {
   return (
     <div
-      style={{ fontFamily: 'var(--neu-font-family)' }}
+      style={{
+        fontFamily: 'var(--neu-font-family)',
+        borderRadius: 'var(--neu-border-radius-md)',
+      }}
       className={`uni-font-scope w-full min-w-0 overflow-hidden rounded-[var(--neu-border-radius-md)] border border-slate-300 bg-white font-normal ${className}`.trim()}
     >
       <table
         aria-label="Jadual Slot Kelas Baru"
-        className="max-sm:uni-font-tiny w-full table-fixed border-collapse bg-white text-center font-normal leading-tight text-slate-900"
+        className="max-sm:uni-font-tiny w-full table-fixed border-separate border-spacing-0 bg-white text-center font-normal leading-tight text-slate-900"
       >
         <colgroup>
           <col className="w-16 sm:w-20" />
@@ -400,23 +395,31 @@ export function CreateClassJadual({
             style={{ backgroundColor: dayHeaderDarkHex }}
             className="text-white"
           >
-            <th className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 font-normal leading-tight sm:h-11 sm:px-2 sm:py-1.5">
+            <th className="h-8 whitespace-nowrap rounded-tl-[calc(var(--neu-border-radius-md)-1px)] border-b border-r border-slate-300 px-1.5 py-1 font-normal leading-tight sm:h-11 sm:px-2 sm:py-1.5">
               <span className="block">Hari/</span>
               <span className="block">Masa</span>
             </th>
-            {CREATE_CLASS_PERIOD_SLOTS.map((slot) => (
-              <th
-                key={slot.id}
-                className="h-8 break-words border border-slate-300 px-0.5 py-1 font-normal leading-tight tabular-nums sm:h-11 sm:py-1.5"
-              >
-                <div>{slot.startLabel}</div>
-                <div>{slot.endLabel}</div>
-              </th>
-            ))}
+            {CREATE_CLASS_PERIOD_SLOTS.map((slot, slotIdx) => {
+              const isLastCol = slotIdx === CREATE_CLASS_PERIOD_SLOTS.length - 1;
+              return (
+                <th
+                  key={slot.id}
+                  className={`h-8 break-words border-b border-slate-300 px-0.5 py-1 font-normal leading-tight tabular-nums sm:h-11 sm:py-1.5 ${
+                    isLastCol
+                      ? 'rounded-tr-[calc(var(--neu-border-radius-md)-1px)]'
+                      : 'border-r'
+                  }`}
+                >
+                  <div>{slot.startLabel}</div>
+                  <div>{slot.endLabel}</div>
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
-          {JADUAL_HARI_LIST.map((hari) => {
+          {JADUAL_HARI_LIST.map((hari, dayIdx) => {
+            const isLastRow = dayIdx === JADUAL_HARI_LIST.length - 1;
             const mergedSegments = buildDayMergedSegments(
               hari,
               selectedPeriods,
@@ -439,6 +442,9 @@ export function CreateClassJadual({
               );
 
               if (matchingOccupied) {
+                const isLastCellInRow =
+                  matchingOccupied.endIndex ===
+                  CREATE_CLASS_PERIOD_SLOTS.length - 1;
                 const shortCode =
                   formatSubjekShort(matchingOccupied.info.subjek) || 'TERISI';
                 const classNameLines = splitClassNameLines(
@@ -459,7 +465,15 @@ export function CreateClassJadual({
                         : ''
                     }`}
                     style={{ backgroundColor: matchingOccupied.info.colorHex }}
-                    className="h-8 min-w-0 cursor-not-allowed select-none break-words border border-slate-300 p-0 text-center align-middle text-slate-950 sm:h-11 sm:p-0.5"
+                    className={`h-8 min-w-0 cursor-not-allowed select-none break-words border-slate-300 p-0 text-center align-middle text-slate-950 sm:h-11 sm:p-0.5 ${
+                      isLastRow ? '' : 'border-b'
+                    } ${
+                      isLastCellInRow
+                        ? isLastRow
+                          ? 'rounded-br-[calc(var(--neu-border-radius-md)-1px)]'
+                          : ''
+                        : 'border-r'
+                    }`}
                   >
                     <div className="flex h-full w-full flex-col items-center justify-center overflow-hidden text-center leading-[1.15]">
                       <span className="max-w-full truncate font-normal">
@@ -483,6 +497,9 @@ export function CreateClassJadual({
                 );
                 cursor = matchingOccupied.endIndex + 1;
               } else if (matchingSelected) {
+                const isLastCellInRow =
+                  matchingSelected.endIndex ===
+                  CREATE_CLASS_PERIOD_SLOTS.length - 1;
                 cells.push(
                   <td
                     key={matchingSelected.key}
@@ -510,7 +527,15 @@ export function CreateClassJadual({
                       }
                     }}
                     style={{ backgroundColor: pickedExactHex }}
-                    className="h-8 min-w-0 cursor-pointer break-words border border-slate-300 p-0 text-center align-middle hover:brightness-95 focus:outline-none sm:h-11 sm:p-0.5"
+                    className={`h-8 min-w-0 cursor-pointer break-words border-slate-300 p-0 text-center align-middle hover:brightness-95 focus:outline-none sm:h-11 sm:p-0.5 ${
+                      isLastRow ? '' : 'border-b'
+                    } ${
+                      isLastCellInRow
+                        ? isLastRow
+                          ? 'rounded-br-[calc(var(--neu-border-radius-md)-1px)]'
+                          : ''
+                        : 'border-r'
+                    }`}
                   >
                     <div className="flex h-full w-full items-center justify-center text-center leading-tight text-slate-950">
                       <span className="font-normal">{subjectBadgeCode}</span>
@@ -520,6 +545,8 @@ export function CreateClassJadual({
                 cursor = matchingSelected.endIndex + 1;
               } else {
                 const slot = CREATE_CLASS_PERIOD_SLOTS[cursor]!;
+                const isLastCellInRow =
+                  cursor === CREATE_CLASS_PERIOD_SLOTS.length - 1;
                 const cellKey = `${hari}__${slot.id}`;
                 const isAllowed = canAddPeriodToDayWithoutSplitting(
                   hari,
@@ -550,7 +577,15 @@ export function CreateClassJadual({
                       }
                     }}
                     style={{ backgroundColor: emptyCellLightHex }}
-                    className={`h-8 min-w-0 break-words border border-slate-300 p-0 text-center align-middle focus:outline-none sm:h-11 sm:p-0.5 ${
+                    className={`h-8 min-w-0 break-words border-slate-300 p-0 text-center align-middle focus:outline-none sm:h-11 sm:p-0.5 ${
+                      isLastRow ? '' : 'border-b'
+                    } ${
+                      isLastCellInRow
+                        ? isLastRow
+                          ? 'rounded-br-[calc(var(--neu-border-radius-md)-1px)]'
+                          : ''
+                        : 'border-r'
+                    } ${
                       isBlockedSecondSlot
                         ? 'cursor-not-allowed opacity-50'
                         : 'cursor-pointer hover:brightness-95'
@@ -567,7 +602,11 @@ export function CreateClassJadual({
               <tr key={hari}>
                 <td
                   style={{ backgroundColor: dayHeaderDarkHex }}
-                  className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 text-left font-normal leading-tight text-white sm:h-11 sm:px-2 sm:py-1.5"
+                  className={`h-8 whitespace-nowrap border-r border-slate-300 px-1.5 py-1 text-left font-normal leading-tight text-white sm:h-11 sm:px-2 sm:py-1.5 ${
+                    isLastRow
+                      ? 'rounded-bl-[calc(var(--neu-border-radius-md)-1px)]'
+                      : 'border-b'
+                  }`}
                 >
                   {hari}
                 </td>

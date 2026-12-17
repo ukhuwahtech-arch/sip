@@ -763,7 +763,7 @@ export function KelasCard({
 
           <div className="flex shrink-0 items-center gap-1.5">
             <span
-              className={`rounded-[var(--neu-border-radius-sm)] border px-3 py-1 font-normal ${activeTheme.badgeClass}`}
+              className={`rounded-[var(--neu-border-radius-sm)] border px-3 py-1 font-normal shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.85)] ${activeTheme.badgeClass}`}
             >
               {displayedSubjek}
             </span>
@@ -776,7 +776,8 @@ export function KelasCard({
                 aria-haspopup="menu"
                 aria-label={`Pilihan tindakan ${kelasHeadingLabel}`}
                 title="Tindakan"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-300/90 bg-white/90 text-slate-700 transition hover:bg-white focus:outline-none"
+                style={{ borderColor: activeTheme.headerHex }}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--neu-border-radius-sm)] border bg-white/95 text-slate-700 shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.9)] transition hover:bg-white active:shadow-inner focus:outline-none"
               >
                 <EllipsisVerticalIcon />
               </button>
@@ -784,7 +785,7 @@ export function KelasCard({
               {menuOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 z-30 mt-1.5 w-32 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-left shadow-lg"
+                  className="absolute right-0 z-30 mt-1.5 w-32 overflow-hidden rounded-[var(--neu-border-radius-sm)] border border-slate-200 bg-white py-1 text-left shadow-lg"
                 >
                   <button
                     type="button"
@@ -835,6 +836,7 @@ export function KelasCard({
           tahun={targetActionKelas.tahun}
           subjek={targetActionKelas.subjek}
           rpmEntries={rpmEntries}
+          accentHex={activeTheme.headerHex}
           defaultExpanded={defaultExpanded}
         />
 
@@ -842,6 +844,7 @@ export function KelasCard({
         <KelasCardMuridSection
           namaKelas={targetActionKelas.namaKelas}
           muridEntries={muridEntries}
+          accentHex={activeTheme.headerHex}
           defaultExpanded={defaultExpanded}
         />
       </div>

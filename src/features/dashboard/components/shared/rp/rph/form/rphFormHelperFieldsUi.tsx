@@ -13,6 +13,19 @@ import type { DropdownOptionItem } from "./rphFormHelperTimeAndClass";
 
 const MANUAL_ENTRY_SENTINEL = "__MANUAL_ENTRY__";
 
+function formatIsoDateToDdMmYy(isoDate: string): string {
+  const trimmed = isoDate.trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (!match) {
+    return trimmed;
+  }
+  const [, year, month, day] = match;
+  if (!year || !month || !day) {
+    return trimmed;
+  }
+  return `${day}/${month}/${year.slice(-2)}`;
+}
+
 export interface RphFieldInputProps<
   TField extends { key: string; label: string; placeholder: string },
 > {
@@ -451,6 +464,8 @@ export function RphTopFieldInput({
   className = "",
   disabled = false,
 }: RphTopInputProps) {
+  const datePickerRef = useRef<HTMLInputElement | null>(null);
+  const isDateInput = field.inputType === "date";
   const isDateOrTimeInput =
     field.inputType === "date" || field.inputType === "time";
   const resolvedPlaceholder = field.key === "subjek" ? "" : field.placeholder;
@@ -461,9 +476,67 @@ export function RphTopFieldInput({
     ? "cursor-not-allowed bg-slate-50 text-slate-700"
     : "bg-white text-slate-900";
   const responsiveSpacingClass = isDateOrTimeInput
-    ? "appearance-none px-[0.1rem] py-[0.125rem] text-[0.6875rem] tracking-tighter sm:appearance-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-sm sm:tracking-normal"
+    ? "appearance-none px-[0.2rem] py-[0.125rem] text-[0.75rem] tracking-tight sm:appearance-none sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-sm sm:tracking-normal"
     : "px-[0.25rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]";
-  const sharedClass = `box-border block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} text-left font-normal leading-tight focus:outline-none ${className}`.trim();
+  const sharedClass = `box-border block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} text-left font-normal leading-tight focus:outline-none [&::-webkit-datetime-edit]:float-left [&::-webkit-datetime-edit]:justify-start [&::-webkit-datetime-edit]:text-left [&::-webkit-date-and-time-value]:text-left ${className}`.trim();
+
+  if (isDateInput) {
+    const currentIso = value ?? "";
+    const formattedDisplay = currentIso ? formatIsoDateToDdMmYy(currentIso) : "";
+
+    const openNativeDatePicker = () => {
+      if (disabled) return;
+      const inputEl = datePickerRef.current;
+      if (!inputEl) return;
+      try {
+        if (typeof inputEl.showPicker === "function") {
+          inputEl.showPicker();
+          return;
+        }
+      } catch {
+        // Fallback to focus/click on iOS Safari and older browsers
+      }
+      inputEl.focus();
+      inputEl.click();
+    };
+
+    return (
+      <div
+        className={`relative box-border flex min-h-[2em] w-full min-w-0 max-w-full items-center justify-start overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} ${className}`.trim()}
+      >
+        <span
+          onClick={openNativeDatePicker}
+          style={{
+            fontFamily: "var(--neu-font-family)",
+            textAlign: "left",
+          }}
+          className={`pointer-events-auto block w-full min-w-0 flex-1 truncate text-left font-normal leading-tight ${
+            formattedDisplay ? "text-slate-900" : "text-slate-400"
+          }`}
+        >
+          {formattedDisplay || resolvedPlaceholder || "dd/mm/yy"}
+        </span>
+
+        <input
+          ref={datePickerRef}
+          type="date"
+          name={field.key}
+          aria-label={field.label}
+          aria-invalid={Boolean(error)}
+          aria-disabled={disabled}
+          disabled={disabled}
+          readOnly={disabled}
+          value={currentIso}
+          onChange={(e) => onChange?.(e.target.value)}
+          style={{
+            fontFamily: "var(--neu-font-family)",
+            textAlign: "left",
+          }}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+        />
+      </div>
+    );
+  }
 
   if (value !== undefined || onChange !== undefined) {
     return (

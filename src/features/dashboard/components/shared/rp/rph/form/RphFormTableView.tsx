@@ -323,7 +323,7 @@ export function RphFormTableView({
         className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white font-normal text-slate-900"
       >
         <colgroup>
-          <col className="w-[4.25rem] sm:w-[8.1em]" />
+          <col className="w-[5.5rem] sm:w-[8.1em]" />
           <col className="min-w-0" />
           <col className="w-[4.25rem] sm:w-[8rem]" />
           <col className="min-w-0" />

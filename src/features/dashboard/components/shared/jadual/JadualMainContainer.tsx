@@ -1016,14 +1016,18 @@ export function JadualMainContainer({
       className={`uni-font-scope neu-card !ml-0 !mr-0 w-full overflow-x-auto !px-0 font-normal ${className}`.trim()}
     >
       <div className="mb-4 flex items-center justify-between gap-3 px-[1.5rem]">
-        <h2 className="m-0">Jadual Mengajar</h2>
+        <h2 className="m-0 font-normal">Jadual Mengajar</h2>
 
         <button
           type="button"
           disabled={isSavingKelas}
           onClick={() => setIsCreateKelasOpen((prev) => !prev)}
           aria-expanded={isCreateKelasOpen}
-          className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !px-[0.85em] !py-[0.45em] font-normal leading-none disabled:opacity-50 sm:!px-[1.15em] sm:!py-[0.55em]"
+          style={{
+            borderRadius: 'var(--neu-border-radius-sm)',
+            fontFamily: 'var(--neu-font-family)',
+          }}
+          className="neu-button neu-button-primary !h-auto !min-h-0 w-auto min-w-[5.25rem] whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.65em] !py-[0.42em] text-xs font-normal leading-none disabled:opacity-50 sm:min-w-0 sm:!px-[1.25em] sm:!py-[0.6em] sm:text-sm"
         >
           {isSavingKelas
             ? 'Menyimpan...'
@@ -1036,7 +1040,7 @@ export function JadualMainContainer({
       {errorMessage ? (
         <div
           role="alert"
-          className="mb-4 px-[1.5rem] text-sm font-normal text-rose-700"
+          className="mb-4 px-[1.5rem] font-normal text-rose-700"
         >
           {errorMessage}
         </div>
@@ -1054,7 +1058,7 @@ export function JadualMainContainer({
         {isLoading &&
         kelasList === undefined &&
         fetchedKelasList.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center font-normal text-slate-500">
             Memuatkan jadual...
           </div>
         ) : mergedKelasCard ? (

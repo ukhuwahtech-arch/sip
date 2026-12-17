@@ -398,12 +398,15 @@ export function JadualSubjek({
 
   return (
     <div
-      style={{ fontFamily: 'var(--neu-font-family)' }}
+      style={{
+        fontFamily: 'var(--neu-font-family)',
+        borderRadius: 'var(--neu-border-radius-md)',
+      }}
       className={`uni-font-scope w-full min-w-0 overflow-hidden rounded-[var(--neu-border-radius-md)] border border-slate-300 bg-white font-normal ${className}`.trim()}
     >
       <table
         aria-label="Jadual Subjek Kelas"
-        className="max-sm:uni-font-tiny w-full table-fixed border-collapse bg-white text-center font-normal leading-tight text-slate-900"
+        className="max-sm:uni-font-tiny w-full table-fixed border-separate border-spacing-0 bg-white text-center font-normal leading-tight text-slate-900"
       >
         <colgroup>
           <col className="w-16 sm:w-20" />
@@ -416,16 +419,21 @@ export function JadualSubjek({
             style={{ backgroundColor: headerBgColor }}
             className="transition-colors"
           >
-            <th className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 font-normal leading-tight sm:h-11 sm:px-2 sm:py-1.5">
+            <th className="h-8 whitespace-nowrap rounded-tl-[calc(var(--neu-border-radius-md)-1px)] border-b border-r border-slate-300 px-1.5 py-1 font-normal leading-tight sm:h-11 sm:px-2 sm:py-1.5">
               <span className="block">Hari/</span>
               <span className="block">Masa</span>
             </th>
-            {blocks.map((block) => {
+            {blocks.map((block, blockIdx) => {
               const [startTime, endTime] = splitTimeBlock(block);
+              const isLastCol = blockIdx === blocks.length - 1;
               return (
                 <th
                   key={block}
-                  className="h-8 break-words border border-slate-300 px-0.5 py-1 font-normal leading-tight tabular-nums sm:h-11 sm:py-1.5"
+                  className={`h-8 break-words border-b border-slate-300 px-0.5 py-1 font-normal leading-tight tabular-nums sm:h-11 sm:py-1.5 ${
+                    isLastCol
+                      ? 'rounded-tr-[calc(var(--neu-border-radius-md)-1px)]'
+                      : 'border-r'
+                  }`}
                 >
                   <span className="block">{startTime}</span>
                   {endTime ? <span className="block">{endTime}</span> : null}
@@ -435,7 +443,8 @@ export function JadualSubjek({
           </tr>
         </thead>
         <tbody>
-          {JADUAL_HARI_LIST.map((hari) => {
+          {JADUAL_HARI_LIST.map((hari, dayIdx) => {
+            const isLastRow = dayIdx === JADUAL_HARI_LIST.length - 1;
             const daySlots = slots.filter(
               (slot) => slot.hari.trim().toLowerCase() === hari.toLowerCase(),
             );
@@ -452,12 +461,17 @@ export function JadualSubjek({
             });
 
             const mergedCells = mergeAdjacentCells(rawCells, activeSlotBg);
+            let runningColStart = 0;
 
             return (
               <tr key={hari}>
                 <td
                   style={{ backgroundColor: emptySlotBgColor }}
-                  className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 text-left font-normal leading-tight text-slate-900 sm:h-11 sm:px-2 sm:py-1.5"
+                  className={`h-8 whitespace-nowrap border-r border-slate-300 px-1.5 py-1 text-left font-normal leading-tight text-slate-900 sm:h-11 sm:px-2 sm:py-1.5 ${
+                    isLastRow
+                      ? 'rounded-bl-[calc(var(--neu-border-radius-md)-1px)]'
+                      : 'border-b'
+                  }`}
                 >
                   {hari}
                 </td>
@@ -468,6 +482,9 @@ export function JadualSubjek({
                     hasMatchedSlot && firstSlot
                       ? resolveSlotColor(firstSlot, activeSlotBg)
                       : emptySlotBgColor;
+                  const isLastCellInRow =
+                    runningColStart + cell.colSpan === blocks.length;
+                  runningColStart += cell.colSpan;
 
                   return (
                     <td
@@ -486,7 +503,15 @@ export function JadualSubjek({
                               ? emptySlotBgColor
                               : emptySlotBgColor,
                       }}
-                      className={`h-8 min-w-0 break-words border border-slate-300 p-0 text-center align-middle sm:h-11 sm:p-0.5 ${
+                      className={`h-8 min-w-0 break-words border-slate-300 p-0 text-center align-middle sm:h-11 sm:p-0.5 ${
+                        isLastRow ? '' : 'border-b'
+                      } ${
+                        isLastCellInRow
+                          ? isLastRow
+                            ? 'rounded-br-[calc(var(--neu-border-radius-md)-1px)]'
+                            : ''
+                          : 'border-r'
+                      } ${
                         hasMatchedSlot && onSelectSlot
                           ? 'cursor-pointer transition hover:brightness-95'
                           : ''

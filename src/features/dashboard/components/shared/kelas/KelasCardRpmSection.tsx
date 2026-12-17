@@ -18,6 +18,7 @@ export interface KelasCardRpmSectionProps {
   tahun: number | string;
   subjek: string;
   rpmEntries: readonly KelasRpmEntry[];
+  accentHex?: string | undefined;
   defaultExpanded?: boolean | undefined;
 }
 
@@ -39,22 +40,15 @@ function extractWeekNumber(mingguLabel: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function ShowIcon() {
+function DownTriangleIcon() {
   return (
     <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
+      viewBox="0 0 12 12"
+      fill="currentColor"
       aria-hidden="true"
-      className="h-4 w-4 shrink-0"
+      className="pointer-events-none h-2.5 w-2.5 shrink-0 text-slate-700"
     >
-      <path
-        d="M2.25 10C3.95 6.65 6.75 4.75 10 4.75C13.25 4.75 16.05 6.65 17.75 10C16.05 13.35 13.25 15.25 10 15.25C6.75 15.25 3.95 13.35 2.25 10Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="10" r="2.25" />
+      <path d="M2.1 4.2L6 8.4L9.9 4.2H2.1Z" />
     </svg>
   );
 }
@@ -113,6 +107,7 @@ export function KelasCardRpmSection({
   namaKelas,
   tahun,
   rpmEntries,
+  accentHex = '#cbd5e1',
   defaultExpanded = false,
 }: KelasCardRpmSectionProps) {
   const effectiveClassId = classId || rptId;
@@ -277,6 +272,10 @@ export function KelasCardRpmSection({
     }
   };
 
+  const controlSurfaceStyle: React.CSSProperties = {
+    borderColor: accentHex,
+  };
+
   return (
     <div className="min-w-0 space-y-2 border-t border-slate-300/70 pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -287,16 +286,22 @@ export function KelasCardRpmSection({
           >
             Rancangan Pengajaran
           </label>
-          <select
-            id={`kelas-rpm-scope-${effectiveClassId ?? namaKelas}`}
-            aria-label="Pilih jenis Rancangan Pengajaran"
-            value={planScope}
-            onChange={(e) => setPlanScope(e.target.value as PlanScopeMode)}
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-normal text-slate-800 focus:border-slate-500 focus:outline-none"
-          >
-            <option value="Mingguan">Mingguan</option>
-            <option value="Tahunan">Tahunan</option>
-          </select>
+          <div className="relative inline-flex items-center">
+            <select
+              id={`kelas-rpm-scope-${effectiveClassId ?? namaKelas}`}
+              aria-label="Pilih jenis Rancangan Pengajaran"
+              value={planScope}
+              onChange={(e) => setPlanScope(e.target.value as PlanScopeMode)}
+              style={controlSurfaceStyle}
+              className="appearance-none rounded-[var(--neu-border-radius-sm)] border bg-white/95 py-1 pr-6 pl-2.5 text-xs font-normal text-slate-800 shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.9)] transition hover:bg-white focus:border-slate-500 focus:outline-none"
+            >
+              <option value="Mingguan">Mingguan</option>
+              <option value="Tahunan">Tahunan</option>
+            </select>
+            <span className="pointer-events-none absolute right-2 flex items-center">
+              <DownTriangleIcon />
+            </span>
+          </div>
           {showRpm && filteredItems.length > 0 ? (
             <span className="shrink-0 font-normal text-slate-500">
               ({filteredItems.length})
@@ -306,18 +311,24 @@ export function KelasCardRpmSection({
 
         <div className="flex items-center gap-2">
           {planScope === 'Mingguan' ? (
-            <select
-              aria-label="Pilih minggu"
-              value={selectedWeekFilter}
-              onChange={(e) => setSelectedWeekFilter(e.target.value)}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-normal text-slate-800 focus:border-slate-500 focus:outline-none"
-            >
-              {weekOptions.map((weekOption) => (
-                <option key={weekOption} value={weekOption}>
-                  {weekOption}
-                </option>
-              ))}
-            </select>
+            <div className="relative inline-flex items-center">
+              <select
+                aria-label="Pilih minggu"
+                value={selectedWeekFilter}
+                onChange={(e) => setSelectedWeekFilter(e.target.value)}
+                style={controlSurfaceStyle}
+                className="appearance-none rounded-[var(--neu-border-radius-sm)] border bg-white/95 py-1 pr-6 pl-2.5 text-xs font-normal text-slate-800 shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.9)] transition hover:bg-white focus:border-slate-500 focus:outline-none"
+              >
+                {weekOptions.map((weekOption) => (
+                  <option key={weekOption} value={weekOption}>
+                    {weekOption}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-2 flex items-center">
+                <DownTriangleIcon />
+              </span>
+            </div>
           ) : null}
 
           <button
@@ -326,14 +337,15 @@ export function KelasCardRpmSection({
             aria-expanded={showRpm}
             aria-pressed={showRpm}
             aria-label={`Togol Rancangan Pengajaran ${planScope} ${namaKelas}`}
-            title={showRpm ? 'Hide' : 'Show'}
-            className={`inline-flex h-7 w-7 items-center justify-center rounded-md border transition focus:outline-none ${
+            title={showRpm ? 'Sembunyi' : 'Papar'}
+            style={controlSurfaceStyle}
+            className={`inline-flex h-7 w-7 items-center justify-center rounded-[var(--neu-border-radius-sm)] border transition focus:outline-none ${
               showRpm
-                ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'bg-emerald-600 text-white shadow-inner hover:bg-emerald-700'
+                : 'bg-white/95 text-slate-700 shadow-[2px_2px_6px_rgba(15,23,42,0.08),-2px_-2px_6px_rgba(255,255,255,0.9)] hover:bg-white active:shadow-inner'
             }`}
           >
-            {showRpm ? <ShowIcon /> : <HideIcon />}
+            <HideIcon />
           </button>
         </div>
       </div>
