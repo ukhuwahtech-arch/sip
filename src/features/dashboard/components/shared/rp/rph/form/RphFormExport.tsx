@@ -86,7 +86,7 @@ export function RphFormExport({
     <div
       ref={menuRef}
       style={{ fontFamily: "var(--neu-font-family)" }}
-      className={`uni-font-scope relative inline-flex min-w-0 flex-col font-normal ${className}`.trim()}
+      className={`uni-font-scope relative inline-flex w-auto min-w-0 flex-col font-normal ${className}`.trim()}
     >
       <button
         type="button"
@@ -94,7 +94,7 @@ export function RphFormExport({
         disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        className="neu-button neu-button-primary w-full whitespace-nowrap rounded-[0.75rem] px-[0.95em] py-[0.55em] font-normal leading-none sm:rounded-[0.75rem] sm:px-[1.25em] sm:py-[0.65em]"
+        className="neu-button neu-button-primary !h-auto !min-h-0 w-auto min-w-[5.25rem] whitespace-nowrap rounded-[0.75rem] px-[0.65em] py-[0.42em] text-xs font-normal leading-none sm:min-w-0 sm:rounded-[0.75rem] sm:px-[1.25em] sm:py-[0.65em] sm:text-sm"
       >
         {label}
       </button>
@@ -102,14 +102,14 @@ export function RphFormExport({
       {isOpen && (
         <div
           role="menu"
-          className={`absolute z-20 flex w-full min-w-[6rem] flex-col gap-[0.25rem] sm:w-full sm:min-w-0 sm:gap-[0.375rem] ${mobilePositionClass} ${desktopPositionClass}`}
+          className={`absolute z-20 flex w-full min-w-[5.25rem] flex-col gap-[0.25rem] sm:w-full sm:min-w-0 sm:gap-[0.375rem] ${mobilePositionClass} ${desktopPositionClass}`}
         >
           <button
             type="button"
             role="menuitem"
             onClick={handleDocxClick}
             disabled={disabled}
-            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em]"
+            className="neu-button neu-button-secondary !h-auto !min-h-0 w-full rounded-[0.625rem] px-[0.65em] py-[0.38em] text-center text-xs font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em] sm:text-sm"
           >
             .docx
           </button>
@@ -119,7 +119,7 @@ export function RphFormExport({
             role="menuitem"
             onClick={handlePdfClick}
             disabled={disabled}
-            className="neu-button neu-button-secondary w-full rounded-[0.625rem] px-[0.8em] py-[0.45em] text-center font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em]"
+            className="neu-button neu-button-secondary !h-auto !min-h-0 w-full rounded-[0.625rem] px-[0.65em] py-[0.38em] text-center text-xs font-normal leading-none sm:rounded-[0.625rem] sm:px-[1em] sm:py-[0.5em] sm:text-sm"
           >
             .pdf
           </button>

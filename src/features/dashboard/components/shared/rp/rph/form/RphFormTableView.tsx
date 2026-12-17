@@ -77,7 +77,7 @@ export interface RphFormTableViewProps {
 }
 
 const CONSTRAINED_INPUT_WRAPPER_CLASS =
-  "[&_input]:w-full [&_input]:min-w-0 [&_input]:max-w-full [&_select]:w-full [&_select]:min-w-0 [&_select]:max-w-full [&_textarea]:w-full [&_textarea]:min-w-0 [&_textarea]:max-w-full";
+  "box-border min-w-0 max-w-full [&_input]:box-border [&_input]:w-full [&_input]:min-w-0 [&_input]:max-w-full [&_select]:box-border [&_select]:w-full [&_select]:min-w-0 [&_select]:max-w-full [&_textarea]:box-border [&_textarea]:w-full [&_textarea]:min-w-0 [&_textarea]:max-w-full";
 
 export function RphFormTableView({
   headerColor,
@@ -323,9 +323,9 @@ export function RphFormTableView({
         className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white font-normal text-slate-900"
       >
         <colgroup>
-          <col className="w-[5.25rem] sm:w-[8.1em]" />
+          <col className="w-[4.25rem] sm:w-[8.1em]" />
           <col className="min-w-0" />
-          <col className="w-[4.5rem] sm:w-[8rem]" />
+          <col className="w-[4.25rem] sm:w-[8rem]" />
           <col className="min-w-0" />
         </colgroup>
         <tbody>
@@ -339,7 +339,7 @@ export function RphFormTableView({
                 {namaField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.topValue}>
+            <td colSpan={3} className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(namaField)}
             </td>
           </tr>
@@ -353,7 +353,7 @@ export function RphFormTableView({
                 {subjekField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(subjekField)}
             </td>
             <th
@@ -365,7 +365,7 @@ export function RphFormTableView({
                 {kelasField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(kelasField)}
             </td>
           </tr>
@@ -379,7 +379,7 @@ export function RphFormTableView({
                 {hariField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(hariField)}
             </td>
             <th
@@ -391,7 +391,7 @@ export function RphFormTableView({
                 {tarikhField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(tarikhField)}
             </td>
           </tr>
@@ -405,7 +405,7 @@ export function RphFormTableView({
                 {masaField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(masaField)}
             </td>
             <th
@@ -417,7 +417,7 @@ export function RphFormTableView({
                 {hinggaField.label}
               </div>
             </th>
-            <td className={RPH_TABLE_CLASSES.topValue}>
+            <td className={`${RPH_TABLE_CLASSES.topValue} min-w-0`}>
               {renderTopCell(hinggaField)}
             </td>
           </tr>
@@ -431,7 +431,7 @@ export function RphFormTableView({
                 {temaBidangTajukField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.midValue}>
+            <td colSpan={3} className={`${RPH_TABLE_CLASSES.midValue} min-w-0`}>
               {renderMidCell(temaBidangTajukField)}
             </td>
           </tr>
@@ -445,7 +445,7 @@ export function RphFormTableView({
                 {standardKandunganField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.midValue}>
+            <td colSpan={3} className={`${RPH_TABLE_CLASSES.midValue} min-w-0`}>
               {renderMidCell(standardKandunganField)}
             </td>
           </tr>
@@ -459,7 +459,7 @@ export function RphFormTableView({
                 {standardPembelajaranField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.midValue}>
+            <td colSpan={3} className={`${RPH_TABLE_CLASSES.midValue} min-w-0`}>
               {renderMidCell(standardPembelajaranField)}
             </td>
           </tr>
@@ -473,7 +473,7 @@ export function RphFormTableView({
                 {objektifPembelajaranField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.objValue}>
+            <td colSpan={3} className={`${RPH_TABLE_CLASSES.objValue} min-w-0`}>
               {renderBotCell(objektifPembelajaranField)}
             </td>
           </tr>
@@ -487,7 +487,10 @@ export function RphFormTableView({
                 {aktivitiPdpcField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.aktivitiValue}>
+            <td
+              colSpan={3}
+              className={`${RPH_TABLE_CLASSES.aktivitiValue} min-w-0`}
+            >
               {renderBotCell(aktivitiPdpcField)}
             </td>
           </tr>
@@ -501,7 +504,10 @@ export function RphFormTableView({
                 {refleksiField.label}
               </div>
             </th>
-            <td colSpan={3} className={RPH_TABLE_CLASSES.refleksiValue}>
+            <td
+              colSpan={3}
+              className={`${RPH_TABLE_CLASSES.refleksiValue} min-w-0`}
+            >
               {renderBotCell(refleksiField)}
             </td>
           </tr>

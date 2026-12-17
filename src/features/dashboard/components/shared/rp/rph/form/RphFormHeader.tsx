@@ -113,7 +113,7 @@ export function RphFormHeader({
 
       {/* Row 1, Col 3: Muat Turun button at top-right with --neu-border-radius-sm */}
       <div className="col-start-3 row-start-1 flex h-full min-w-0 items-start justify-end p-0">
-        <div ref={menuRef} className="relative inline-flex flex-col items-end">
+        <div ref={menuRef} className="relative inline-flex w-auto flex-col items-end">
           <button
             type="button"
             onClick={handleToggle}
@@ -124,7 +124,7 @@ export function RphFormHeader({
               borderRadius: "var(--neu-border-radius-sm)",
               fontFamily: "var(--neu-font-family)",
             }}
-            className="neu-button neu-button-primary !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.75em] !py-[0.5em] font-normal leading-none sm:!px-[1.25em] sm:!py-[0.6em]"
+            className="neu-button neu-button-primary !h-auto !min-h-0 w-auto min-w-[5.25rem] whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.65em] !py-[0.42em] text-xs font-normal leading-none sm:min-w-0 sm:!px-[1.25em] sm:!py-[0.6em] sm:text-sm"
           >
             Muat Turun
           </button>
@@ -132,7 +132,7 @@ export function RphFormHeader({
           {isOpen && (
             <div
               role="menu"
-              className="absolute top-full right-0 z-20 mt-[0.25rem] flex w-[4.25rem] flex-col gap-[0.15rem] sm:mt-[0.375rem] sm:w-full sm:gap-[0.375rem]"
+              className="absolute top-full right-0 z-20 mt-[0.25rem] flex w-full min-w-[5.25rem] flex-col gap-[0.15rem] sm:mt-[0.375rem] sm:w-full sm:min-w-0 sm:gap-[0.375rem]"
             >
               <button
                 type="button"
@@ -143,7 +143,7 @@ export function RphFormHeader({
                   borderRadius: "var(--neu-border-radius-sm)",
                   fontFamily: "var(--neu-font-family)",
                 }}
-                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center font-normal leading-none sm:!px-[1em] sm:!py-[0.5em]"
+                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.38em] text-center text-xs font-normal leading-none sm:!px-[1em] sm:!py-[0.5em] sm:text-sm"
               >
                 .docx
               </button>
@@ -156,7 +156,7 @@ export function RphFormHeader({
                   borderRadius: "var(--neu-border-radius-sm)",
                   fontFamily: "var(--neu-font-family)",
                 }}
-                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.4em] text-center font-normal leading-none sm:!px-[1em] sm:!py-[0.5em]"
+                className="neu-button neu-button-secondary !h-auto !min-h-0 w-full !rounded-[var(--neu-border-radius-sm)] !border-0 !px-[0.6em] !py-[0.38em] text-center text-xs font-normal leading-none sm:!px-[1em] sm:!py-[0.5em] sm:text-sm"
               >
                 .pdf
               </button>

@@ -105,22 +105,42 @@ export function renderFieldError(
   );
 }
 
-function TraceIconSvg({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function TraceIconSvg({ className = "h-6 w-6 sm:h-7 sm:w-7" }: { className?: string }) {
+  const gradientId = React.useId().replace(/:/g, "");
+
   return (
     <svg
       viewBox="0 0 20 20"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <path d="M4 15.5V4.5" />
-      <path d="M4 6.5h7.5l2 2-2 2H4" />
-      <path d="M9.5 13.5H16" />
-      <circle cx="15" cy="13.5" r="1.5" />
+      <defs>
+        <linearGradient
+          id={gradientId}
+          x1="2.5"
+          y1="2.5"
+          x2="17.5"
+          y2="17.5"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="55%" stopColor="#7c3aed" />
+          <stop offset="100%" stopColor="#ec4899" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M9.2 3.2L10.6 7.4L14.8 8.8L10.6 10.2L9.2 14.4L7.8 10.2L3.6 8.8L7.8 7.4L9.2 3.2Z"
+        fill={`url(#${gradientId})`}
+      />
+      <path
+        d="M15.2 2.8L15.8 4.6L17.6 5.2L15.8 5.8L15.2 7.6L14.6 5.8L12.8 5.2L14.6 4.6L15.2 2.8Z"
+        fill="#8b5cf6"
+      />
+      <path
+        d="M14.5 12.6L15 14L16.4 14.5L15 15L14.5 16.4L14 15L12.6 14.5L14 14L14.5 12.6Z"
+        fill="#ec4899"
+      />
     </svg>
   );
 }
@@ -210,7 +230,7 @@ export function MultiLineDropdownField({
               requestAnimationFrame(syncHeight);
             }}
             style={{ fontFamily: "var(--neu-font-family)" }}
-            className={`min-h-[2.5em] min-w-0 flex-1 resize-none whitespace-pre-line bg-transparent font-normal leading-snug focus:outline-none ${inputTextColorClass} ${className}`.trim()}
+            className={`min-h-[2.5em] min-w-0 flex-1 resize-none whitespace-pre-line bg-transparent text-left font-normal leading-snug focus:outline-none ${inputTextColorClass} ${className}`.trim()}
           />
 
           {options.length > 0 && (
@@ -236,20 +256,27 @@ export function MultiLineDropdownField({
           <button
             type="button"
             name={`${name}Trace`}
-            aria-label="Trace kemajuan tema dari RPT"
-            title="Trace kemajuan tema berdasarkan RPT"
+            aria-label={
+              isTracing
+                ? "Tracing kemajuan tema dari RPT"
+                : "Trace kemajuan tema dari RPT"
+            }
+            title={
+              isTracing
+                ? "Tracing kemajuan tema berdasarkan RPT..."
+                : "Trace kemajuan tema berdasarkan RPT"
+            }
             disabled={disabled || isTracing}
             onClick={() => {
               setIsOpen(false);
               void onTrace();
             }}
             style={{ fontFamily: "var(--neu-font-family)" }}
-            className="ml-auto inline-flex min-h-[2.25em] shrink-0 items-center gap-1 rounded-[0.25rem] border border-slate-300 bg-slate-50 px-2.5 py-1 font-normal text-slate-800 transition-colors hover:bg-slate-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="ml-auto inline-flex min-h-[2.25em] shrink-0 items-center justify-center rounded-[0.25rem] border border-indigo-200 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 px-2.5 py-1 font-normal text-indigo-950 transition-colors hover:border-indigo-300 hover:from-indigo-100 hover:via-purple-100 hover:to-pink-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[2.75em] sm:px-3.5 sm:py-1.5"
           >
-            <TraceIconSvg className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-            <span className="whitespace-nowrap">
-              {isTracing ? "Tracing..." : "Trace"}
-            </span>
+            <TraceIconSvg
+              className={`h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${isTracing ? "animate-pulse" : ""}`.trim()}
+            />
           </button>
         )}
       </div>
@@ -382,7 +409,7 @@ export function SelectableOrManualField({
             }
           }}
           style={{ fontFamily: "var(--neu-font-family)" }}
-          className={`block ${minHeightClass} w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
+          className={`block ${minHeightClass} w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] text-left font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
         >
           <option value="">{emptyPlaceholder}</option>
           {options.map((opt, idx) => (
@@ -409,7 +436,7 @@ export function SelectableOrManualField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           style={{ fontFamily: "var(--neu-font-family)" }}
-          className={`block min-h-[2em] w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
+          className={`block min-h-[2em] w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] text-left font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
         />
       )}
     </div>
@@ -424,13 +451,18 @@ export function RphTopFieldInput({
   className = "",
   disabled = false,
 }: RphTopInputProps) {
+  const isDateOrTimeInput =
+    field.inputType === "date" || field.inputType === "time";
   const borderStateClass = error
     ? "border border-red-600 focus:border-red-600"
     : "border-0 focus:outline-none";
   const stateSurfaceClass = disabled
     ? "cursor-not-allowed bg-slate-50 text-slate-700"
     : "bg-white text-slate-900";
-  const sharedClass = `block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim();
+  const responsiveSpacingClass = isDateOrTimeInput
+    ? "px-[0.15rem] py-[0.125rem] text-[0.75rem] tracking-tight sm:px-[0.5rem] sm:py-[0.1875rem] sm:text-sm sm:tracking-normal"
+    : "px-[0.25rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]";
+  const sharedClass = `box-border block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} text-left font-normal leading-tight focus:outline-none ${className}`.trim();
 
   if (value !== undefined || onChange !== undefined) {
     return (
@@ -445,7 +477,12 @@ export function RphTopFieldInput({
         placeholder={field.placeholder}
         value={value ?? ""}
         onChange={(e) => onChange?.(e.target.value)}
-        style={{ fontFamily: "var(--neu-font-family)" }}
+        style={{
+          fontFamily: "var(--neu-font-family)",
+          textAlign: "left",
+          minWidth: 0,
+          maxWidth: "100%",
+        }}
         className={sharedClass}
       />
     );
@@ -460,7 +497,12 @@ export function RphTopFieldInput({
       disabled={disabled}
       readOnly={disabled}
       placeholder={field.placeholder}
-      style={{ fontFamily: "var(--neu-font-family)" }}
+      style={{
+        fontFamily: "var(--neu-font-family)",
+        textAlign: "left",
+        minWidth: 0,
+        maxWidth: "100%",
+      }}
       className={sharedClass}
     />
   );

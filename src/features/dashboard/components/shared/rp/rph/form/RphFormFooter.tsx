@@ -16,7 +16,7 @@ export interface RphFormFooterProps {
 }
 
 const MATCHED_BUTTON_CLASSES =
-  "[&_button]:!h-auto [&_button]:!min-h-0 [&_button]:w-fit [&_button]:whitespace-nowrap [&_button]:!rounded-[var(--neu-border-radius-sm)] [&_button]:!px-[0.75em] [&_button]:!py-[0.45em] [&_button]:font-normal [&_button]:leading-none sm:[&_button]:!px-[1.25em] sm:[&_button]:!py-[0.65em]";
+  "[&_button]:!h-auto [&_button]:!min-h-0 [&_button]:w-auto [&_button]:min-w-[5.25rem] [&_button]:whitespace-nowrap [&_button]:!rounded-[var(--neu-border-radius-sm)] [&_button]:!px-[0.65em] [&_button]:!py-[0.42em] [&_button]:text-xs [&_button]:font-normal [&_button]:leading-none sm:[&_button]:min-w-0 sm:[&_button]:!px-[1.25em] sm:[&_button]:!py-[0.65em] sm:[&_button]:text-sm";
 
 export function RphFormFooter({
   data,
