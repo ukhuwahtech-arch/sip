@@ -35,15 +35,28 @@ const TAHUN_OPTIONS = [
 ] as const;
 
 const SUBJECT_OPTIONS = [
-  'Bahasa Melayu',
-  'Bahasa Inggeris',
-  'Matematik',
-  'Sejarah',
-  'Sains',
+  { value: 'Bahasa Melayu', label: 'B. Melayu' },
+  { value: 'Bahasa Inggeris', label: 'B. Inggeris' },
+  { value: 'Matematik', label: 'Matematik' },
+  { value: 'Sejarah', label: 'Sejarah' },
+  { value: 'Sains', label: 'Sains' },
 ] as const;
 
 const FOOTER_MATCHED_BASE_BUTTON =
-  '!h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !px-[0.75em] !py-[0.45em] font-normal leading-none sm:!px-[1.25em] sm:!py-[0.65em]';
+  'inline-flex items-center justify-center !h-auto !min-h-0 w-fit whitespace-nowrap !rounded-[var(--neu-border-radius-sm)] !px-[0.75em] !py-[0.45em] !text-xs font-normal leading-none sm:!px-[1.25em] sm:!py-[0.65em] sm:!text-sm';
+
+function DropdownChevronIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      className="pointer-events-none h-2.5 w-2.5 shrink-0 text-slate-600 sm:h-3 sm:w-3"
+    >
+      <path d="M2.25 4.25L6 8.5L9.75 4.25H2.25Z" />
+    </svg>
+  );
+}
 
 function getSubjectCode(subjek: string): string {
   switch (subjek) {
@@ -320,18 +333,23 @@ export function CreateClassCard({
       <div className="grid w-full min-w-0 grid-cols-[minmax(0,0.8fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,1.1fr)_auto_minmax(0,0.7fr)] items-end gap-1 sm:grid-cols-[minmax(3.6rem,0.65fr)_minmax(5.5rem,1.25fr)_minmax(4.2rem,0.8fr)_minmax(5.5rem,1.1fr)_auto_minmax(3.8rem,0.7fr)] sm:gap-2">
         <label className="flex min-w-0 flex-col gap-1">
           <span className="truncate font-normal text-slate-800">Tahun*</span>
-          <select
-            value={tahun}
-            onChange={(e) => handleTahunChange(e.target.value)}
-            className="h-7 w-full min-w-0 rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white px-0.5 py-0.5 font-normal text-slate-900 focus:border-slate-500 focus:outline-none sm:h-auto sm:px-2 sm:py-1.5"
-          >
-            <option value="">Pilih</option>
-            {TAHUN_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
+          <div className="relative flex w-full min-w-0 items-center">
+            <select
+              value={tahun}
+              onChange={(e) => handleTahunChange(e.target.value)}
+              className="h-7 w-full min-w-0 appearance-none rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white py-0.5 pr-4 pl-1 font-normal text-slate-900 focus:border-slate-500 focus:outline-none sm:h-auto sm:py-1.5 sm:pr-7 sm:pl-2"
+            >
+              <option value="">Pilih</option>
+              {TAHUN_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-1 flex items-center sm:right-2">
+              <DropdownChevronIcon />
+            </span>
+          </div>
         </label>
 
         <label className="flex min-w-0 flex-col gap-1">
@@ -361,21 +379,26 @@ export function CreateClassCard({
 
         <label className="flex min-w-0 flex-col gap-1">
           <span className="truncate font-normal text-slate-800">Subjek*</span>
-          <select
-            value={subjek}
-            onChange={(e) => {
-              setSubjek(e.target.value);
-              if (formError) setFormError('');
-            }}
-            className="h-7 w-full min-w-0 rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white px-0.5 py-0.5 font-normal text-slate-900 focus:border-slate-500 focus:outline-none sm:h-auto sm:px-2 sm:py-1.5"
-          >
-            <option value="">Pilih</option>
-            {SUBJECT_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
+          <div className="relative flex w-full min-w-0 items-center">
+            <select
+              value={subjek}
+              onChange={(e) => {
+                setSubjek(e.target.value);
+                if (formError) setFormError('');
+              }}
+              className="h-7 w-full min-w-0 appearance-none rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white py-0.5 pr-4 pl-1 font-normal text-slate-900 focus:border-slate-500 focus:outline-none sm:h-auto sm:py-1.5 sm:pr-7 sm:pl-2"
+            >
+              <option value="">Pilih</option>
+              {SUBJECT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-1 flex items-center sm:right-2">
+              <DropdownChevronIcon />
+            </span>
+          </div>
         </label>
 
         <CreateClassColorPick
@@ -399,7 +422,8 @@ export function CreateClassCard({
 
         <label className="flex min-w-0 flex-col gap-1">
           <span className="truncate font-normal text-slate-800">
-            Jumlah Murid*
+            <span className="sm:hidden">Murid*</span>
+            <span className="max-sm:hidden">Jumlah Murid*</span>
           </span>
           <input
             type="number"

@@ -13,6 +13,19 @@ import type { DropdownOptionItem } from "./rphFormHelperTimeAndClass";
 
 const MANUAL_ENTRY_SENTINEL = "__MANUAL_ENTRY__";
 
+function DropdownTriangleIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      className="pointer-events-none h-2.5 w-2.5 shrink-0 text-slate-600 sm:h-3 sm:w-3"
+    >
+      <path d="M2.25 4.25L6 8.5L9.75 4.25H2.25Z" />
+    </svg>
+  );
+}
+
 function formatIsoDateToDdMmYy(isoDate: string): string {
   const trimmed = isoDate.trim();
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
@@ -401,39 +414,44 @@ export function SelectableOrManualField({
   return (
     <div className="flex w-full min-w-0 max-w-full flex-col gap-1 bg-white p-0.5">
       {options.length > 0 && (
-        <select
-          name={`${name}Select`}
-          aria-label={label}
-          aria-invalid={Boolean(error)}
-          aria-disabled={disabled}
-          disabled={disabled}
-          value={showManualInput ? MANUAL_ENTRY_SENTINEL : value}
-          onChange={(e) => {
-            const next = e.target.value;
-            if (allowManual && next === MANUAL_ENTRY_SENTINEL) {
-              setForceManual(true);
-              return;
-            }
-            setForceManual(false);
-            onChange(next);
-            const matched = options.find((opt) => opt.value === next);
-            if (matched) {
-              onSelectOption?.(matched);
-            }
-          }}
-          style={{ fontFamily: "var(--neu-font-family)" }}
-          className={`block ${minHeightClass} w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] text-left font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
-        >
-          <option value="">{emptyPlaceholder}</option>
-          {options.map((opt, idx) => (
-            <option key={`${opt.value}-${idx}`} value={opt.value}>
-              {opt.subLabel ? `${opt.label} (${opt.subLabel})` : opt.label}
-            </option>
-          ))}
-          {allowManual && (
-            <option value={MANUAL_ENTRY_SENTINEL}>Taip manual...</option>
-          )}
-        </select>
+        <div className="relative flex w-full min-w-0 max-w-full items-center">
+          <select
+            name={`${name}Select`}
+            aria-label={label}
+            aria-invalid={Boolean(error)}
+            aria-disabled={disabled}
+            disabled={disabled}
+            value={showManualInput ? MANUAL_ENTRY_SENTINEL : value}
+            onChange={(e) => {
+              const next = e.target.value;
+              if (allowManual && next === MANUAL_ENTRY_SENTINEL) {
+                setForceManual(true);
+                return;
+              }
+              setForceManual(false);
+              onChange(next);
+              const matched = options.find((opt) => opt.value === next);
+              if (matched) {
+                onSelectOption?.(matched);
+              }
+            }}
+            style={{ fontFamily: "var(--neu-font-family)" }}
+            className={`block ${minHeightClass} w-full min-w-0 max-w-full appearance-none rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} py-[0.125rem] pr-5 pl-[0.25rem] text-left font-normal leading-tight focus:outline-none sm:py-[0.1875rem] sm:pr-7 sm:pl-[0.5rem] ${className}`.trim()}
+          >
+            <option value="">{emptyPlaceholder}</option>
+            {options.map((opt, idx) => (
+              <option key={`${opt.value}-${idx}`} value={opt.value}>
+                {opt.subLabel ? `${opt.label} (${opt.subLabel})` : opt.label}
+              </option>
+            ))}
+            {allowManual && (
+              <option value={MANUAL_ENTRY_SENTINEL}>Taip manual...</option>
+            )}
+          </select>
+          <span className="pointer-events-none absolute right-1.5 flex items-center sm:right-2">
+            <DropdownTriangleIcon />
+          </span>
+        </div>
       )}
 
       {showManualInput && (
