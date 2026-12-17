@@ -6,7 +6,6 @@ import {
   RphForm,
   type RphFormProps,
 } from '@/features/dashboard/components/shared/rp/rph/form/RphForm';
-import { RphMainContainer } from '@/features/dashboard/components/shared/rp/rph/RphMainContainer';
 import { RpmMainContainer } from '@/features/dashboard/components/shared/rp/rpm/RpmMainContainer';
 import { RptMainContainer } from '@/features/dashboard/components/shared/rp/rpt/RptMainContainer';
 import { DskpMainContainer } from '@/features/dashboard/components/shared/rp/dskp/DskpMainContainer';
@@ -128,32 +127,21 @@ export function RpMainContainer({
     };
   }, [isDropdownOpen]);
 
-  const hasRphFormProps =
-    minggu !== undefined ||
-    data !== undefined ||
-    pdfOptions !== undefined ||
-    onDelete !== undefined ||
-    deleteDisabled !== undefined ||
-    downloadDisabled !== undefined;
-
   const renderBody = (): React.ReactNode => {
     switch (activeCategory) {
       case 'harian':
-        if (hasRphFormProps) {
-          return (
-            <div className="flex min-w-full justify-center">
-              {renderResolvedComponent(RphForm, 'RphForm', {
-                ...(minggu !== undefined ? { minggu } : {}),
-                ...(data !== undefined ? { data } : {}),
-                ...(pdfOptions !== undefined ? { pdfOptions } : {}),
-                ...(onDelete !== undefined ? { onDelete } : {}),
-                ...(deleteDisabled !== undefined ? { deleteDisabled } : {}),
-                ...(downloadDisabled !== undefined ? { downloadDisabled } : {}),
-              })}
-            </div>
-          );
-        }
-        return renderResolvedComponent(RphMainContainer, 'RphMainContainer');
+        return (
+          <div className="flex min-w-full justify-center">
+            {renderResolvedComponent(RphForm, 'RphForm', {
+              ...(minggu !== undefined ? { minggu } : {}),
+              ...(data !== undefined ? { data } : {}),
+              ...(pdfOptions !== undefined ? { pdfOptions } : {}),
+              ...(onDelete !== undefined ? { onDelete } : {}),
+              ...(deleteDisabled !== undefined ? { deleteDisabled } : {}),
+              ...(downloadDisabled !== undefined ? { downloadDisabled } : {}),
+            })}
+          </div>
+        );
       case 'mingguan':
         return renderResolvedComponent(RpmMainContainer, 'RpmMainContainer');
       case 'tahunan':

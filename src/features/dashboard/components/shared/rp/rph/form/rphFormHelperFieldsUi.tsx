@@ -1,0 +1,736 @@
+// src/features/dashboard/components/shared/rp/rph/form/rphFormHelperFieldsUi.tsx
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { RphTopFieldMeta } from "./top-helper/rphTopFields";
+import type { RphMidFieldMeta } from "./mid-helper/rphMidFields";
+import type { RphBotFieldMeta } from "./bot-helper/rphBotFields";
+import {
+  formatNumberedSubItems,
+  normalizeTemaComparable,
+} from "./rphFormHelperTemaTrace";
+import type { DropdownOptionItem } from "./rphFormHelperTimeAndClass";
+
+const MANUAL_ENTRY_SENTINEL = "__MANUAL_ENTRY__";
+
+export interface RphFieldInputProps<
+  TField extends { key: string; label: string; placeholder: string },
+> {
+  field: TField;
+  value?: string;
+  error?: string;
+  onChange?: (value: string) => void;
+  className?: string;
+  disabled?: boolean;
+}
+
+export type RphTopInputProps = RphFieldInputProps<RphTopFieldMeta>;
+export type RphMidInputProps = RphFieldInputProps<RphMidFieldMeta>;
+export type RphBotInputProps = RphFieldInputProps<RphBotFieldMeta>;
+
+export interface RphTopSlotProps {
+  field: RphTopFieldMeta;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+}
+
+export interface RphMidSlotProps {
+  field: RphMidFieldMeta;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+}
+
+export interface RphBotSlotProps {
+  field: RphBotFieldMeta;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+}
+
+export function useRowSyncedTextareaHeight(
+  ref: React.RefObject<HTMLTextAreaElement | null>,
+  value?: string,
+) {
+  const syncWithRowHeight = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    el.style.height = "";
+    if (el.scrollHeight > el.clientHeight) {
+      el.style.height = `${el.scrollHeight}px`;
+    }
+  }, [ref]);
+
+  useEffect(() => {
+    syncWithRowHeight();
+  }, [syncWithRowHeight, value]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+
+    const rowEl = el.closest("tr") ?? el.parentElement;
+    if (!rowEl) return;
+
+    const observer = new ResizeObserver(() => {
+      syncWithRowHeight();
+    });
+    observer.observe(rowEl);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [ref, syncWithRowHeight]);
+
+  return syncWithRowHeight;
+}
+
+export function renderFieldError(
+  error?: string,
+  showErrors = true,
+): React.ReactNode {
+  if (!showErrors || !error) {
+    return null;
+  }
+  return (
+    <span
+      role="alert"
+      className="mt-0.5 block max-w-full break-words px-[0.25rem] font-normal leading-tight text-red-600"
+    >
+      {error}
+    </span>
+  );
+}
+
+function TraceIconSvg({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4 15.5V4.5" />
+      <path d="M4 6.5h7.5l2 2-2 2H4" />
+      <path d="M9.5 13.5H16" />
+      <circle cx="15" cy="13.5" r="1.5" />
+    </svg>
+  );
+}
+
+export interface MultiLineDropdownFieldProps {
+  name: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  error?: string;
+  hasTraceError?: boolean;
+  options: DropdownOptionItem[];
+  emptyPlaceholder: string;
+  disabled?: boolean;
+  onChange: (value: string) => void;
+  onTrace?: () => void | Promise<void>;
+  isTracing?: boolean;
+  className?: string;
+}
+
+export function MultiLineDropdownField({
+  name,
+  label,
+  placeholder,
+  value,
+  error,
+  hasTraceError = false,
+  options,
+  emptyPlaceholder,
+  disabled = false,
+  onChange,
+  onTrace,
+  isTracing = false,
+  className = "",
+}: MultiLineDropdownFieldProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const syncHeight = useRowSyncedTextareaHeight(textareaRef, value);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [isOpen]);
+
+  const borderStateClass = error
+    ? "border border-red-600 focus-within:border-red-600"
+    : "border border-slate-200 focus-within:border-slate-400";
+  const stateSurfaceClass = disabled
+    ? "cursor-not-allowed bg-slate-50 text-slate-700"
+    : "bg-white text-slate-900";
+  const inputTextColorClass = hasTraceError
+    ? "text-red-600 placeholder:text-red-400"
+    : "text-slate-900";
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative flex w-full min-w-0 max-w-full flex-col bg-white p-0.5"
+    >
+      <div className="flex w-full min-w-0 max-w-full items-stretch gap-2">
+        <div
+          className={`flex min-h-[2.75em] min-w-0 flex-1 items-center rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] sm:px-[0.5rem] sm:py-[0.1875rem]`}
+        >
+          <textarea
+            ref={textareaRef}
+            name={name}
+            aria-label={label}
+            aria-invalid={Boolean(error)}
+            aria-disabled={disabled}
+            disabled={disabled}
+            readOnly={disabled}
+            placeholder={placeholder || emptyPlaceholder}
+            rows={2}
+            value={value}
+            onChange={(e) => {
+              onChange(e.target.value);
+              requestAnimationFrame(syncHeight);
+            }}
+            style={{ fontFamily: "var(--neu-font-family)" }}
+            className={`min-h-[2.5em] min-w-0 flex-1 resize-none whitespace-pre-line bg-transparent font-normal leading-snug focus:outline-none ${inputTextColorClass} ${className}`.trim()}
+          />
+
+          {options.length > 0 && (
+            <button
+              type="button"
+              name={`${name}Select`}
+              aria-label={`${label} pilihan`}
+              aria-expanded={isOpen}
+              disabled={disabled}
+              onClick={() => {
+                if (!disabled) {
+                  setIsOpen((prev) => !prev);
+                }
+              }}
+              className="ml-1 shrink-0 px-1 py-0.5 text-xs text-slate-500 transition-colors hover:text-slate-800 focus:outline-none disabled:cursor-not-allowed"
+            >
+              ▼
+            </button>
+          )}
+        </div>
+
+        {onTrace && (
+          <button
+            type="button"
+            name={`${name}Trace`}
+            aria-label="Trace kemajuan tema dari RPT"
+            title="Trace kemajuan tema berdasarkan RPT"
+            disabled={disabled || isTracing}
+            onClick={() => {
+              setIsOpen(false);
+              void onTrace();
+            }}
+            style={{ fontFamily: "var(--neu-font-family)" }}
+            className="ml-auto inline-flex min-h-[2.25em] shrink-0 items-center gap-1 rounded-[0.25rem] border border-slate-300 bg-slate-50 px-2.5 py-1 font-normal text-slate-800 transition-colors hover:bg-slate-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <TraceIconSvg className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+            <span className="whitespace-nowrap">
+              {isTracing ? "Tracing..." : "Trace"}
+            </span>
+          </button>
+        )}
+      </div>
+
+      {isOpen && options.length > 0 && (
+        <div
+          role="listbox"
+          aria-label={`${label} pilihan`}
+          className="absolute left-0 top-full z-30 mt-0.5 max-h-72 w-full min-w-[16rem] overflow-y-auto rounded-[0.25rem] border border-slate-300 bg-white shadow-lg"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              onChange("");
+              setIsOpen(false);
+            }}
+            className="block w-full border-b border-slate-100 px-3 py-2 text-left text-slate-500 hover:bg-slate-50"
+          >
+            {emptyPlaceholder}
+          </button>
+
+          {options.map((opt, idx) => {
+            const isSelected =
+              normalizeTemaComparable(opt.value) ===
+              normalizeTemaComparable(value);
+            return (
+              <button
+                key={`${opt.value}-${idx}`}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setIsOpen(false);
+                }}
+                className={`block w-full border-b border-slate-100 px-3 py-2 text-left transition-colors ${
+                  isSelected
+                    ? "bg-blue-50 text-slate-900"
+                    : "bg-white text-slate-900 hover:bg-slate-50"
+                }`}
+              >
+                <div className="whitespace-pre-line break-words font-normal leading-snug text-slate-900">
+                  {opt.label}
+                </div>
+                {opt.subLabel && (
+                  <div className="mt-0.5 whitespace-pre-line break-words font-normal leading-snug text-slate-700">
+                    {opt.subLabel}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export interface SelectableOrManualFieldProps {
+  name: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  error?: string;
+  options: DropdownOptionItem[];
+  emptyPlaceholder: string;
+  allowManual?: boolean;
+  disabled?: boolean;
+  onChange: (value: string) => void;
+  onSelectOption?: (option: DropdownOptionItem) => void;
+  minHeightClass?: string;
+  className?: string;
+}
+
+export function SelectableOrManualField({
+  name,
+  label,
+  placeholder,
+  value,
+  error,
+  options,
+  emptyPlaceholder,
+  allowManual = true,
+  disabled = false,
+  onChange,
+  onSelectOption,
+  minHeightClass = "min-h-[2em]",
+  className = "",
+}: SelectableOrManualFieldProps) {
+  const hasMatchInOptions = useMemo(
+    () =>
+      Boolean(value.trim()) &&
+      options.some((opt) => opt.value === value || opt.label === value),
+    [options, value],
+  );
+
+  const [forceManual, setForceManual] = useState(false);
+  const showManualInput =
+    allowManual &&
+    (forceManual ||
+      (Boolean(value.trim()) && !hasMatchInOptions) ||
+      options.length === 0);
+
+  const borderStateClass = error
+    ? "border border-red-600 focus:border-red-600"
+    : "border border-slate-200 focus:border-slate-400";
+  const stateSurfaceClass = disabled
+    ? "cursor-not-allowed bg-slate-50 text-slate-700"
+    : "bg-white text-slate-900";
+
+  return (
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-1 bg-white p-0.5">
+      {options.length > 0 && (
+        <select
+          name={`${name}Select`}
+          aria-label={label}
+          aria-invalid={Boolean(error)}
+          aria-disabled={disabled}
+          disabled={disabled}
+          value={showManualInput ? MANUAL_ENTRY_SENTINEL : value}
+          onChange={(e) => {
+            const next = e.target.value;
+            if (allowManual && next === MANUAL_ENTRY_SENTINEL) {
+              setForceManual(true);
+              return;
+            }
+            setForceManual(false);
+            onChange(next);
+            const matched = options.find((opt) => opt.value === next);
+            if (matched) {
+              onSelectOption?.(matched);
+            }
+          }}
+          style={{ fontFamily: "var(--neu-font-family)" }}
+          className={`block ${minHeightClass} w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
+        >
+          <option value="">{emptyPlaceholder}</option>
+          {options.map((opt, idx) => (
+            <option key={`${opt.value}-${idx}`} value={opt.value}>
+              {opt.subLabel ? `${opt.label} (${opt.subLabel})` : opt.label}
+            </option>
+          ))}
+          {allowManual && (
+            <option value={MANUAL_ENTRY_SENTINEL}>Taip manual...</option>
+          )}
+        </select>
+      )}
+
+      {showManualInput && (
+        <input
+          type="text"
+          name={name}
+          aria-label={label}
+          aria-invalid={Boolean(error)}
+          aria-disabled={disabled}
+          disabled={disabled}
+          readOnly={disabled}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          style={{ fontFamily: "var(--neu-font-family)" }}
+          className={`block min-h-[2em] w-full min-w-0 max-w-full rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim()}
+        />
+      )}
+    </div>
+  );
+}
+
+export function RphTopFieldInput({
+  field,
+  value,
+  error,
+  onChange,
+  className = "",
+  disabled = false,
+}: RphTopInputProps) {
+  const borderStateClass = error
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const stateSurfaceClass = disabled
+    ? "cursor-not-allowed bg-slate-50 text-slate-700"
+    : "bg-white text-slate-900";
+  const sharedClass = `block min-h-[2em] w-full min-w-0 max-w-full overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.25rem] py-[0.125rem] font-normal leading-tight focus:outline-none sm:px-[0.5rem] sm:py-[0.1875rem] ${className}`.trim();
+
+  if (value !== undefined || onChange !== undefined) {
+    return (
+      <input
+        type={field.inputType}
+        name={field.key}
+        aria-label={field.label}
+        aria-invalid={Boolean(error)}
+        aria-disabled={disabled}
+        disabled={disabled}
+        readOnly={disabled}
+        placeholder={field.placeholder}
+        value={value ?? ""}
+        onChange={(e) => onChange?.(e.target.value)}
+        style={{ fontFamily: "var(--neu-font-family)" }}
+        className={sharedClass}
+      />
+    );
+  }
+
+  return (
+    <input
+      type={field.inputType}
+      name={field.key}
+      aria-label={field.label}
+      aria-disabled={disabled}
+      disabled={disabled}
+      readOnly={disabled}
+      placeholder={field.placeholder}
+      style={{ fontFamily: "var(--neu-font-family)" }}
+      className={sharedClass}
+    />
+  );
+}
+
+export function RphMidFieldInput({
+  field,
+  value,
+  error,
+  onChange,
+  className = "",
+  disabled = false,
+}: RphMidInputProps) {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const syncHeight = useRowSyncedTextareaHeight(textareaRef, value);
+
+  const borderStateClass = error
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const stateSurfaceClass = disabled
+    ? "cursor-not-allowed bg-slate-50 text-slate-700"
+    : "bg-white text-slate-900";
+  const sharedClass = `block min-h-[3.5em] w-full min-w-0 max-w-full resize-none overflow-hidden whitespace-pre-line rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.35rem] py-[0.25rem] text-left align-top font-normal leading-snug placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] ${className}`.trim();
+
+  if (field.inputType === "textarea") {
+    if (value !== undefined || onChange !== undefined) {
+      return (
+        <textarea
+          ref={textareaRef}
+          name={field.key}
+          aria-label={field.label}
+          aria-invalid={Boolean(error)}
+          disabled={disabled}
+          readOnly={disabled}
+          placeholder={field.placeholder}
+          rows={1}
+          value={value ?? ""}
+          onChange={(e) => {
+            onChange?.(e.target.value);
+            requestAnimationFrame(syncHeight);
+          }}
+          onBlur={(e) => {
+            const formatted = formatNumberedSubItems(e.target.value);
+            if (formatted !== e.target.value) {
+              onChange?.(formatted);
+            }
+            requestAnimationFrame(syncHeight);
+          }}
+          style={{ fontFamily: "var(--neu-font-family)" }}
+          className={sharedClass}
+        />
+      );
+    }
+
+    return (
+      <textarea
+        ref={textareaRef}
+        name={field.key}
+        aria-label={field.label}
+        disabled={disabled}
+        readOnly={disabled}
+        placeholder={field.placeholder}
+        rows={1}
+        onChange={() => {
+          requestAnimationFrame(syncHeight);
+        }}
+        style={{ fontFamily: "var(--neu-font-family)" }}
+        className={sharedClass}
+      />
+    );
+  }
+
+  if (value !== undefined || onChange !== undefined) {
+    return (
+      <input
+        type="text"
+        name={field.key}
+        aria-label={field.label}
+        aria-invalid={Boolean(error)}
+        disabled={disabled}
+        readOnly={disabled}
+        placeholder={field.placeholder}
+        value={value ?? ""}
+        onChange={(e) => onChange?.(e.target.value)}
+        style={{ fontFamily: "var(--neu-font-family)" }}
+        className={sharedClass}
+      />
+    );
+  }
+
+  return (
+    <input
+      type="text"
+      name={field.key}
+      aria-label={field.label}
+      disabled={disabled}
+      readOnly={disabled}
+      placeholder={field.placeholder}
+      style={{ fontFamily: "var(--neu-font-family)" }}
+      className={sharedClass}
+    />
+  );
+}
+
+export function RphBotFieldInput({
+  field,
+  value,
+  error,
+  onChange,
+  className = "",
+  disabled = false,
+}: RphBotInputProps) {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const syncHeight = useRowSyncedTextareaHeight(textareaRef, value);
+
+  const defaultMinHeightClass =
+    field.key === "aktivitiPdpc"
+      ? "min-h-[8em]"
+      : field.key === "refleksi"
+        ? "min-h-[5em]"
+        : "min-h-[3.5em]";
+
+  const borderStateClass = error
+    ? "border border-red-600 focus:border-red-600"
+    : "border-0 focus:outline-none";
+  const stateSurfaceClass = disabled
+    ? "cursor-not-allowed bg-slate-50 text-slate-700"
+    : "bg-white text-slate-900";
+  const sharedClass = `block ${defaultMinHeightClass} w-full min-w-0 max-w-full resize-none overflow-hidden whitespace-pre-line rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} px-[0.35rem] py-[0.25rem] text-left align-top font-normal leading-snug placeholder:text-left placeholder:align-top focus:outline-none sm:px-[0.5rem] sm:py-[0.3rem] ${className}`.trim();
+
+  if (value !== undefined || onChange !== undefined) {
+    return (
+      <textarea
+        ref={textareaRef}
+        name={field.key}
+        aria-label={field.label}
+        aria-invalid={Boolean(error)}
+        disabled={disabled}
+        readOnly={disabled}
+        placeholder={field.placeholder}
+        rows={1}
+        value={value ?? ""}
+        onChange={(e) => {
+          onChange?.(e.target.value);
+          requestAnimationFrame(syncHeight);
+        }}
+        onBlur={(e) => {
+          const formatted = formatNumberedSubItems(e.target.value);
+          if (formatted !== e.target.value) {
+            onChange?.(formatted);
+          }
+          requestAnimationFrame(syncHeight);
+        }}
+        style={{ fontFamily: "var(--neu-font-family)" }}
+        className={sharedClass}
+      />
+    );
+  }
+
+  return (
+    <textarea
+      ref={textareaRef}
+      name={field.key}
+      aria-label={field.label}
+      disabled={disabled}
+      readOnly={disabled}
+      placeholder={field.placeholder}
+      rows={1}
+      onChange={() => {
+        requestAnimationFrame(syncHeight);
+      }}
+      style={{ fontFamily: "var(--neu-font-family)" }}
+      className={sharedClass}
+    />
+  );
+}
+
+export function renderTopFieldInput(
+  field: RphTopFieldMeta,
+  options?: {
+    value?: string;
+    error?: string;
+    onChange?: (value: string) => void;
+    renderSlot?: (props: RphTopSlotProps) => React.ReactNode;
+    disabled?: boolean;
+  },
+): React.ReactNode {
+  const safeValue = options?.value ?? "";
+  const safeOnChange = options?.onChange ?? (() => {});
+  const isDisabled = Boolean(options?.disabled);
+
+  if (options?.renderSlot) {
+    return options.renderSlot({
+      field,
+      value: safeValue,
+      ...(options.error !== undefined ? { error: options.error } : {}),
+      onChange: safeOnChange,
+      disabled: isDisabled,
+    });
+  }
+
+  return (
+    <RphTopFieldInput
+      field={field}
+      value={safeValue}
+      {...(options?.error !== undefined ? { error: options.error } : {})}
+      onChange={safeOnChange}
+      disabled={isDisabled}
+    />
+  );
+}
+
+export function renderMidFieldInput(
+  field: RphMidFieldMeta,
+  options?: {
+    value?: string;
+    error?: string;
+    onChange?: (value: string) => void;
+    renderSlot?: (props: RphMidSlotProps) => React.ReactNode;
+  },
+): React.ReactNode {
+  const safeValue = options?.value ?? "";
+  const safeOnChange = options?.onChange ?? (() => {});
+
+  if (options?.renderSlot) {
+    return options.renderSlot({
+      field,
+      value: safeValue,
+      ...(options.error !== undefined ? { error: options.error } : {}),
+      onChange: safeOnChange,
+    });
+  }
+
+  return (
+    <RphMidFieldInput
+      field={field}
+      value={safeValue}
+      {...(options?.error !== undefined ? { error: options.error } : {})}
+      onChange={safeOnChange}
+    />
+  );
+}
+
+export function renderBotFieldInput(
+  field: RphBotFieldMeta,
+  options?: {
+    value?: string;
+    error?: string;
+    onChange?: (value: string) => void;
+    renderSlot?: (props: RphBotSlotProps) => React.ReactNode;
+  },
+): React.ReactNode {
+  const safeValue = options?.value ?? "";
+  const safeOnChange = options?.onChange ?? (() => {});
+
+  if (options?.renderSlot) {
+    return options.renderSlot({
+      field,
+      value: safeValue,
+      ...(options.error !== undefined ? { error: options.error } : {}),
+      onChange: safeOnChange,
+    });
+  }
+
+  return (
+    <RphBotFieldInput
+      field={field}
+      value={safeValue}
+      {...(options?.error !== undefined ? { error: options.error } : {})}
+      onChange={safeOnChange}
+    />
+  );
+}

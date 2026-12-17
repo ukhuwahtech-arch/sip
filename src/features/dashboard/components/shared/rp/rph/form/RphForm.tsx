@@ -4,9 +4,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RphFormHeader } from "./RphFormHeader";
 import {
-  RphFormMainContain,
-  type RphFormMainContainProps,
-} from "./RphFormMainContain";
+  RphMainContainer,
+  type RphMainContainerProps,
+} from "../RphMainContainer";
 import { RphFormFooter } from "./RphFormFooter";
 import { formatIsoDateLocal, resolveRphMinggu } from "./rphWeekCalendar";
 import type { RphDocxData } from "./RphFormExportDocx";
@@ -18,8 +18,8 @@ export interface RphFormProps {
   pdfOptions?: RphPdfOptions | undefined;
   selectedClassId?: string | undefined;
   midTableName?: string | undefined;
-  topFetcher?: RphFormMainContainProps["topFetcher"];
-  midFetcher?: RphFormMainContainProps["midFetcher"];
+  topFetcher?: RphMainContainerProps["topFetcher"];
+  midFetcher?: RphMainContainerProps["midFetcher"];
   onDelete?: (() => void) | undefined;
   deleteDisabled?: boolean | undefined;
   downloadDisabled?: boolean | undefined;
@@ -88,7 +88,7 @@ export function RphForm({
         onTableHeaderColorChange={setHeaderColor}
       />
 
-      <RphFormMainContain
+      <RphMainContainer
         className="min-w-0 flex-1"
         headerColor={headerColor}
         minggu={activeMinggu}

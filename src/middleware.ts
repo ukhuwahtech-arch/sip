@@ -40,9 +40,17 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    const { data, error } = await supabase.auth.getUser();
+    if (!error) {
+      user = data.user;
+    } else {
+      console.error('Middleware supabase.auth.getUser error:', error.message);
+    }
+  } catch (err) {
+    console.error('Middleware supabase.auth.getUser exception:', err);
+  }
 
   const { pathname, search } = request.nextUrl;
   const isProtectedDashboard =
