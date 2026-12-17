@@ -6,6 +6,7 @@ import type { RphDocxData } from "./RphFormExportDocx";
 import type { RphPdfOptions } from "./RphFormExportPdf";
 import { exportRphToDocx } from "./RphFormExportDocx";
 import { exportRphToPdf } from "./RphFormExportPdf";
+import { resolveRphMinggu } from "./rphWeekCalendar";
 import { PaletteUi } from "@/features/dashboard/components/ui/PaletteUi";
 
 export interface RphFormHeaderProps {
@@ -20,7 +21,7 @@ export interface RphFormHeaderProps {
 const JATA_NEGARA_SRC = "/images/jata-negara.png";
 
 export function RphFormHeader({
-  minggu = "X",
+  minggu,
   data,
   pdfOptions,
   disabled = false,
@@ -31,8 +32,10 @@ export function RphFormHeader({
   const [imgFailed, setImgFailed] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
+  const resolvedMinggu = resolveRphMinggu(minggu, data?.tarikh);
+
   const resolvedData: RphDocxData = {
-    minggu,
+    minggu: resolvedMinggu,
     ...data,
   };
 
@@ -190,10 +193,10 @@ export function RphFormHeader({
         />
       </div>
 
-      {/* Row 3, Col 2: RANCANGAN PENGAJARAN HARIAN (MINGGU X) */}
+      {/* Row 3, Col 2: RANCANGAN PENGAJARAN HARIAN (MINGGU ...) */}
       <div className="col-start-2 row-start-3 flex h-full min-w-0 items-center justify-center px-[0.5rem] py-[0.0625rem] sm:px-[0.75rem] sm:py-[0.125rem]">
         <p className="mb-0 w-full text-center font-normal leading-tight tracking-wide text-slate-900">
-          RANCANGAN PENGAJARAN HARIAN (MINGGU {minggu})
+          RANCANGAN PENGAJARAN HARIAN (MINGGU {resolvedMinggu})
         </p>
       </div>
 

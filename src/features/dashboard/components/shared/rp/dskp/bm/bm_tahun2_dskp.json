@@ -1,0 +1,491 @@
+{
+  "subject": "Bahasa Melayu",
+  "year": 2,
+  "source": "DSKP_2007_BM_TAHUN_2.docx",
+  "skills": [
+    {
+      "code": "1.0",
+      "name": "KEMAHIRAN MENDENGAR DAN BERTUTUR",
+      "standard_kandungan": [
+        {
+          "code": "1.1",
+          "name": "Mendengar dan memberikan respons",
+          "standard_pembelajaran": [
+            {
+              "code": "1.1.1",
+              "text": "Mendengar, mengecam, memahami dan menyebut dengan betul dan tepat",
+              "items": [
+                "frasa",
+                "ayat tunggal",
+                "ayat majmuk"
+              ]
+            },
+            {
+              "code": "1.1.2",
+              "text": "Mendengar, memahami, dan memberikan respons terhadap",
+              "items": [
+                "soalan",
+                "suruhan",
+                "pesanan",
+                "permintaan"
+              ]
+            },
+            {
+              "code": "1.1.3",
+              "text": "Mendengar, dan memberikan respons dengan membuat tafsiran terhadap",
+              "items": [
+                "soalan bercapah",
+                "pesanan"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "1.2",
+          "name": "Bertutur untuk menyampaikan maklumat dan idea bagi pelbagai tujuan",
+          "standard_pembelajaran": [
+            {
+              "code": "1.2.1",
+              "text": "Bertutur untuk menjelaskan sesuatu perkara secara bertatasusila mengikut konteks.",
+              "items": []
+            },
+            {
+              "code": "1.2.2",
+              "text": "Bertutur dan menjelaskan maklumat yang tersurat dan tersirat dengan menggunakan idea yang kritis dan kreatif.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "standard_prestasi": [
+        {
+          "tahap": 1,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila tahap sangat terhad."
+        },
+        {
+          "tahap": 2,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila pada tahap terhad."
+        },
+        {
+          "tahap": 3,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila pada tahap memuaskan."
+        },
+        {
+          "tahap": 4,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila pada tahap kukuh."
+        },
+        {
+          "tahap": 5,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila pada tahap terperinci."
+        },
+        {
+          "tahap": 6,
+          "penyataan": "Memberikan respons terhadap pelbagai soalan, suruhan, dan pesanan serta menyampaikan maklumat dan idea yang kritis dan kreatif secara bertatasusila pada tahap sangat terperinci, konsisten, dan menjadi model teladan."
+        }
+      ],
+      "catatan": null
+    },
+    {
+      "code": "2.0",
+      "name": "KEMAHIRAN MEMBACA",
+      "standard_kandungan": [
+        {
+          "code": "2.1",
+          "name": "Asas membaca dan memahami",
+          "standard_pembelajaran": [
+            {
+              "code": "2.1.1",
+              "text": "Membaca dengan sebutan yang betul dan intonasi yang sesuai",
+              "items": [
+                "perkataan",
+                "ayat",
+                "perenggan",
+                "petikan"
+              ]
+            },
+            {
+              "code": "2.1.2",
+              "text": "Membaca dan memahami",
+              "items": [
+                "perkataan",
+                "ayat",
+                "perenggan",
+                "petikan"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2",
+          "name": "Membaca, memahami, dan menaakul bahan grafik dan bukan grafik",
+          "standard_pembelajaran": [
+            {
+              "code": "2.2.1",
+              "text": "Membaca, memahami dan mengenal pasti",
+              "items": [
+                "kosa kata",
+                "isi tersurat",
+                "isi tersirat",
+                "idea utama",
+                "idea sampingan",
+                "idea keseluruhan"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.3",
+          "name": "Membaca dan mengapresiasi karya sastera dan bukan sastera",
+          "standard_pembelajaran": [
+            {
+              "code": "2.3.1",
+              "text": "Membaca, mengenal pasti dan menyatakan nilai daripada bahan sastera dan bahan bukan sastera",
+              "items": [
+                "lagu kanak-kanak",
+                "cerita",
+                "pantun",
+                "petikan"
+              ]
+            },
+            {
+              "code": "2.3.2",
+              "text": "Membaca dan mempersembahkan karya sastera dan bukan sastera dengan sebutan yang betul dan intonasi yang sesuai",
+              "items": [
+                "lagu kanak-kanak",
+                "cerita",
+                "pantun",
+                "petikan bukan sastera"
+              ]
+            }
+          ]
+        }
+      ],
+      "standard_prestasi": [
+        {
+          "tahap": 1,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap sangat terhad."
+        },
+        {
+          "tahap": 2,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap terhad."
+        },
+        {
+          "tahap": 3,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap memuaskan."
+        },
+        {
+          "tahap": 4,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap kukuh."
+        },
+        {
+          "tahap": 5,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap terperinci."
+        },
+        {
+          "tahap": 6,
+          "penyataan": "Membaca, memahami, dan menaakul bahan, mengenal pasti kandungan teks bahan sastera dan bahan bukan sastera serta mempersembahkan karya sastera pada tahap sangat terperinci, konsisten, dan menjadi model teladan."
+        }
+      ],
+      "catatan": null
+    },
+    {
+      "code": "3.0",
+      "name": "KEMAHIRAN MENULIS",
+      "standard_kandungan": [
+        {
+          "code": "3.1",
+          "name": "Asas menulis",
+          "standard_pembelajaran": [
+            {
+              "code": "3.1.1",
+              "text": "Menulis secara mekanis",
+              "items": [
+                "perkataan",
+                "ayat",
+                "perenggan",
+                "petikan"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.2",
+          "name": "Menulis perkataan, frasa, dan ayat yang bermakna",
+          "standard_pembelajaran": [
+            {
+              "code": "3.2.1",
+              "text": "Membina dan menulis",
+              "items": [
+                "perkataan",
+                "frasa",
+                "ayat",
+                "perenggan"
+              ]
+            },
+            {
+              "code": "3.2.2",
+              "text": "Membina dan menulis jawapan pemahaman dengan berdasarkan soalan",
+              "items": [
+                "bertumpu",
+                "bercapah"
+              ]
+            },
+            {
+              "code": "3.2.3",
+              "text": "Menyusun dan mencatat maklumat yang bermakna tentang sesuatu perkara.",
+              "items": []
+            },
+            {
+              "code": "3.2.4",
+              "text": "Menulis sesuatu yang diimlakkan",
+              "items": [
+                "perkataan",
+                "frasa",
+                "ayat"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.3",
+          "name": "Menghasilkan penulisan",
+          "standard_pembelajaran": [
+            {
+              "code": "3.3.1",
+              "text": "Menghasilkan penulisan naratif dan bukan naratif secara",
+              "items": [
+                "separa terkawal"
+              ]
+            },
+            {
+              "code": "3.3.2",
+              "text": "Mengedit dan memurnikan hasil penulisan daripada aspek",
+              "items": [
+                "ejaan",
+                "tanda baca",
+                "penggunaan kata"
+              ]
+            }
+          ]
+        }
+      ],
+      "standard_prestasi": [
+        {
+          "tahap": 1,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit serta memurnikan hasil penulisan daripada aspek ejaan dan tanda baca pada tahap sangat terhad."
+        },
+        {
+          "tahap": 2,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit serta memurnikan hasil penulisan daripada aspek ejaan dan tanda baca pada tahap terhad."
+        },
+        {
+          "tahap": 3,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit serta memurnikan hasil penulisan daripada aspek ejaan dan tanda baca pada tahap memuaskan."
+        },
+        {
+          "tahap": 4,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit serta memurnikan hasil penulisan daripada aspek ejaan dan tanda baca pada tahap kukuh."
+        },
+        {
+          "tahap": 5,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit serta memurnikan hasil penulisan daripada aspek ejaan dan tanda baca pada tahap terperinci."
+        },
+        {
+          "tahap": 6,
+          "penyataan": "Menulis secara mekanis, membina ayat, menulis jawapan pemahaman, mencatat maklumat, menghasilkan penulisan, menulis secara imlak, mengedit dan memurnikan hasil penulisan pada tahap sangat terperinci, konsisten, dan menjadi model teladan."
+        }
+      ],
+      "catatan": null
+    },
+    {
+      "code": "4.0",
+      "name": "ASPEK SENI BAHASA",
+      "standard_kandungan": [
+        {
+          "code": "4.1",
+          "name": "Mengaplikasikan unsur keindahan dan kesantunan bahasa dalam bahan sastera",
+          "standard_pembelajaran": [
+            {
+              "code": "4.1.1",
+              "text": "Bercerita, dan menuturkan dialog yang mengandungi gaya bahasa yang indah",
+              "items": [
+                "Simpulan bahasa",
+                "Bandingan semacam",
+                "Perumpamaan"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4.2",
+          "name": "Menghayati keindahan dan kesantunan bahasa dalam bahan sastera",
+          "standard_pembelajaran": [
+            {
+              "code": "4.2.1",
+              "text": "Melafazkan dan mengenal pasti ciri-ciri pantun",
+              "items": [
+                "pembayang dan maksud",
+                "rima akhir dan jeda",
+                "format penulisan"
+              ]
+            },
+            {
+              "code": "4.2.2",
+              "text": "Menyanyikan lagu dengan sebutan yang betul dan intonasi yang sesuai serta melakukan aksi mengikut lirik",
+              "items": [
+                "lagu kanak-kanak",
+                "lagu rakyat"
+              ]
+            },
+            {
+              "code": "4.2.3",
+              "text": "Mendeklamasikan dan mengenal pasti ciri-ciri sajak",
+              "items": [
+                "bentuk bebas",
+                "rangkap"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4.3",
+          "name": "Menghasilkan bahan sastera dengan menyerapkan keindahan dan kesantunan bahasa serta mempersembahkannya secara kreatif",
+          "standard_pembelajaran": [
+            {
+              "code": "4.3.1",
+              "text": "Mencipta secara separa terkawal dan mempersembahkan",
+              "items": [
+                "pantun empat kerat",
+                "sajak"
+              ]
+            },
+            {
+              "code": "4.3.2",
+              "text": "Mempersembahkan cerita",
+              "items": [
+                "cerita haiwan",
+                "cerita jenaka"
+              ]
+            },
+            {
+              "code": "4.3.3",
+              "text": "Mempersembahkan lagu",
+              "items": [
+                "kanak-kanak",
+                "rakyat"
+              ]
+            }
+          ]
+        }
+      ],
+      "standard_prestasi": [],
+      "catatan": "Dalam Aspek Seni Bahasa, pentaksiran Kemahiran Mendengar dan Bertutur, Kemahiran Membaca atau Kemahiran Menulis juga boleh dilaksanakan. Walau bagaimanapun, proses p&p Aspek Seni Bahasa masih dilaksanakan dalam bentuk pendekatan modular."
+    },
+    {
+      "code": "5.0",
+      "name": "ASPEK TATABAHASA",
+      "standard_kandungan": [
+        {
+          "code": "5.1",
+          "name": "Memahami fungsi dan menggunakan golongan kata mengikut konteks",
+          "standard_pembelajaran": [
+            {
+              "code": "5.1.1",
+              "text": "Memahami, mengenal pasti dan menggunakan golongan kata mengikut konteks",
+              "items": [
+                "kata nama am",
+                "kata nama khas",
+                "kata ganti nama",
+                "penjodoh bilangan"
+              ]
+            },
+            {
+              "code": "5.1.2",
+              "text": "Memahami, mengenal pasti dan menggunakan kata kerja mengikut konteks",
+              "items": [
+                "kata kerja aktif transitif",
+                "kata kerja pasif"
+              ]
+            },
+            {
+              "code": "5.1.3",
+              "text": "Memahami, mengenal pasti dan menggunakan kata adjektif mengikut konteks",
+              "items": [
+                "sifat",
+                "warna",
+                "ukuran",
+                "bentuk",
+                "waktu"
+              ]
+            },
+            {
+              "code": "5.1.4",
+              "text": "Memahami, mengenal pasti dan menggunakan kata tugas mengikut konteks",
+              "items": [
+                "kata hubung",
+                "kata sendi nama",
+                "kata arah",
+                "kata tanya",
+                "kata perintah",
+                "kata seru"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "5.2",
+          "name": "Memahami dan menggunakan pembentukan kata mengikut konteks",
+          "standard_pembelajaran": [
+            {
+              "code": "5.2.1",
+              "text": "Memahami, mengenal pasti dan menggunakan kata mengikut konteks",
+              "items": [
+                "kata dasar",
+                "kata tunggal",
+                "kata berimbuhan awalan",
+                "kata berimbuhan akhiran"
+              ]
+            },
+            {
+              "code": "5.2.2",
+              "text": "Memahami, mengenal pasti dan menggunakan kata majmuk mengikut konteks.",
+              "items": []
+            },
+            {
+              "code": "5.2.3",
+              "text": "Memahami, mengenal pasti dan menggunakan kata ganda mengikut konteks.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "5.3",
+          "name": "Memahami dan membina ayat mengikut konteks",
+          "standard_pembelajaran": [
+            {
+              "code": "5.3.1",
+              "text": "Memahami, mengenal pasti dan menggunakan ayat mengikut konteks",
+              "items": [
+                "pola ayat",
+                "ayat penyata",
+                "ayat tanya dengan kata tanya",
+                "ayat perintah"
+              ]
+            },
+            {
+              "code": "5.3.2",
+              "text": "Memahami, mengenal pasti dan menggunakan ayat mengikut konteks",
+              "items": [
+                "ayat dasar",
+                "ayat tunggal",
+                "ayat majmuk"
+              ]
+            }
+          ]
+        }
+      ],
+      "standard_prestasi": [],
+      "catatan": "Dalam Aspek Tatabahasa, pentaksiran Kemahiran Mendengar dan Bertutur, Kemahiran Membaca atau Kemahiran Menulis juga boleh dilaksanakan. Walau bagaimanapun, proses pengajaran dan pembelajaran Aspek Tatabahasa masih dilaksanakan dalam bentuk pendekatan modular."
+    }
+  ]
+}

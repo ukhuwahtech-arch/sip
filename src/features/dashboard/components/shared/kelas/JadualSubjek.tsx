@@ -3,12 +3,29 @@
 
 import React, { useMemo } from 'react';
 
+export interface JadualSubjekSlotTheme {
+  surfaceHex?: string | undefined;
+  headerHex?: string | undefined;
+  badgeHex?: string | undefined;
+  accentHex?: string | undefined;
+}
+
 export interface JadualSubjekSlot {
   id: string;
   hari: string;
   masa: string;
   subjek: string;
   catatan?: string | undefined;
+  tahun?: number | string | undefined;
+  namaKelas?: string | undefined;
+  fullNamaKelas?: string | undefined;
+  singkatan?: string | undefined;
+  kelasId?: string | undefined;
+  class_name?: string | undefined;
+  cohort_label?: string | undefined;
+  colorHex?: string | undefined;
+  color_hex?: string | undefined;
+  theme?: JadualSubjekSlotTheme | undefined;
 }
 
 export interface JadualSubjekProps {
@@ -16,7 +33,10 @@ export interface JadualSubjekProps {
   slots?: readonly JadualSubjekSlot[] | undefined;
   timeBlocks?: readonly string[] | undefined;
   headerBgColor?: string | undefined;
+  slotBgColor?: string | undefined;
+  emptySlotBgColor?: string | undefined;
   emptyText?: string | undefined;
+  onSelectSlot?: ((slot: JadualSubjekSlot, slotColor: string) => void) | undefined;
 }
 
 export const JADUAL_HARI_LIST = [
@@ -65,6 +85,132 @@ export function formatSubjekShort(subjek: string): string {
   }
   const mapped = SUBJEK_SHORT_MAP[trimmed.toLowerCase()];
   return mapped ?? trimmed;
+}
+
+export interface SlotYearAndKelasParts {
+  year: string;
+  kelasName: string;
+}
+
+export function extractSlotYearAndKelasParts(
+  slot: JadualSubjekSlot,
+): SlotYearAndKelasParts {
+  const rec = slot as unknown as Record<string, unknown>;
+  const rawClassName =
+    typeof slot.namaKelas === 'string' && slot.namaKelas.trim()
+      ? slot.namaKelas.trim()
+      : typeof slot.class_name === 'string' && slot.class_name.trim()
+        ? slot.class_name.trim()
+        : typeof rec.className === 'string' && rec.className.trim()
+          ? rec.className.trim()
+          : '';
+
+  const rawYear =
+    slot.tahun !== undefined && String(slot.tahun).trim()
+      ? String(slot.tahun).trim()
+      : typeof slot.cohort_label === 'string' && slot.cohort_label.trim()
+        ? slot.cohort_label.trim()
+        : typeof rec.cohortLabel === 'string' && rec.cohortLabel.trim()
+          ? rec.cohortLabel.trim()
+          : '';
+
+  const yearFromCohort = rawYear
+    ? (rawYear.match(/\d+/)?.[0] ?? rawYear)
+    : '';
+
+  const leadingYearMatch = rawClassName.match(/^(?:tahun\s*)?(\d+)\s+(.+)$/i);
+  if (leadingYearMatch?.[1] && leadingYearMatch[2]) {
+    return {
+      year: yearFromCohort || leadingYearMatch[1],
+      kelasName: leadingYearMatch[2].trim(),
+    };
+  }
+
+  return {
+    year: yearFromCohort,
+    kelasName: rawClassName,
+  };
+}
+
+export function extractSlotFullYearAndKelasParts(
+  slot: JadualSubjekSlot,
+): SlotYearAndKelasParts {
+  const rec = slot as unknown as Record<string, unknown>;
+  const rawFullName =
+    typeof slot.fullNamaKelas === 'string' && slot.fullNamaKelas.trim()
+      ? slot.fullNamaKelas.trim()
+      : typeof rec.full_nama_kelas === 'string' && rec.full_nama_kelas.trim()
+        ? rec.full_nama_kelas.trim()
+        : '';
+
+  if (rawFullName) {
+    const rawYear =
+      slot.tahun !== undefined && String(slot.tahun).trim()
+        ? String(slot.tahun).trim()
+        : typeof slot.cohort_label === 'string' && slot.cohort_label.trim()
+          ? slot.cohort_label.trim()
+          : '';
+    const yearFromCohort = rawYear
+      ? (rawYear.match(/\d+/)?.[0] ?? rawYear)
+      : '';
+    const leadingYearMatch = rawFullName.match(/^(?:tahun\s*)?(\d+)\s+(.+)$/i);
+    if (leadingYearMatch?.[1] && leadingYearMatch[2]) {
+      return {
+        year: yearFromCohort || leadingYearMatch[1],
+        kelasName: leadingYearMatch[2].trim(),
+      };
+    }
+    return {
+      year: yearFromCohort,
+      kelasName: rawFullName,
+    };
+  }
+
+  return extractSlotYearAndKelasParts(slot);
+}
+
+export function formatSlotYearAndKelas(slot: JadualSubjekSlot): string {
+  const { year, kelasName } = extractSlotFullYearAndKelasParts(slot);
+  if (year && kelasName) {
+    return `${year} ${kelasName}`;
+  }
+  return kelasName || year;
+}
+
+function normalizeCssColor(rawColor: unknown): string | undefined {
+  if (typeof rawColor !== 'string') {
+    return undefined;
+  }
+  const trimmed = rawColor.trim();
+  if (!trimmed) {
+    return undefined;
+  }
+  if (/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(trimmed)) {
+    return `#${trimmed}`;
+  }
+  if (/^(rgb|rgba|hsl|hsla)\(/i.test(trimmed)) {
+    return trimmed;
+  }
+  return undefined;
+}
+
+export function resolveSlotColor(
+  slot: JadualSubjekSlot,
+  fallbackColor: string,
+): string {
+  const rec = slot as unknown as Record<string, unknown>;
+  return (
+    normalizeCssColor(slot.theme?.headerHex) ??
+    normalizeCssColor(slot.theme?.badgeHex) ??
+    normalizeCssColor(slot.theme?.accentHex) ??
+    normalizeCssColor(slot.colorHex) ??
+    normalizeCssColor(slot.color_hex) ??
+    normalizeCssColor(rec.color) ??
+    fallbackColor
+  );
 }
 
 function normalizeTimeRange(value: string): string {
@@ -149,40 +295,137 @@ function slotMatchesBlock(slotMasa: string, block: string): boolean {
   return false;
 }
 
+interface RawBlockCell {
+  block: string;
+  matchedSlots: JadualSubjekSlot[];
+  mergeKey: string;
+}
+
+interface MergedBlockCell {
+  key: string;
+  colSpan: number;
+  matchedSlots: JadualSubjekSlot[];
+}
+
+function buildMergeKey(
+  matchedSlots: readonly JadualSubjekSlot[],
+  fallbackColor: string,
+): string {
+  if (matchedSlots.length === 0) {
+    return '';
+  }
+  return matchedSlots
+    .map((slot) => {
+      const shortCode = formatSubjekShort(slot.subjek).toLowerCase();
+      const yearAndKelas = formatSlotYearAndKelas(slot).toLowerCase();
+      const color = resolveSlotColor(slot, fallbackColor).toLowerCase();
+      return `${shortCode || slot.subjek.trim().toLowerCase()}::${yearAndKelas}@${color}`;
+    })
+    .filter(Boolean)
+    .sort()
+    .join('|');
+}
+
+function mergeAdjacentCells(
+  cells: readonly RawBlockCell[],
+  fallbackColor: string,
+): MergedBlockCell[] {
+  const merged: MergedBlockCell[] = [];
+  let i = 0;
+
+  while (i < cells.length) {
+    const current = cells[i]!;
+    if (current.matchedSlots.length === 0) {
+      merged.push({
+        key: current.block,
+        colSpan: 1,
+        matchedSlots: [],
+      });
+      i += 1;
+      continue;
+    }
+
+    let span = 1;
+    while (
+      i + span < cells.length &&
+      cells[i + span]!.matchedSlots.length > 0 &&
+      cells[i + span]!.mergeKey === current.mergeKey
+    ) {
+      span += 1;
+    }
+
+    const dedupedSlots: JadualSubjekSlot[] = [];
+    const seenKeys = new Set<string>();
+    for (let offset = 0; offset < span; offset += 1) {
+      for (const slot of cells[i + offset]!.matchedSlots) {
+        const yearAndKelas = formatSlotYearAndKelas(slot).toLowerCase();
+        const slotColor = resolveSlotColor(slot, fallbackColor).toLowerCase();
+        const key = `${formatSubjekShort(slot.subjek).toLowerCase()}::${yearAndKelas}::${slot.catatan ?? ''}::${slotColor}`;
+        if (!seenKeys.has(key)) {
+          seenKeys.add(key);
+          dedupedSlots.push(slot);
+        }
+      }
+    }
+
+    merged.push({
+      key: `${current.block}-span-${span}`,
+      colSpan: span,
+      matchedSlots: dedupedSlots.length > 0 ? dedupedSlots : current.matchedSlots,
+    });
+
+    i += span;
+  }
+
+  return merged;
+}
+
 export function JadualSubjek({
   className = '',
   slots = [],
   timeBlocks = DEFAULT_30MIN_TIME_BLOCKS,
   headerBgColor = '#f1f5f9',
+  slotBgColor,
+  emptySlotBgColor = '#ffffff',
+  onSelectSlot,
 }: JadualSubjekProps) {
   const blocks = useMemo(
     () => (timeBlocks.length > 0 ? timeBlocks : DEFAULT_30MIN_TIME_BLOCKS),
     [timeBlocks],
   );
 
+  const activeSlotBg = slotBgColor ?? headerBgColor;
+
   return (
-    <div className={`w-full ${className}`.trim()}>
+    <div
+      style={{ fontFamily: 'var(--neu-font-family)' }}
+      className={`uni-font-scope w-full min-w-0 overflow-hidden rounded-[var(--neu-border-radius-md)] border border-slate-300 bg-white font-normal ${className}`.trim()}
+    >
       <table
         aria-label="Jadual Subjek Kelas"
-        className="w-full table-fixed border-collapse border border-slate-300 bg-white text-left text-[10px] leading-tight text-slate-900 sm:text-[11px]"
+        className="max-sm:uni-font-tiny w-full table-fixed border-collapse bg-white text-center font-normal leading-tight text-slate-900"
       >
         <colgroup>
-          <col className="w-14 sm:w-16" />
+          <col className="w-16 sm:w-20" />
           {blocks.map((block) => (
             <col key={block} />
           ))}
         </colgroup>
         <thead>
-          <tr style={{ backgroundColor: headerBgColor }}>
-            <th className="border border-slate-300 px-1 py-1.5 text-center font-medium break-words">
-              Hari/Masa
+          <tr
+            style={{ backgroundColor: headerBgColor }}
+            className="transition-colors"
+          >
+            <th className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 font-normal leading-tight sm:h-11 sm:px-2 sm:py-1.5">
+              <span className="block">Hari/</span>
+              <span className="block">Masa</span>
             </th>
             {blocks.map((block) => {
               const [startTime, endTime] = splitTimeBlock(block);
               return (
                 <th
                   key={block}
-                  className="border border-slate-300 px-0.5 py-1 text-center font-medium tabular-nums"
+                  className="h-8 break-words border border-slate-300 px-0.5 py-1 font-normal leading-tight tabular-nums sm:h-11 sm:py-1.5"
                 >
                   <span className="block">{startTime}</span>
                   {endTime ? <span className="block">{endTime}</span> : null}
@@ -197,38 +440,102 @@ export function JadualSubjek({
               (slot) => slot.hari.trim().toLowerCase() === hari.toLowerCase(),
             );
 
+            const rawCells: RawBlockCell[] = blocks.map((block) => {
+              const matchedSlots = daySlots.filter((slot) =>
+                slotMatchesBlock(slot.masa, block),
+              );
+              return {
+                block,
+                matchedSlots,
+                mergeKey: buildMergeKey(matchedSlots, activeSlotBg),
+              };
+            });
+
+            const mergedCells = mergeAdjacentCells(rawCells, activeSlotBg);
+
             return (
-              <tr key={hari} className="align-top">
-                <td className="border border-slate-300 bg-slate-50 px-1 py-1.5 font-medium text-slate-900 break-words">
+              <tr key={hari}>
+                <td
+                  style={{ backgroundColor: emptySlotBgColor }}
+                  className="h-8 whitespace-nowrap border border-slate-300 px-1.5 py-1 text-left font-normal leading-tight text-slate-900 sm:h-11 sm:px-2 sm:py-1.5"
+                >
                   {hari}
                 </td>
-                {blocks.map((block) => {
-                  const matchedSlots = daySlots.filter((slot) =>
-                    slotMatchesBlock(slot.masa, block),
-                  );
+                {mergedCells.map((cell) => {
+                  const hasMatchedSlot = cell.matchedSlots.length > 0;
+                  const firstSlot = cell.matchedSlots[0];
+                  const cellBgColor =
+                    hasMatchedSlot && firstSlot
+                      ? resolveSlotColor(firstSlot, activeSlotBg)
+                      : emptySlotBgColor;
 
                   return (
                     <td
-                      key={`${hari}-${block}`}
-                      className="h-11 border border-slate-300 p-0.5 text-center break-words"
+                      key={`${hari}-${cell.key}`}
+                      colSpan={cell.colSpan}
+                      onClick={() => {
+                        if (hasMatchedSlot && firstSlot && onSelectSlot) {
+                          onSelectSlot(firstSlot, cellBgColor);
+                        }
+                      }}
+                      style={{
+                        backgroundColor:
+                          cell.matchedSlots.length === 1
+                            ? cellBgColor
+                            : hasMatchedSlot
+                              ? emptySlotBgColor
+                              : emptySlotBgColor,
+                      }}
+                      className={`h-8 min-w-0 break-words border border-slate-300 p-0 text-center align-middle sm:h-11 sm:p-0.5 ${
+                        hasMatchedSlot && onSelectSlot
+                          ? 'cursor-pointer transition hover:brightness-95'
+                          : ''
+                      }`}
                     >
-                      {matchedSlots.length > 0 ? (
-                        <div className="space-y-0.5">
-                          {matchedSlots.map((slot) => {
+                      {hasMatchedSlot ? (
+                        <div className="flex h-full w-full min-w-0 flex-col items-stretch justify-center gap-0.5 px-0.5 py-0.5">
+                          {cell.matchedSlots.map((slot) => {
                             const shortSubjek = formatSubjekShort(slot.subjek);
-                            const tooltipText = slot.catatan
-                              ? `${slot.subjek} (${shortSubjek}) — ${slot.catatan}`
-                              : `${slot.subjek} (${shortSubjek})`;
+                            const { kelasName } =
+                              extractSlotYearAndKelasParts(slot);
+                            const slotColor = resolveSlotColor(
+                              slot,
+                              activeSlotBg,
+                            );
+                            const tooltipText = [
+                              slot.subjek,
+                              formatSlotYearAndKelas(slot),
+                              slot.catatan,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ');
 
                             return (
                               <div
                                 key={slot.id}
                                 title={tooltipText}
-                                className="rounded bg-slate-100/90 px-0.5 py-0.5 text-center"
+                                onClick={(e) => {
+                                  if (onSelectSlot) {
+                                    e.stopPropagation();
+                                    onSelectSlot(slot, slotColor);
+                                  }
+                                }}
+                                style={{
+                                  backgroundColor:
+                                    cell.matchedSlots.length > 1
+                                      ? slotColor
+                                      : 'transparent',
+                                }}
+                                className="flex w-full min-w-0 flex-col items-center justify-center rounded-[2px] px-0.5 text-center leading-tight text-slate-950"
                               >
-                                <div className="font-medium text-slate-900 break-words">
+                                <span className="w-full truncate font-normal">
                                   {shortSubjek}
-                                </div>
+                                </span>
+                                {kelasName ? (
+                                  <span className="w-full break-all text-[0.72em] font-normal leading-tight text-slate-900">
+                                    {kelasName}
+                                  </span>
+                                ) : null}
                               </div>
                             );
                           })}

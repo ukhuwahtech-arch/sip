@@ -2,7 +2,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { AppMainContainer } from '@/components/layout/AppMainContainer';
 import {
   BotNavBar,
@@ -20,6 +21,7 @@ import { JadualMainContainer } from '@/features/dashboard/components/shared/jadu
 import { KelasMainContainer } from '@/features/dashboard/components/shared/kelas/KelasMainContainer';
 import { MuridMainContainer } from '@/features/dashboard/components/shared/murid/MuridMainContainer';
 import { RpMainContainer } from '@/features/dashboard/components/shared/rp/RpMainContainer';
+import { signOutAction } from '@/features/authentication/actions/authenticationSessionActions';
 
 export interface AppShellProps {
   children?: ReactNode;
@@ -29,7 +31,9 @@ export interface AppShellProps {
   showBotNav?: boolean;
   pageTitle?: string;
   pageSubtitle?: string;
+  userName?: string | null;
   userEmail?: string | null;
+  isAuthenticated?: boolean;
   roleLabel?: string;
   isSigningOut?: boolean;
   onSettingsAction?: (action: SettingsActionKey) => void | Promise<void>;
@@ -60,25 +64,40 @@ export function AppShell({
   showBotNav = true,
   pageTitle,
   pageSubtitle,
+  userName = null,
   userEmail = null,
+  isAuthenticated: controlledIsAuthenticated,
   roleLabel = 'Tetamu',
-  isSigningOut = false,
+  isSigningOut: controlledIsSigningOut = false,
   onSettingsAction,
   isSettingsOpen: controlledIsSettingsOpen,
   onToggleSettings,
   onCloseSettings,
   className = '',
 }: AppShellProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const isDashboardRoute =
+    pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+
   const [internalActiveTab, setInternalActiveTab] = useState<BotNavTabKey>('home');
   const [internalSettingsOpen, setInternalSettingsOpen] = useState(false);
+  const [isPendingSignOut, startSignOutTransition] = useTransition();
+
+  const resolvedAuthenticated =
+    typeof controlledIsAuthenticated === 'boolean'
+      ? controlledIsAuthenticated
+      : Boolean(userEmail);
+
+  const isSigningOut = controlledIsSigningOut || isPendingSignOut;
 
   const isTabControlled = typeof controlledActiveTab === 'string';
   const activeTab = isTabControlled ? controlledActiveTab : internalActiveTab;
 
   const isSettingsControlled = typeof controlledIsSettingsOpen === 'boolean';
-  const isSettingsOpen = isSettingsControlled
-    ? controlledIsSettingsOpen
-    : internalSettingsOpen;
+  const isSettingsOpen =
+    resolvedAuthenticated &&
+    (isSettingsControlled ? controlledIsSettingsOpen : internalSettingsOpen);
 
   const handleTabSelect = (tab: BotNavTabKey) => {
     if (!isTabControlled) {
@@ -88,6 +107,9 @@ export function AppShell({
   };
 
   const handleToggleSettings = () => {
+    if (!resolvedAuthenticated) {
+      return;
+    }
     if (onToggleSettings) {
       onToggleSettings();
     }
@@ -105,16 +127,43 @@ export function AppShell({
     }
   };
 
+  const handleSignOut = async () => {
+    if (isSigningOut) {
+      return;
+    }
+
+    if (onSettingsAction) {
+      await onSettingsAction('sign-out');
+      return;
+    }
+
+    startSignOutTransition(async () => {
+      const result = await signOutAction();
+      handleCloseSettings();
+      router.push(result.ok && result.redirectTo ? result.redirectTo : '/login');
+      router.refresh();
+    });
+  };
+
   const handleSettingsSelectAction = async (action: SettingsActionKey) => {
     if (isSigningOut) {
       return;
     }
 
-    await onSettingsAction?.(action);
-
-    if (action !== 'sign-out') {
-      handleCloseSettings();
+    if (onSettingsAction) {
+      await onSettingsAction(action);
+      if (action !== 'sign-out') {
+        handleCloseSettings();
+      }
+      return;
     }
+
+    if (action === 'sign-out') {
+      await handleSignOut();
+      return;
+    }
+
+    handleCloseSettings();
   };
 
   return (
@@ -132,12 +181,16 @@ export function AppShell({
           {...(navTabs !== undefined ? { navTabs } : {})}
           {...(pageTitle !== undefined ? { title: pageTitle } : {})}
           {...(pageSubtitle !== undefined ? { subtitle: pageSubtitle } : {})}
+          userName={userName}
+          isAuthenticated={resolvedAuthenticated}
+          isSigningOut={isSigningOut}
           onOpenSettings={handleToggleSettings}
+          onLogout={handleSignOut}
           onSelectTab={handleTabSelect}
         />
       </div>
 
-      {isSettingsOpen ? (
+      {!isDashboardRoute && isSettingsOpen ? (
         <SettingsMenu
           isSigningOut={isSigningOut}
           roleLabel={roleLabel}

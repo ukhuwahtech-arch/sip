@@ -1,0 +1,952 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "pak21-all-activities",
+  "framework": "PAK21",
+  "placeholder": "[op]",
+  "placeholderNote": "Gantikan [op] dengan frasa kata kerja Objektif Pembelajaran (contoh: 'menyelesaikan masalah melibatkan wang').",
+  "totalMethods": 61,
+  "categories": [
+    {
+      "key": "komunikasi",
+      "label": "1. Komunikasi (Communication)",
+      "count": 13
+    },
+    {
+      "key": "kolaboratif",
+      "label": "2. Kolaboratif (Collaboration)",
+      "count": 18
+    },
+    {
+      "key": "pemikiran-kritis",
+      "label": "3. Pemikiran Kritis (Critical Thinking)",
+      "count": 14
+    },
+    {
+      "key": "kreativiti",
+      "label": "4. Kreativiti (Creativity)",
+      "count": 11
+    },
+    {
+      "key": "nilai-murni-etika-refleksi",
+      "label": "5. Nilai Murni & Etika / Refleksi (Values, Ethics & Self-Direction)",
+      "count": 5
+    }
+  ],
+  "methods": [
+    {
+      "id": "pak21-kom-01",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Think-Pair-Share (Fikir–Pasang–Kongsi)",
+      "description": "Murid berfikir secara individu, berbincang dengan pasangan, kemudian berkongsi idea dengan kelas.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Think-Pair-Share (Fikir–Pasang–Kongsi) untuk berbincang dan berkongsi idea untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Think-Pair-Share (Fikir–Pasang–Kongsi) bagi merumuskan dapatan pasangan bagi mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-02",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Hot Seat (Kerusi Panas)",
+      "description": "Seorang murid menjadi pakar atau watak di hadapan kelas untuk menjawab soalan rakan-rakan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Hot Seat (Kerusi Panas) untuk menjelaskan dan menjawab soalan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Hot Seat (Kerusi Panas) bagi menjawab soalan lanjutan rakan bagi menguji kefahaman tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-03",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Pembentangan / Persembahan Lisan (Presentations)",
+      "description": "Murid membentangkan hasil kerja melalui lisan, main peranan, sketsa, atau multimedia.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Pembentangan / Persembahan Lisan (Presentations) untuk membentangkan hasil tugasan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Pembentangan / Persembahan Lisan (Presentations) bagi mempersembahkan rumusan secara lisan dengan jelas bagi membuktikan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-04",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Role-Play / Simulasi / Drama (Main Peranan)",
+      "description": "Murid melakonkan situasi, dialog, atau watak berdasarkan topik pelajaran.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Role-Play / Simulasi / Drama (Main Peranan) untuk melakonkan situasi atau dialog berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Role-Play / Simulasi / Drama (Main Peranan) bagi mempersembahkan lakonan mengikut konteks untuk mengaplikasikan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-05",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Circle Time / Bulatan Masa",
+      "description": "Murid duduk dalam bulatan untuk berkongsi pandangan secara bergilir.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Circle Time / Bulatan Masa untuk berkongsi pandangan secara bergilir mengenai [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Circle Time / Bulatan Masa bagi merumuskan pengalaman dan dapatan utama berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-06",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Shout Out / Laungan Idea",
+      "description": "Murid menyuarakan idea secara pantas dalam sesi sumbang saran sebelum disusun semula.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Shout Out / Laungan Idea untuk menjana idea secara pantas berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Shout Out / Laungan Idea bagi menyusun dan mengklasifikasikan idea untuk mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-07",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Three Stray, One Stay / Stay–Stray",
+      "description": "Seorang ahli kekal menerangkan hasil kumpulan manakala tiga ahli lain bergerak menyoal kumpulan lain.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Three Stray, One Stay / Stay–Stray untuk menyediakan hasil kumpulan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Three Stray, One Stay / Stay–Stray bagi bergerak menyoal dan berkongsi dapatan antara kumpulan tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-08",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Envoys (Utusan)",
+      "description": "Wakil kumpulan (utusan) bergerak ke kumpulan lain untuk berkongsi maklumat dan membawa balik dapatan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Envoys (Utusan) untuk mengutus wakil untuk bertukar maklumat tentang [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Envoys (Utusan) bagi menghubungkan dapatan utusan bagi melengkapkan tugasan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-09",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Goldfish Bowl (Mangkuk Ikan Emas)",
+      "description": "Kumpulan dalam bulatan dalam membincangkan isu manakala kumpulan luar memerhati dan memberi maklum balas.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Goldfish Bowl (Mangkuk Ikan Emas) untuk berbincang dalam kumpulan tengah mengenai [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Goldfish Bowl (Mangkuk Ikan Emas) bagi memberi maklum balas dan menambah baik pemahaman tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-10",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Fan-N-Pick",
+      "description": "Murid menggunakan kad giliran (kipas, pilih, baca, jawab/respon) untuk menyelesaikan tugasan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Fan-N-Pick untuk memilih kad dan menjawab tugasan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Fan-N-Pick bagi menilai dan mengukuhkan jawapan kad bersama pasangan bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-11",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Spin-N-Think",
+      "description": "Pemutar menentukan murid yang perlu menjawab atau menjana idea tentang sesuatu soalan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Spin-N-Think untuk menjana respon berpandukan putaran giliran untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Spin-N-Think bagi memperhalusi jawapan dan hujah lisan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-12",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Talking Chips",
+      "description": "Setiap murid menyerahkan cip setiap kali bercakap supaya semua ahli mendapat peluang bersuara.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Talking Chips untuk berkongsi idea secara seimbang menggunakan cip untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Talking Chips bagi merumuskan pelbagai suara ahli kumpulan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kom-13",
+      "framework": "PAK21",
+      "category": "Komunikasi",
+      "name": "Table Talkers",
+      "description": "Kad panduan perbincangan diletakkan di meja untuk memandu perbualan berfokus murid.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Table Talkers untuk berbincang berpandukan kad Table Talkers untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Table Talkers bagi membuat kesimpulan bersama berdasarkan perbincangan meja tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-01",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Gallery Walk (Lawatan ke Galeri)",
+      "description": "Kumpulan mempamerkan hasil kerja di dinding dan bergerak memberi ulasan menggunakan nota pelekat.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Gallery Walk (Lawatan ke Galeri) untuk menghasilkan bahan pameran kumpulan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Gallery Walk (Lawatan ke Galeri) bagi meneliti hasil kumpulan lain dan memberi ulasan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-02",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Round Table (Meja Bulat)",
+      "description": "Ahli kumpulan menulis idea masing-masing secara bergilir di atas sehelai kertas yang sama.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Round Table (Meja Bulat) untuk mencatat idea secara bergilir di atas kertas untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Round Table (Meja Bulat) bagi menyemak dan mensintesis catatan pusingan meja bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-03",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Round Robin (Pusingan Bergilir)",
+      "description": "Ahli kumpulan mengemukakan idea secara lisan mengikut pusingan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Round Robin (Pusingan Bergilir) untuk menyumbang idea secara lisan mengikut giliran untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Round Robin (Pusingan Bergilir) bagi merumuskan idea lisan yang dikumpul bagi menyelesaikan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-04",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Jigsaw & Jigsaw Problem Solving",
+      "description": "Setiap ahli menguasai satu subtopik dalam kumpulan pakar sebelum mengajar semula ahli kumpulan asal.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Jigsaw & Jigsaw Problem Solving untuk menguasai bahagian tugasan dalam kumpulan pakar untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Jigsaw & Jigsaw Problem Solving bagi mengajar semula rakan kumpulan asal sehingga menguasai [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-05",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Cafe / Kedai Kopi",
+      "description": "Murid duduk berkumpulan seperti di kafe untuk membincangkan topik terbuka dan mencatat idea.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Cafe / Kedai Kopi untuk bertukar pandangan dan mencatat idea dalam perbincangan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Cafe / Kedai Kopi bagi berpindah meja untuk menambah baik catatan rakan tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-06",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Chart and Share",
+      "description": "Kumpulan melengkapkan borang carta dan berkongsi maklumat dengan kumpulan lain.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Chart and Share untuk melengkapkan carta maklumat berkumpulan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Chart and Share bagi berkongsi dan membandingkan carta dapatan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-07",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Table Cloth / Alas Meja",
+      "description": "Murid menulis jawapan atau pandangan masing-masing di atas kertas sebak besar di tengah meja.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Table Cloth / Alas Meja untuk menulis respon individu di atas kertas sebak untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Table Cloth / Alas Meja bagi menyatukan catatan pada kertas sebak menjadi rumusan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-08",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Rally Robin / Rally Table",
+      "description": "Pasangan murid bergilir-gilir memberi jawapan secara lisan atau bertulis.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Rally Robin / Rally Table untuk bergilir-gilir memberi respon berpasangan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Rally Robin / Rally Table bagi menyemak silang hasil pasangan bagi mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-09",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Simultaneous Round Table",
+      "description": "Setiap ahli kumpulan menulis idea pada helaian berasingan serentak sebelum diedarkan untuk ditambah.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Simultaneous Round Table untuk menulis idea serentak pada helaian tugasan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Simultaneous Round Table bagi mengedar dan menambah baik catatan rakan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-10",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Inside-Outside Circle",
+      "description": "Dua bulatan murid (dalam dan luar) berpasangan dan berputar untuk bertukar idea.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Inside-Outside Circle untuk bertukar idea dengan pasangan bulatan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Inside-Outside Circle bagi merumuskan pelbagai perspektif pasangan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-11",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Match Mine",
+      "description": "Murid menyusun atau membina sesuatu berdasarkan arahan rakan tanpa melihat susunan rakan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Match Mine untuk menyusun maklumat berdasarkan arahan tepat untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Match Mine bagi membandingkan dan menyelaraskan hasil susunan bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-12",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Same Different",
+      "description": "Pasangan membandingkan dua kad atau maklumat untuk mencari persamaan dan perbezaan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Same Different untuk mengenal pasti persamaan dan perbezaan maklumat untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Same Different bagi merumuskan perbandingan utama bagi mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-13",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Mix-N-Match",
+      "description": "Murid bergerak mencari pasangan kad yang sepadan dengan konsep atau jawapan yang betul.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Mix-N-Match untuk memadankan kad konsep dan maklumat berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Mix-N-Match bagi menjelaskan rasional padanan yang dibentuk untuk [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-14",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Trade-A-Problem",
+      "description": "Kumpulan bertukar soalan atau masalah yang dibina untuk diselesaikan oleh kumpulan lain.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Trade-A-Problem untuk membina dan menukar tugasan masalah berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Trade-A-Problem bagi menyelesaikan dan menyemak tugasan kumpulan lain bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-15",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Team Stand-N-Share",
+      "description": "Ahli kumpulan berdiri dan duduk apabila idea mereka disebut oleh kumpulan lain.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Team Stand-N-Share untuk menyediakan senarai dapatan kumpulan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Team Stand-N-Share bagi melengkapkan dapatan baharu yang belum disebut berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-16",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Bus Stop (Hentian Bas)",
+      "description": "Kumpulan bergerak dari satu stesen ke stesen lain untuk menambah idea pada setiap hentian.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Bus Stop (Hentian Bas) untuk mencatat idea di stesen tugasan berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Bus Stop (Hentian Bas) bagi bergerak ke stesen berikutnya untuk menambah dan merumuskan [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-17",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Qudrat Activity (Aktiviti Berempat)",
+      "description": "Aktiviti berstruktur dalam kumpulan empat orang dengan peranan atau tugasan khusus.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Qudrat Activity (Aktiviti Berempat) untuk melaksanakan tugasan berempat secara bekerjasama untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Qudrat Activity (Aktiviti Berempat) bagi membentangkan hasil sepakat kumpulan empat bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kol-18",
+      "framework": "PAK21",
+      "category": "Kolaboratif",
+      "name": "Party (Pesta)",
+      "description": "Murid bergerak bebas di sekitar kelas untuk berkongsi dan mengumpul idea daripada rakan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Party (Pesta) untuk berkongsi dan mengumpul idea sesama rakan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Party (Pesta) bagi menyusun dapatan yang dikumpul bagi merumuskan [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-01",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Six Thinking Hats (Enam Topi Pemikiran)",
+      "description": "Murid menganalisis isu daripada enam sudut pandangan berbeza berdasarkan warna topi.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Six Thinking Hats (Enam Topi Pemikiran) untuk menganalisis situasi daripada sudut pandangan berbeza untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Six Thinking Hats (Enam Topi Pemikiran) bagi membentangkan rumusan penilaian berdasarkan perspektif bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-02",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Analisis SWOT",
+      "description": "Murid menilai kekuatan, kelemahan, halangan, dan cadangan tindakan terhadap sesuatu situasi.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Analisis SWOT untuk mengenal pasti kekuatan, kelemahan, peluang, dan cabaran untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Analisis SWOT bagi mencadangkan tindakan penambahbaikan berdasarkan analisis [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-03",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Attitude Movement (Pergerakan Mengikut Pendapat)",
+      "description": "Murid bergerak ke stesen kenyataan yang dipersetujui dan mempertahankan pilihan mereka.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Attitude Movement (Pergerakan Mengikut Pendapat) untuk memilih pendirian atau jawapan berdasar stesen untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Attitude Movement (Pergerakan Mengikut Pendapat) bagi mengemukakan hujah dan bukti mempertahankan pilihan bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-04",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Make Predictions (Membuat Jangkaan / Ramalan)",
+      "description": "Murid membuat ramalan awal sebelum eksperimen atau bacaan dan menyemak ketepatannya selepas itu.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Make Predictions (Membuat Jangkaan / Ramalan) untuk membuat ramalan awal dan menguji andaian untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Make Predictions (Membuat Jangkaan / Ramalan) bagi membandingkan ramalan dengan dapatan sebenar bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-05",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Debat / Perbahasan Mini",
+      "description": "Murid berhujah menyokong atau membangkang sesuatu isu berpandukan fakta.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Debat / Perbahasan Mini untuk mengumpul fakta dan bukti menyokong hujah untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Debat / Perbahasan Mini bagi menjalankan perbahasan mini dengan hujah rasional tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-06",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Diamond Ranking (Susunan Berlian)",
+      "description": "Murid menyusun sembilan idea mengikut tahap keutamaan berbentuk berlian.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Diamond Ranking (Susunan Berlian) untuk menyusun maklumat mengikut tahap keutamaan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Diamond Ranking (Susunan Berlian) bagi menjelaskan rasional susunan keutamaan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-07",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "I See, I Think, I Wonder (Saya Lihat, Saya Fikir, Saya Bertanya)",
+      "description": "Murid menyatakan perkara yang dilihat, difikirkan, dan persoalan yang timbul daripada bahan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti I See, I Think, I Wonder (Saya Lihat, Saya Fikir, Saya Bertanya) untuk merekod pemerhatian, tafsiran, dan persoalan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti I See, I Think, I Wonder (Saya Lihat, Saya Fikir, Saya Bertanya) bagi menghubungkan dapatan dan persoalan lanjutan tentang [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-08",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Find the Fib / Guess the Fib",
+      "description": "Kumpulan memberikan tiga pernyataan (dua benar, satu palsu) untuk diteka oleh rakan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Find the Fib / Guess the Fib untuk membina pernyataan benar dan palsu berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Find the Fib / Guess the Fib bagi mengesan pernyataan palsu dan mewajarkan jawapan betul bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-09",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Line Ups",
+      "description": "Murid menyusun diri dalam satu barisan mengikut kriteria, urutan, atau tahap tertentu.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Line Ups untuk menyusun kedudukan atau maklumat mengikut kriteria untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Line Ups bagi menjelaskan asas susunan dalam barisan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-10",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Formations",
+      "description": "Murid membentuk pola, kedudukan, atau struktur fizikal bagi mewakili konsep.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Formations untuk membentuk perwakilan struktur atau pola berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Formations bagi menghuraikan makna pembentukan yang dihasilkan bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-11",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Recap Group",
+      "description": "Kumpulan mengimbas kembali dan meringkaskan isi penting yang telah dipelajari.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Recap Group untuk mengimbas kembali isi utama yang dipelajari untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Recap Group bagi meringkaskan poin penting bagi mengukuhkan kefahaman [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-12",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Checklist (Senarai Semak)",
+      "description": "Murid menggunakan senarai kriteria untuk menyemak ketepatan atau kelengkapan tugasan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Checklist (Senarai Semak) untuk menyemak tugasan menggunakan senarai semak untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Checklist (Senarai Semak) bagi memperbetulkan kekurangan berdasarkan semakan kriteria [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-13",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Survey (Tinjauan)",
+      "description": "Murid mengumpul data atau pandangan rakan melalui soal selidik atau tinjauan ringkas.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Survey (Tinjauan) untuk menjalankan tinjauan ringkas dan merekod data untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Survey (Tinjauan) bagi menganalisis hasil tinjauan bagi merumuskan [op]."
+      }
+    },
+    {
+      "id": "pak21-kri-14",
+      "framework": "PAK21",
+      "category": "Pemikiran Kritis",
+      "name": "Continuum / Cerun-Lurah",
+      "description": "Murid menentukan kedudukan pada skala atau garis kesinambungan berdasarkan tahap persetujuan atau kefahaman.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Continuum / Cerun-Lurah untuk menentukan kedudukan pada garis kesinambungan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Continuum / Cerun-Lurah bagi menjelaskan sebab kedudukan yang dipilih berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-01",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Brainstorming / Sumbang Saran",
+      "description": "Menjana pelbagai idea asli secara terbuka tanpa sekatan awal.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Brainstorming / Sumbang Saran untuk menjana pelbagai idea secara terbuka untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Brainstorming / Sumbang Saran bagi menapis dan memilih idea paling sesuai bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-02",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Drawing Posters / Lakaran Poster",
+      "description": "Murid menghasilkan poster atau ilustrasi visual tanpa teks panjang untuk menerangkan konsep.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Drawing Posters / Lakaran Poster untuk melakar poster atau ilustrasi visual untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Drawing Posters / Lakaran Poster bagi mempamerkan dan mentafsir maksud lakaran berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-03",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Artscape",
+      "description": "Murid melakar atau mewarna gambaran kefahaman mereka sambil mendengar muzik latar.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Artscape untuk menterjemahkan kefahaman dalam bentuk lakaran kreatif untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Artscape bagi berkongsi cerita di sebalik hasil lakaran bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-04",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "GRASPS",
+      "description": "Tugasan projek berasaskan peranan, audiens, situasi, produk, dan kriteria kejayaan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti GRASPS untuk merancang tugasan mengikut peranan dan situasi untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti GRASPS bagi membentangkan produk akhir mengikut kriteria kejayaan [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-05",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Penciptaan Model / Bahan Maujud",
+      "description": "Membina prototaip, carta, atau bahan kreatif bagi menyelesaikan tugasan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Penciptaan Model / Bahan Maujud untuk membina model atau bahan bantu maujud untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Penciptaan Model / Bahan Maujud bagi mendemonstrasikan hasil binaan bagi menjelaskan [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-06",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Peta Minda Kreatif",
+      "description": "Menggunakan warna, simbol, dan cabang visual untuk menghubungkan konsep.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Peta Minda Kreatif untuk menghasilkan peta minda bercabang kreatif untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Peta Minda Kreatif bagi menerangkan perkaitan cabang peta minda bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-07",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Rocket Writing (Penulisan Pantas)",
+      "description": "Murid menulis idea atau jawapan secara berterusan dalam had masa singkat.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Rocket Writing (Penulisan Pantas) untuk menulis idea secara pantas dalam masa ditetapkan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Rocket Writing (Penulisan Pantas) bagi menyemak dan menyusun hasil tulisan pantas bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-08",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Time Capsules (Kapsul Masa)",
+      "description": "Murid merekodkan sasaran, ramalan, atau rumusan pembelajaran untuk dibuka pada masa hadapan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Time Capsules (Kapsul Masa) untuk merekodkan rumusan atau sasaran pembelajaran untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Time Capsules (Kapsul Masa) bagi menilai semula catatan dan mengukuhkan kefahaman [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-09",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Chunking (Gabungan)",
+      "description": "Murid menggabungkan bahagian atau maklumat kecil kepada unit yang lebih bermakna dan teratur.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Chunking (Gabungan) untuk menggabungkan maklumat kecil menjadi unit bermakna untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Chunking (Gabungan) bagi menjelaskan struktur gabungan yang dibentuk bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-10",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Games (Permainan)",
+      "description": "Aktiviti permainan pendidikan berstruktur untuk menguji dan mengukuhkan kemahiran.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Games (Permainan) untuk melaksanakan aktiviti permainan berstruktur untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Games (Permainan) bagi merumuskan kemahiran yang diuji melalui permainan [op]."
+      }
+    },
+    {
+      "id": "pak21-kre-11",
+      "framework": "PAK21",
+      "category": "Kreativiti",
+      "name": "Graphic Organiser (Pengurusan Grafik)",
+      "description": "Menggunakan rajah atau jadual grafik untuk menyusun dan menghubungkan maklumat.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Graphic Organiser (Pengurusan Grafik) untuk menyusun maklumat menggunakan pengurusan grafik untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Graphic Organiser (Pengurusan Grafik) bagi membentangkan hubungan maklumat pada rajah bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-nil-01",
+      "framework": "PAK21",
+      "category": "Nilai Murni dan Etika",
+      "name": "Ulasan Rakan Sebaya (Peer Assessment)",
+      "description": "Memberi komen membina dan sopan terhadap hasil kerja rakan menggunakan nota pelekat.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Ulasan Rakan Sebaya (Peer Assessment) untuk menyemak hasil kerja rakan menggunakan kriteria untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Ulasan Rakan Sebaya (Peer Assessment) bagi memberi maklum balas membina secara sopan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-nil-02",
+      "framework": "PAK21",
+      "category": "Nilai Murni dan Etika",
+      "name": "Pembahagian Peranan Kumpulan",
+      "description": "Melaksanakan tanggungjawab ketua, pencatat, pembentang, dan penjaga masa secara amanah.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Pembahagian Peranan Kumpulan untuk melaksanakan peranan kumpulan secara bertanggungjawab untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Pembahagian Peranan Kumpulan bagi saling membantu ahli kumpulan menyempurnakan [op]."
+      }
+    },
+    {
+      "id": "pak21-nil-03",
+      "framework": "PAK21",
+      "category": "Nilai Murni dan Etika",
+      "name": "Refleksi Kendiri & Pelan Tindakan (Personal Action Plan)",
+      "description": "Murid menilai amalan diri dan merancang langkah penambahbaikan peribadi.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Refleksi Kendiri & Pelan Tindakan (Personal Action Plan) untuk menilai kekuatan dan aspek penambahbaikan diri untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Refleksi Kendiri & Pelan Tindakan (Personal Action Plan) bagi merancang langkah tindakan susulan berkaitan [op]."
+      }
+    },
+    {
+      "id": "pak21-nil-04",
+      "framework": "PAK21",
+      "category": "Nilai Murni dan Etika",
+      "name": "Kajian Kes Dilema Moral",
+      "description": "Membincangkan situasi harian dan memilih tindakan yang beretika.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Kajian Kes Dilema Moral untuk membincangkan situasi dilema moral berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Kajian Kes Dilema Moral bagi mewajarkan pilihan tindakan yang beretika bagi [op]."
+      }
+    },
+    {
+      "id": "pak21-nil-05",
+      "framework": "PAK21",
+      "category": "Nilai Murni dan Etika",
+      "name": "Personal Learning Experiences (Pengalaman Peribadi)",
+      "description": "Murid mengaitkan pengalaman hidup sendiri dengan isi pelajaran dan nilai yang dipelajari.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid melaksanakan aktiviti Personal Learning Experiences (Pengalaman Peribadi) untuk mengaitkan pengalaman peribadi dengan tugasan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil aktiviti Personal Learning Experiences (Pengalaman Peribadi) bagi merumuskan iktibar dan aplikasi dalam kehidupan bagi [op]."
+      }
+    }
+  ]
+}

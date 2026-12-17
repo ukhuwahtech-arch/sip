@@ -41,7 +41,8 @@
   --neu-text-2xl: 1rem;
 
   /* Unified Font Scale Tokens */
-  --uni-font-very-small: 0.5rem;
+  --uni-font-tiny: 0.5rem;
+  --uni-font-very-small: 0.7rem;
   --uni-font-small: 0.9rem;
   --uni-font-normal: 1rem;
   --uni-font-big: 1.2rem;
@@ -146,6 +147,12 @@
 
   .uni-font-scope,
   .uni-font-scope * {
+    font-size: var(--uni-font-size);
+  }
+
+  .uni-font-tiny,
+  .uni-font-tiny * {
+    --uni-font-size: var(--uni-font-tiny);
     font-size: var(--uni-font-size);
   }
 

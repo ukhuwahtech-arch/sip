@@ -1,6 +1,24 @@
-// src/features/dashboard/components/shared/rp/rph/form/rphTopSchema.ts
+// src/features/dashboard/components/shared/rp/rph/form/top-helper/rphTopSchema.ts
 import { z } from "zod";
 import { normalizeRphTopValues, type RphTopValues } from "./rphTopFields";
+
+const SINGLE_TIME_PATTERN =
+  "^(?:(?:[01]?\\d|2[0-3]):[0-5]\\d|(?:[01]?\\d|2[0-3])[0-5]\\d)$";
+const RANGE_TIME_PATTERN =
+  "^(?:(?:[01]?\\d|2[0-3]):[0-5]\\d|(?:[01]?\\d|2[0-3])[0-5]\\d)\\s*(?:-|–|—|hingga|to|sampai)\\s*(?:(?:[01]?\\d|2[0-3]):[0-5]\\d|(?:[01]?\\d|2[0-3])[0-5]\\d)$";
+
+const TIME_OR_RANGE_REGEX = new RegExp(
+  `(?:${SINGLE_TIME_PATTERN}|${RANGE_TIME_PATTERN})`,
+  "i",
+);
+
+function isValidTimeOrRange(val: string): boolean {
+  const trimmed = val.trim();
+  if (trimmed === "") {
+    return true;
+  }
+  return TIME_OR_RANGE_REGEX.test(trimmed);
+}
 
 export const rphTopValuesSchema = z.object({
   nama: z.string().trim().max(120, "Nama terlalu panjang"),
@@ -18,15 +36,15 @@ export const rphTopValuesSchema = z.object({
     .string()
     .trim()
     .refine(
-      (val) => val === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(val),
-      "Format masa tidak sah (HH:MM)",
+      isValidTimeOrRange,
+      "Format masa tidak sah (HH:MM, HHMM, atau julat masa)",
     ),
   hingga: z
     .string()
     .trim()
     .refine(
-      (val) => val === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(val),
-      "Format masa tamat tidak sah (HH:MM)",
+      isValidTimeOrRange,
+      "Format masa tamat tidak sah (HH:MM, HHMM, atau julat masa)",
     ),
 });
 

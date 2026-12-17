@@ -1,3 +1,5 @@
+//C:\Users\dxiau\sip-main\src\data\curriculum\types.ts
+
 export type SchoolLevel = 'sekolah-rendah' | 'sekolah-menengah';
 
 export interface RptUnitItem {

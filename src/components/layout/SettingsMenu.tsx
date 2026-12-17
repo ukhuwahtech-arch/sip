@@ -98,7 +98,7 @@ export function SettingsMenu({
             className="mb-0 truncate font-normal"
             style={{ color: 'var(--neu-text-primary)' }}
           >
-            {userEmail ? userEmail : 'Mod Workspace Aktif'}
+            {userEmail ? userEmail : 'Sesi Guru Aktif'}
           </p>
           <p
             className="mb-0 truncate font-normal"
@@ -109,52 +109,41 @@ export function SettingsMenu({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {userEmail ? (
-            <>
-              <button
-                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
-                disabled={isSigningOut}
-                type="button"
-                onClick={() => {
-                  handleAction('profile');
-                }}
-              >
-                {renderActionIcon('profile')}
-                <span>Profil</span>
-              </button>
+          <button
+            className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
+            disabled={isSigningOut}
+            type="button"
+            onClick={() => {
+              handleAction('profile');
+            }}
+          >
+            {renderActionIcon('profile')}
+            <span>Profil</span>
+          </button>
 
-              <button
-                className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
-                disabled={isSigningOut}
-                type="button"
-                onClick={() => {
-                  handleAction('subscription');
-                }}
-              >
-                {renderActionIcon('subscription')}
-                <span>Langganan</span>
-              </button>
+          <button
+            className="neu-button neu-button-secondary min-h-9 gap-1.5 px-3 py-1.5 font-normal"
+            disabled={isSigningOut}
+            type="button"
+            onClick={() => {
+              handleAction('subscription');
+            }}
+          >
+            {renderActionIcon('subscription')}
+            <span>Langganan</span>
+          </button>
 
-              <button
-                className="neu-button neu-button-danger min-h-9 gap-1.5 px-3 py-1.5 font-normal"
-                disabled={isSigningOut}
-                type="button"
-                onClick={() => {
-                  handleAction('sign-out');
-                }}
-              >
-                {renderActionIcon('sign-out')}
-                <span>{isSigningOut ? 'Keluar...' : 'Log Keluar'}</span>
-              </button>
-            </>
-          ) : (
-            <a
-              className="neu-button neu-button-primary min-h-9 px-3.5 py-1.5 font-normal"
-              href="/login"
-            >
-              Log Masuk
-            </a>
-          )}
+          <button
+            className="neu-button neu-button-danger min-h-9 gap-1.5 px-3 py-1.5 font-normal"
+            disabled={isSigningOut}
+            type="button"
+            onClick={() => {
+              handleAction('sign-out');
+            }}
+          >
+            {renderActionIcon('sign-out')}
+            <span>{isSigningOut ? 'Keluar...' : 'Log Keluar'}</span>
+          </button>
 
           {onClose ? (
             <button

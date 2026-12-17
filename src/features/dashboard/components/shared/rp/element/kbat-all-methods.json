@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "kbat-all-methods",
+  "framework": "KBAT",
+  "placeholder": "[op]",
+  "placeholderNote": "Gantikan [op] dengan frasa kata kerja Objektif Pembelajaran (contoh: 'menyelesaikan masalah melibatkan wang').",
+  "totalMethods": 20,
+  "categories": [
+    {
+      "key": "peta-pemikiran-ithink",
+      "label": "1. Peta Pemikiran i-THINK (8 i-THINK Maps)",
+      "count": 8
+    },
+    {
+      "key": "alat-berfikir-cort-grafik",
+      "label": "2. Alat Berfikir CoRT & Grafik (CoRT & Graphic Tools)",
+      "count": 6
+    },
+    {
+      "key": "strategi-penyoalan-kbat",
+      "label": "3. Strategi & Penyoalan KBAT (KBAT Questioning & Learning Strategies)",
+      "count": 6
+    }
+  ],
+  "methods": [
+    {
+      "id": "kbat-ithink-01",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Bulatan (Circle Map)",
+      "description": "Defining a concept in context and brainstorming prior knowledge",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Bulatan (Circle Map) untuk mengenal pasti konteks konsep dan menjana pengetahuan sedia ada bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan dapatan pada Peta Bulatan dan menambah maklumat untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-02",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Buih (Bubble Map)",
+      "description": "Describing qualities or characteristics of a topic/object using adjectives",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Buih (Bubble Map) untuk menghuraikan ciri atau sifat berkaitan menggunakan kata adjektif bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menjelaskan setiap ciri pada Peta Buih bagi mengukuhkan kefahaman [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-03",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Buih Berganda (Double Bubble Map)",
+      "description": "Comparing and contrasting two concepts, ideas, or items",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Buih Berganda (Double Bubble Map) untuk membanding dan membezakan dua konsep atau perkara untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merumuskan persamaan dan perbezaan utama pada Peta Buih Berganda bagi [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-04",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Pokok (Tree Map)",
+      "description": "Classifying and grouping ideas/information into categories",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Pokok (Tree Map) untuk mengelaskan dan menyusun maklumat mengikut kategori bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menyemak dan mewajarkan pengelasan pada Peta Pokok untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-05",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Dakap (Brace Map)",
+      "description": "Analyzing part-to-whole relationships of a physical object or system",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Dakap (Brace Map) untuk mencerakinkan hubungan bahagian kepada keseluruhan menggunakan Peta Dakap bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menerangkan perkaitan bahagian dan keseluruhan berkaitan [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-06",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Alir (Flow Map)",
+      "description": "Sequencing steps, processes, stages, or chronological events",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Alir (Flow Map) untuk menyusun urutan langkah, proses, atau kronologi menggunakan Peta Alir untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menerangkan turutan proses pada Peta Alir bagi membuktikan penguasaan [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-07",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Pelbagai Alir (Multi-Flow Map)",
+      "description": "Analyzing causes (punca) and effects (akibat) of a situation or event",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Pelbagai Alir (Multi-Flow Map) untuk menganalisis punca dan kesan sesuatu situasi menggunakan Peta Pelbagai Alir bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan perkaitan sebab dan akibat pada Peta Pelbagai Alir untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-ithink-08",
+      "framework": "KBAT",
+      "category": "Peta Pemikiran i-THINK",
+      "name": "Peta Titi (Bridge Map)",
+      "description": "Identifying analogies and relating factors (as) between pairs of concepts",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Peta Titi (Bridge Map) untuk mengenal pasti analogi dan faktor penghubung menggunakan Peta Titi bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membina contoh analogi baharu pada Peta Titi untuk mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-01",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "PMI (Plus, Minus, Interesting)",
+      "description": "Evaluating positive points, drawbacks, and interesting aspects of an idea",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi PMI (Plus, Minus, Interesting) untuk menilai aspek kebaikan, keburukan, dan perkara menarik (PMI) bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membuat keputusan berdasarkan penilaian PMI berkaitan [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-02",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "CAF (Consider All Factors)",
+      "description": "Listing all relevant factors before making a decision",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi CAF (Consider All Factors) untuk menyenaraikan semua faktor penting sebelum membuat keputusan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi memilih tindakan terbaik berdasarkan pertimbangan menyeluruh bagi [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-03",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "C&S (Consequence and Sequel)",
+      "description": "Predicting short-term and long-term consequences of an action or change",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi C&S (Consequence and Sequel) untuk meramal kesan jangka pendek dan jangka panjang berkaitan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan rumusan kesan dan cadangan tindakan bagi [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-04",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "OPV (Other People's Views)",
+      "description": "Understanding perspectives of different stakeholders involved in a situation",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi OPV (Other People's Views) untuk meneroka sudut pandangan pihak lain yang terlibat dalam situasi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merumuskan pelbagai perspektif bagi menghasilkan penyelesaian adil untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-05",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "Carta Tulang Ikan (Ishikawa / Fishbone Diagram)",
+      "description": "Analyzing root causes behind a problem",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Carta Tulang Ikan (Ishikawa / Fishbone Diagram) untuk menganalisis punca utama masalah menggunakan Carta Tulang Ikan bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi mencadangkan langkah penyelesaian berdasarkan punca pada Carta Tulang Ikan untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-cort-06",
+      "framework": "KBAT",
+      "category": "Alat Berfikir CoRT & Grafik",
+      "name": "Carta T / Carta Y / Rajah Venn (T-Chart / Y-Chart / Venn Diagram)",
+      "description": "Graphic organizers for quick comparison, sorting, and relationships",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Carta T / Carta Y / Rajah Venn (T-Chart / Y-Chart / Venn Diagram) untuk membanding, menyusun, dan menghubungkan maklumat menggunakan pengurusan grafik untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan hasil perbandingan grafik bagi mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "kbat-str-01",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Penyoalan Sokratik (Socratic Questioning)",
+      "description": "Open-ended probing questions to examine assumptions, evidence, and reasoning",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Penyoalan Sokratik (Socratic Questioning) untuk menjawab soalan berfokus untuk mencungkil andaian, bukti, dan penaakulan bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menjelaskan hujah dan bukti lanjutan berkaitan [op]."
+      }
+    },
+    {
+      "id": "kbat-str-02",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Soalan Mencapah (Divergent Questions – Mengapa / Bagaimana)",
+      "description": "Open questions requiring reasoned explanations and multiple valid answers",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Soalan Mencapah (Divergent Questions – Mengapa / Bagaimana) untuk menjawab soalan mencapah (mengapa dan bagaimana) dengan alasan kukuh untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi mewajarkan pelbagai jawapan munasabah berkaitan [op]."
+      }
+    },
+    {
+      "id": "kbat-str-03",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Pembelajaran Berasaskan Masalah (Problem-Based Learning / PBL)",
+      "description": "Investigating real-world problems and designing solutions",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Pembelajaran Berasaskan Masalah (Problem-Based Learning / PBL) untuk menyiasat situasi masalah sebenar dan merangka penyelesaian bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan serta mewajarkan strategi penyelesaian masalah untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-str-04",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Pembelajaran Berasaskan Projek (Project-Based Learning)",
+      "description": "Extended tasks producing an artifact, model, or comprehensive output against success criteria",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Pembelajaran Berasaskan Projek (Project-Based Learning) untuk merancang dan menghasilkan tugasan projek berpandukan kriteria bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi mempersembahkan hasil projek berdasarkan kriteria kejayaan untuk [op]."
+      }
+    },
+    {
+      "id": "kbat-str-05",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Pembelajaran Inkuiri & Eksperimen (Inquiry & Experimentation)",
+      "description": "Questioning, observing, testing hypotheses/assumptions, and drawing conclusions",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Pembelajaran Inkuiri & Eksperimen (Inquiry & Experimentation) untuk menyoal, memerhati, menguji andaian, dan mengumpul data bagi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menganalisis dapatan penyiasatan dan membuat kesimpulan tepat tentang [op]."
+      }
+    },
+    {
+      "id": "kbat-str-06",
+      "framework": "KBAT",
+      "category": "Strategi & Penyoalan KBAT",
+      "name": "Kajian Masa Depan (Futures Studies)",
+      "description": "Forecasting future scenarios and planning proactive or preventive responses",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menggunakan strategi Kajian Masa Depan (Futures Studies) untuk meramal senario atau kesan masa hadapan berdasarkan situasi [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merancang langkah persediaan atau penyelesaian proaktif berkaitan [op]."
+      }
+    }
+  ]
+}

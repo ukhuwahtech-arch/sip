@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "emk-all-elements",
+  "framework": "EMK",
+  "placeholder": "[op]",
+  "placeholderNote": "Gantikan [op] dengan frasa kata kerja Objektif Pembelajaran (contoh: 'menyelesaikan masalah melibatkan wang').",
+  "totalMethods": 10,
+  "methods": [
+    {
+      "id": "emk-bah-01",
+      "framework": "EMK",
+      "category": "Bahasa",
+      "name": "Bahasa (Language)",
+      "description": "Emphasizes proper medium of instruction, clear pronunciation, sentence structure, grammar, terminology, and subject-appropriate register across all lessons.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Bahasa (Language) dengan menggunakan sebutan jelas, struktur ayat yang betul, tatabahasa, dan istilah tepat untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membentangkan hasil tugasan dengan laras bahasa yang sesuai dan tepat bagi mengukuhkan [op]."
+      }
+    },
+    {
+      "id": "emk-ala-01",
+      "framework": "EMK",
+      "category": "Kelestarian Alam Sekitar",
+      "name": "Kelestarian Alam Sekitar (Environmental Sustainability)",
+      "description": "Cultivates care, appreciation, and ethical responsibility toward nature and living things across subjects.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Kelestarian Alam Sekitar (Environmental Sustainability) dengan menunjukkan sikap prihatin, menghargai, dan bertanggungjawab terhadap alam sekitar serta hidupan semasa [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merumuskan amalan etika menjaga kelestarian alam sekitar yang dikaitkan dengan [op]."
+      }
+    },
+    {
+      "id": "emk-nil-01",
+      "framework": "EMK",
+      "category": "Nilai Murni",
+      "name": "Nilai Murni (Moral Values)",
+      "description": "Highlights spiritual, humanitarian, and citizenship values to shape daily ethical behavior.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Nilai Murni (Moral Values) dengan mengamalkan nilai kerohanian, kemanusiaan, dan kewarganegaraan secara berhemah semasa [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merefleksikan penghayatan nilai murni dalam perlakuan harian berkaitan [op]."
+      }
+    },
+    {
+      "id": "emk-sai-01",
+      "framework": "EMK",
+      "category": "Sains dan Teknologi",
+      "name": "Sains dan Teknologi (Science and Technology)",
+      "description": "Builds scientific/technological literacy through knowledge, scientific skills, scientific attitudes (accuracy, honesty, safety), and technology use in PdPc.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Sains dan Teknologi (Science and Technology) dengan mengaplikasikan pengetahuan, kemahiran saintifik, sikap ketepatan serta keselamatan, dan teknologi dalam [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi membuktikan literasi sains dan teknologi melalui dapatan sistematik berkaitan [op]."
+      }
+    },
+    {
+      "id": "emk-pat-01",
+      "framework": "EMK",
+      "category": "Patriotisme",
+      "name": "Patriotisme (Patriotism)",
+      "description": "Fosters love for the country and pride as a Malaysian citizen across classroom and school activities.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Patriotisme (Patriotism) dengan menghubungkan aktiviti pembelajaran dengan rasa cinta akan negara dan identiti warganegara Malaysia untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menzahirkan semangat patriotisme dan kebanggaan sebagai rakyat Malaysia melalui tugasan [op]."
+      }
+    },
+    {
+      "id": "emk-kre-01",
+      "framework": "EMK",
+      "category": "Kreativiti dan Inovasi",
+      "name": "Kreativiti dan Inovasi (Creativity and Innovation)",
+      "description": "Develops imagination, original/new idea generation, and practical improvement or application of ideas.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Kreativiti dan Inovasi (Creativity and Innovation) dengan menjana imaginasi serta idea asli atau penambahbaikan praktikal dalam melaksanakan [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi mempersembahkan idea kreatif dan inovatif yang diaplikasikan secara berkesan bagi [op]."
+      }
+    },
+    {
+      "id": "emk-keu-01",
+      "framework": "EMK",
+      "category": "Keusahawanan",
+      "name": "Keusahawanan (Entrepreneurship)",
+      "description": "Encourages traits like diligence, honesty, trustworthiness, responsibility, basic buying/selling or project planning skills, and innovative mindset.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Keusahawanan (Entrepreneurship) dengan mengamalkan sikap rajin, jujur, amanah, bertanggungjawab, serta perancangan tugasan atau keusahawanan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi menilai kebolehlaksanaan dan amalan keusahawanan secara berdaya usaha berkaitan [op]."
+      }
+    },
+    {
+      "id": "emk-tmk-01",
+      "framework": "EMK",
+      "category": "Teknologi Maklumat dan Komunikasi (TMK)",
+      "name": "Teknologi Maklumat dan Komunikasi (TMK / ICT)",
+      "description": "Integrates digital tools, software, or media as an enabler to deepen understanding and engagement.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Teknologi Maklumat dan Komunikasi (TMK / ICT) dengan mengintegrasikan alat digital, perisian, atau media interaktif sebagai pengupaya untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi memanfaatkan sumber dan aplikasi digital bagi mengukuhkan kefahaman serta penglibatan dalam [op]."
+      }
+    },
+    {
+      "id": "emk-glo-01",
+      "framework": "EMK",
+      "category": "Kelestarian Global",
+      "name": "Kelestarian Global (Global Sustainability)",
+      "description": "Covers sustainable consumption and production, global citizenship, and unity/perpaduan.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Kelestarian Global (Global Sustainability) dengan mengaitkan tugasan dengan penggunaan dan pengeluaran lestari, kewarganegaraan global, serta perpaduan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi merumuskan peranan dan tindakan bertanggungjawab ke arah kelestarian global serta perpaduan bagi [op]."
+      }
+    },
+    {
+      "id": "emk-kew-01",
+      "framework": "EMK",
+      "category": "Pendidikan Kewangan",
+      "name": "Pendidikan Kewangan (Financial Education)",
+      "description": "Builds smart money management habits covering the role of money, income/careers, financial planning, savings/investment, credit/debt awareness, and insurance protection.",
+      "suitableSteps": [
+        "Langkah 2",
+        "Langkah 3"
+      ],
+      "templates": {
+        "langkah2": "Murid menerapkan elemen Pendidikan Kewangan (Financial Education) dengan mengaplikasikan pengurusan wang berhemat merangkumi perancangan kewangan, pendapatan, simpanan, atau perlindungan untuk [op].",
+        "langkah3": "Murid membuat rumusan dan perkongsian hasil bagi mewajarkan keputusan kewangan bijak dan bertanggungjawab berdasarkan situasi berkaitan [op]."
+      }
+    }
+  ]
+}

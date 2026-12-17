@@ -1,7 +1,15 @@
 // src/features/dashboard/components/shared/murid/MuridMainContainer.tsx
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import {
+  createMuridRow,
+  deleteMuridRow,
+  fetchUserKelasList,
+  updateMuridRow,
+  type KelasRecordView,
+} from '@/lib/supabase/kelasRepository';
 import {
   MuridCard,
   type MuridClassCardData,
@@ -14,111 +22,342 @@ export interface MuridMainContainerProps {
   onSelectMurid?:
     | ((student: MuridStudentItem, kelasMurid: MuridClassCardData) => void)
     | undefined;
+  userId?: string | null | undefined;
 }
 
-const DEFAULT_KELAS_MURID_LIST: readonly MuridClassCardData[] = [
-  {
-    id: 'murid-kelas-5-bestari',
-    namaKelas: '5 Bestari',
-    subjek: 'Bahasa Melayu',
-    muridList: [
-      {
-        id: 'm-5b-1',
-        nama: 'Aisyah Humaira Binti Ahmad',
-        markah: 88,
-        noKadPengenalanOrId: 'M-5B-001',
-        tahapPenguasaan: 'TP 4',
-        catatan: 'Aktif dalam perbincangan kumpulan PAK-21.',
-        status: 'Cemerlang',
-      },
-      {
-        id: 'm-5b-2',
-        nama: 'Muhammad Danish Hakim',
-        markah: 72,
-        noKadPengenalanOrId: 'M-5B-002',
-        tahapPenguasaan: 'TP 3',
-        catatan: 'Perlukan latihan tambahan kemahiran penulisan.',
-        status: 'Aktif',
-      },
-      {
-        id: 'm-5b-3',
-        nama: 'Farah Nadia Binti Kamal',
-        markah: 82,
-        noKadPengenalanOrId: 'M-5B-003',
-        tahapPenguasaan: 'TP 4',
-        catatan: 'Konsisten menyiapkan tugasan mingguan.',
-        status: 'Aktif',
-      },
-    ],
-  },
-  {
-    id: 'murid-kelas-4-cemerlang',
-    namaKelas: '4 Cemerlang',
-    subjek: 'Bahasa Melayu',
-    muridList: [
-      {
-        id: 'm-4c-1',
-        nama: 'Nurul Iman Sofea',
-        markah: 61,
-        noKadPengenalanOrId: 'M-4C-001',
-        tahapPenguasaan: 'TP 2',
-        catatan: 'Bimbingan bacaan berfokus setiap sesi PdPc.',
-        status: 'Bimbingan',
-      },
-      {
-        id: 'm-4c-2',
-        nama: 'Harith Iskandar Bin Zul',
-        markah: 76,
-        noKadPengenalanOrId: 'M-4C-002',
-        tahapPenguasaan: 'TP 3',
-        catatan: 'Baik dalam pemahaman petikan pendek.',
-        status: 'Aktif',
-      },
-    ],
-  },
-  {
-    id: 'murid-kelas-6-amanah',
-    namaKelas: '6 Amanah',
-    subjek: 'Bahasa Melayu',
-    muridList: [
-      {
-        id: 'm-6a-1',
-        nama: 'Adam Mikhail Bin Razak',
-        markah: 92,
-        noKadPengenalanOrId: 'M-6A-001',
-        tahapPenguasaan: 'TP 5',
-        catatan: 'Menunjukkan prestasi konsisten dalam pentaksiran.',
-        status: 'Cemerlang',
-      },
-      {
-        id: 'm-6a-2',
-        nama: 'Siti Nurhaliza Binti Roslan',
-        markah: 85,
-        noKadPengenalanOrId: 'M-6A-002',
-        tahapPenguasaan: 'TP 4',
-        catatan: 'Penulisan karangan tersusun dan kemas.',
-        status: 'Cemerlang',
-      },
-    ],
-  },
-] as const;
+function isKumpulanLabel(value: string | undefined): boolean {
+  if (!value) {
+    return false;
+  }
+  return /^kumpulan\b/i.test(value.trim());
+}
+
+function mapKelasRecordToMuridCard(record: KelasRecordView): MuridClassCardData {
+  const muridList: MuridStudentItem[] = record.muridList.map((entry, index) => {
+    const rawTp = entry.tahapPenguasaan?.trim() || undefined;
+    const sanitizedTp = rawTp && !isKumpulanLabel(rawTp) ? rawTp : undefined;
+
+    return {
+      id: entry.id ?? `${record.id}-murid-${String(index)}`,
+      nama: entry.nama,
+      ...(entry.markah !== null && entry.markah !== undefined
+        ? { markah: entry.markah }
+        : {}),
+      ...(sanitizedTp !== undefined ? { tahapPenguasaan: sanitizedTp } : {}),
+      ...(entry.catatan ? { catatan: entry.catatan } : {}),
+    };
+  });
+
+  return {
+    id: record.id,
+    namaKelas: record.namaKelas,
+    subjek: record.subjek,
+    muridList,
+    theme: record.theme,
+  };
+}
 
 export function MuridMainContainer({
   className = '',
-  kelasMuridList = DEFAULT_KELAS_MURID_LIST,
+  kelasMuridList,
   onSelectMurid,
+  userId,
 }: MuridMainContainerProps) {
+  const [fetchedMuridList, setFetchedMuridList] = useState<MuridClassCardData[]>(
+    [],
+  );
+  const [resolvedUserId, setResolvedUserId] = useState<string | null>(
+    userId ?? null,
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedKelas, setSelectedKelas] = useState<string>('Semua');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [syncingClassId, setSyncingClassId] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const ensureUserId = useCallback(async (): Promise<string | null> => {
+    if (userId) return userId;
+    if (resolvedUserId) return resolvedUserId;
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.auth.getUser();
+    if (error) {
+      throw new Error(error.message);
+    }
+    const id = data.user?.id ?? null;
+    setResolvedUserId(id);
+    return id;
+  }, [userId, resolvedUserId]);
+
+  const loadMuridFromSupabase = useCallback(
+    async (active: () => boolean) => {
+      setIsLoading(true);
+      setErrorMessage(null);
+
+      try {
+        let currentUserId = userId ?? null;
+        if (!currentUserId) {
+          const supabase = getSupabaseBrowserClient();
+          const { data, error } = await supabase.auth.getUser();
+          if (error) {
+            throw new Error(error.message);
+          }
+          currentUserId = data.user?.id ?? null;
+        }
+
+        if (!active()) {
+          return;
+        }
+
+        setResolvedUserId(currentUserId);
+
+        if (!currentUserId) {
+          setFetchedMuridList([]);
+          return;
+        }
+
+        const records = await fetchUserKelasList(currentUserId);
+        if (!active()) {
+          return;
+        }
+
+        setFetchedMuridList(records.map(mapKelasRecordToMuridCard));
+      } catch (err) {
+        if (!active()) {
+          return;
+        }
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Gagal memuatkan senarai murid.',
+        );
+      } finally {
+        if (active()) {
+          setIsLoading(false);
+        }
+      }
+    },
+    [userId],
+  );
+
+  useEffect(() => {
+    let isMounted = true;
+    void loadMuridFromSupabase(() => isMounted);
+    return () => {
+      isMounted = false;
+    };
+  }, [loadMuridFromSupabase]);
+
+  const handleUpdateMurid = useCallback(
+    async (
+      updatedStudent: MuridStudentItem,
+      kelasMurid: MuridClassCardData,
+    ): Promise<void> => {
+      setErrorMessage(null);
+      setSyncingClassId(kelasMurid.id);
+
+      const cleanTp =
+        updatedStudent.tahapPenguasaan &&
+        !isKumpulanLabel(updatedStudent.tahapPenguasaan)
+          ? updatedStudent.tahapPenguasaan.trim()
+          : '';
+
+      const normalizedStudent: MuridStudentItem = {
+        ...updatedStudent,
+        ...(cleanTp ? { tahapPenguasaan: cleanTp } : { tahapPenguasaan: undefined }),
+      };
+
+      try {
+        const activeUserId = await ensureUserId();
+        if (!activeUserId) {
+          setFetchedMuridList((prev) =>
+            prev.map((card) =>
+              card.id !== kelasMurid.id
+                ? card
+                : {
+                    ...card,
+                    muridList: card.muridList.map((item) =>
+                      item.id === normalizedStudent.id ? normalizedStudent : item,
+                    ),
+                  },
+            ),
+          );
+          return;
+        }
+
+        const saved = await updateMuridRow(normalizedStudent.id, {
+          userId: activeUserId,
+          kelasId: kelasMurid.id,
+          nama: normalizedStudent.nama,
+          markah: normalizedStudent.markah ?? null,
+          tahapPenguasaan: cleanTp,
+          catatan: normalizedStudent.catatan ?? '',
+        });
+
+        setFetchedMuridList((prev) =>
+          prev.map((card) =>
+            card.id !== kelasMurid.id
+              ? card
+              : {
+                  ...card,
+                  muridList: card.muridList.map((item) =>
+                    item.id === normalizedStudent.id
+                      ? {
+                          ...normalizedStudent,
+                          id: saved.id,
+                          markah: saved.markah ?? undefined,
+                          tahapPenguasaan: saved.tahapPenguasaan || undefined,
+                          catatan: saved.catatan || undefined,
+                        }
+                      : item,
+                  ),
+                },
+          ),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Gagal mengemas kini murid.',
+        );
+      } finally {
+        setSyncingClassId(null);
+      }
+    },
+    [ensureUserId],
+  );
+
+  const handleAddMurid = useCallback(
+    async (
+      newStudent: MuridStudentItem,
+      kelasMurid: MuridClassCardData,
+    ): Promise<void> => {
+      setErrorMessage(null);
+      setSyncingClassId(kelasMurid.id);
+
+      const cleanTp =
+        newStudent.tahapPenguasaan &&
+        !isKumpulanLabel(newStudent.tahapPenguasaan)
+          ? newStudent.tahapPenguasaan.trim()
+          : '';
+
+      const normalizedStudent: MuridStudentItem = {
+        ...newStudent,
+        ...(cleanTp ? { tahapPenguasaan: cleanTp } : { tahapPenguasaan: undefined }),
+      };
+
+      try {
+        const activeUserId = await ensureUserId();
+        if (!activeUserId) {
+          setFetchedMuridList((prev) =>
+            prev.map((card) =>
+              card.id !== kelasMurid.id
+                ? card
+                : {
+                    ...card,
+                    muridList: [...card.muridList, normalizedStudent],
+                  },
+            ),
+          );
+          return;
+        }
+
+        const created = await createMuridRow({
+          userId: activeUserId,
+          kelasId: kelasMurid.id,
+          nama: normalizedStudent.nama,
+          markah: normalizedStudent.markah ?? null,
+          tahapPenguasaan: cleanTp,
+          catatan: normalizedStudent.catatan ?? '',
+          sortOrder: kelasMurid.muridList.length,
+        });
+
+        const persistedStudent: MuridStudentItem = {
+          id: created.id,
+          nama: created.nama,
+          ...(created.markah !== null ? { markah: created.markah } : {}),
+          ...(created.tahapPenguasaan
+            ? { tahapPenguasaan: created.tahapPenguasaan }
+            : {}),
+          ...(created.catatan ? { catatan: created.catatan } : {}),
+        };
+
+        setFetchedMuridList((prev) =>
+          prev.map((card) =>
+            card.id !== kelasMurid.id
+              ? card
+              : {
+                  ...card,
+                  muridList: [...card.muridList, persistedStudent],
+                },
+          ),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Gagal menambah murid.',
+        );
+      } finally {
+        setSyncingClassId(null);
+      }
+    },
+    [ensureUserId],
+  );
+
+  const handleDeleteMurid = useCallback(
+    async (
+      studentToDelete: MuridStudentItem,
+      kelasMurid: MuridClassCardData,
+    ): Promise<void> => {
+      setErrorMessage(null);
+      setSyncingClassId(kelasMurid.id);
+
+      try {
+        const activeUserId = await ensureUserId();
+        if (activeUserId) {
+          await deleteMuridRow(studentToDelete.id);
+        }
+
+        setFetchedMuridList((prev) =>
+          prev.map((card) =>
+            card.id !== kelasMurid.id
+              ? card
+              : {
+                  ...card,
+                  muridList: card.muridList.filter(
+                    (item) => item.id !== studentToDelete.id,
+                  ),
+                },
+          ),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Gagal memadam murid.',
+        );
+      } finally {
+        setSyncingClassId(null);
+      }
+    },
+    [ensureUserId],
+  );
+
+  const effectiveKelasMuridList = useMemo<readonly MuridClassCardData[]>(() => {
+    if (kelasMuridList !== undefined) {
+      return kelasMuridList;
+    }
+    return fetchedMuridList;
+  }, [kelasMuridList, fetchedMuridList]);
 
   const kelasOptions = useMemo(() => {
-    const names = Array.from(new Set(kelasMuridList.map((item) => item.namaKelas)));
+    const names = Array.from(
+      new Set(effectiveKelasMuridList.map((item) => item.namaKelas)),
+    );
     return ['Semua', ...names];
-  }, [kelasMuridList]);
+  }, [effectiveKelasMuridList]);
+
+  useEffect(() => {
+    if (selectedKelas !== 'Semua' && !kelasOptions.includes(selectedKelas)) {
+      setSelectedKelas('Semua');
+    }
+  }, [kelasOptions, selectedKelas]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredClassCards = kelasMuridList
+  const filteredClassCards = effectiveKelasMuridList
     .filter((classItem) =>
       selectedKelas === 'Semua' ? true : classItem.namaKelas === selectedKelas,
     )
@@ -138,8 +377,10 @@ export function MuridMainContainer({
       const matchingStudents = classItem.muridList.filter(
         (student) =>
           student.nama.toLowerCase().includes(normalizedQuery) ||
-          (student.tahapPenguasaan?.toLowerCase().includes(normalizedQuery) ?? false) ||
-          (student.noKadPengenalanOrId?.toLowerCase().includes(normalizedQuery) ?? false) ||
+          (student.tahapPenguasaan?.toLowerCase().includes(normalizedQuery) ??
+            false) ||
+          (student.noKadPengenalanOrId?.toLowerCase().includes(normalizedQuery) ??
+            false) ||
           String(student.markah ?? '').toLowerCase().includes(normalizedQuery),
       );
 
@@ -168,11 +409,12 @@ export function MuridMainContainer({
   return (
     <section
       aria-label="Senarai Murid Mengikut Kelas"
-      className={`neu-card w-full overflow-x-auto !ml-0 !mr-0 !px-0 ${className}`.trim()}
+      style={{ fontFamily: 'var(--neu-font-family)' }}
+      className={`uni-font-scope neu-card w-full min-w-0 overflow-x-clip font-normal !ml-0 !mr-0 !px-0 ${className}`.trim()}
     >
-      <div className="mb-4 flex flex-col gap-3 px-[1.5rem] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-4 flex min-w-0 flex-col gap-3 px-[1.5rem] sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="m-0">Murid</h2>
+          <h2 className="m-0 font-normal">Murid</h2>
           <p className="m-0 text-xs text-slate-500">
             {filteredClassCards.length} kelas • {totalAllStudents} jumlah murid
           </p>
@@ -203,19 +445,40 @@ export function MuridMainContainer({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 px-[1.5rem]">
-        {filteredClassCards.length > 0 ? (
+      {errorMessage ? (
+        <div
+          role="alert"
+          className="mb-4 px-[1.5rem] text-sm font-normal text-rose-700"
+        >
+          {errorMessage}
+        </div>
+      ) : null}
+
+      <div className="grid min-w-0 grid-cols-1 gap-4 px-[1.5rem]">
+        {isLoading ? (
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+            Memuatkan senarai murid...
+          </div>
+        ) : filteredClassCards.length > 0 ? (
           filteredClassCards.map((kelasMurid, index) => (
             <MuridCard
               key={kelasMurid.id}
               kelasMurid={kelasMurid}
               colorIndex={index}
+              isSyncing={syncingClassId === kelasMurid.id}
               {...(onSelectMurid !== undefined ? { onSelectMurid } : {})}
+              {...(kelasMuridList === undefined
+                ? {
+                    onUpdateMurid: handleUpdateMurid,
+                    onAddMurid: handleAddMurid,
+                    onDeleteMurid: handleDeleteMurid,
+                  }
+                : {})}
             />
           ))
         ) : (
           <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
-            Tiada kelas atau murid sepadan dengan carian.
+            Tiada rekod kelas atau murid ditemui.
           </div>
         )}
       </div>

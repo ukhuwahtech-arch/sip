@@ -1,13 +1,17 @@
 // src/features/dashboard/components/shared/rp/rpm/RpmMainContainer.tsx
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { loadDefaultRptDatasets } from '@/data/curriculum/seedLoader';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   RptCurriculumDataset,
   RptUnitItem,
   SchoolLevel,
 } from '@/data/curriculum/types';
+import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { fetchUserKelasList } from '@/lib/supabase/kelasRepository';
+import { fetchClassRptItemsFromDb } from '@/lib/supabase/rptSync';
+
+export type RpmStatusValue = 'Progress' | 'Done';
 
 export interface RpmScheduleSlot {
   id: string;
@@ -33,8 +37,11 @@ export interface RpmWeeklyRow {
   standardKandungan: string;
   standardPembelajaran: string;
   rujukan: string;
+  status?: RpmStatusValue | undefined;
   unit?: RptUnitItem | undefined;
 }
+
+export type RpmWeekFilter = number | string | undefined;
 
 export interface RpmMainContainerProps {
   className?: string | undefined;
@@ -44,14 +51,42 @@ export interface RpmMainContainerProps {
   defaultLevel?: SchoolLevel | undefined;
   defaultCohortLabel?: string | undefined;
   defaultSubject?: string | undefined;
-  defaultWeek?: number | 'all' | undefined;
+  defaultWeek?: RpmWeekFilter;
   defaultClassName?: string | undefined;
   onSelectSlot?: ((slot: RpmScheduleSlot, unit?: RptUnitItem) => void) | undefined;
 }
 
+interface SupabaseRpmDbRow {
+  id: string;
+  classId: string;
+  minggu: number;
+  tema: string;
+  tajukAktiviti: string;
+  standardKandungan: string;
+  standardPembelajaran: string;
+  rujukan: string;
+  status: RpmStatusValue;
+}
+
 const WEEKDAY_ROTATION = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat'] as const;
 
-// 5 distinct fill colors; week 6+ repeats the 5th color (#fef9c3).
+const TAHUN_OPTIONS = [
+  'Tahun 1',
+  'Tahun 2',
+  'Tahun 3',
+  'Tahun 4',
+  'Tahun 5',
+  'Tahun 6',
+] as const;
+
+const SUBJECT_OPTIONS = [
+  'Bahasa Melayu',
+  'Bahasa Inggeris',
+  'Matematik',
+  'Sejarah',
+  'Sains',
+] as const;
+
 const WEEK_FILL_COLORS = [
   '#dcfce7',
   '#dbeafe',
@@ -60,116 +95,252 @@ const WEEK_FILL_COLORS = [
   '#fef9c3',
 ] as const;
 
-const FALLBACK_WEEK_COLOR = '#fef9c3';
+const FALLBACK_WEEK_COLOR = '#dcfce7';
 const DEFAULT_MAX_WEEK = 40;
 
-function getWeekFillColor(week: number): string {
-  const firstColor = WEEK_FILL_COLORS[0] ?? '#dcfce7';
-  const fifthColor =
-    WEEK_FILL_COLORS[WEEK_FILL_COLORS.length - 1] ?? FALLBACK_WEEK_COLOR;
-
-  if (week <= 1) {
-    return firstColor;
-  }
-  const index = Math.min(week - 1, WEEK_FILL_COLORS.length - 1);
-  return WEEK_FILL_COLORS[index] ?? fifthColor;
-}
-
-function formatBtBaReference(bt?: unknown, ba?: unknown): string {
-  const parts: string[] = [];
-  if (typeof bt === 'string' && bt.trim()) {
-    parts.push(bt.trim().toUpperCase().startsWith('BT') ? bt.trim() : `BT ${bt.trim()}`);
-  }
-  if (typeof ba === 'string' && ba.trim()) {
-    parts.push(ba.trim().toUpperCase().startsWith('BA') ? ba.trim() : `BA ${ba.trim()}`);
-  }
-  return parts.length > 0 ? parts.join(' / ') : '';
-}
-
-function resolveUnitReference(unit?: RptUnitItem, slot?: RpmScheduleSlot): string {
-  const rawUnit = unit as (RptUnitItem & { bt?: unknown; ba?: unknown; rujukan?: unknown }) | undefined;
-  const fromFields = formatBtBaReference(
-    rawUnit?.bt ?? slot?.bt,
-    rawUnit?.ba ?? slot?.ba,
+function getCurrentWeekFromDate(
+  date: Date = new Date(),
+  maxWeek: number = DEFAULT_MAX_WEEK,
+): number {
+  const utcDate = new Date(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
   );
-  if (fromFields) {
-    return fromFields;
+  const dayNum = utcDate.getUTCDay() || 7;
+  utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+  const isoWeek = Math.ceil(
+    ((utcDate.getTime() - yearStart.getTime()) / 86400000 + 1) / 7,
+  );
+  const clampedMax = Math.max(1, maxWeek);
+  return Math.min(Math.max(1, isoWeek), clampedMax);
+}
+
+function parseWeekInput(value: RpmWeekFilter): number | undefined {
+  if (typeof value === 'number' && Number.isFinite(value) && value >= 1) {
+    return Math.floor(value);
   }
-  if (typeof rawUnit?.rujukan === 'string' && rawUnit.rujukan.trim()) {
-    return rawUnit.rujukan.trim();
+  if (typeof value === 'string') {
+    const match = value.match(/\d+/);
+    if (match) {
+      const parsed = Number.parseInt(match[0], 10);
+      if (Number.isFinite(parsed) && parsed >= 1) {
+        return parsed;
+      }
+    }
   }
-  if (typeof slot?.rujukan === 'string' && slot.rujukan.trim()) {
-    return slot.rujukan.trim();
+  return undefined;
+}
+
+function getWeekFillColor(week: number): string {
+  const index =
+    (((week - 1) % WEEK_FILL_COLORS.length) + WEEK_FILL_COLORS.length) %
+    WEEK_FILL_COLORS.length;
+  return WEEK_FILL_COLORS[index] ?? FALLBACK_WEEK_COLOR;
+}
+
+function normalizeLabel(value?: string): string {
+  return (value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function normalizeCohortLabel(tahun: number | string | undefined): string {
+  if (tahun === undefined || tahun === null) {
+    return '';
+  }
+  const digits = String(tahun).trim().match(/\d+/)?.[0];
+  if (!digits) {
+    return '';
+  }
+  const candidate = `Tahun ${digits}`;
+  return TAHUN_OPTIONS.includes(candidate as (typeof TAHUN_OPTIONS)[number])
+    ? candidate
+    : '';
+}
+
+function normalizeSubjectValue(subjek: string | undefined): string {
+  const raw = (subjek ?? '').trim();
+  if (!raw) {
+    return '';
+  }
+  const exact = SUBJECT_OPTIONS.find(
+    (s) => normalizeLabel(s) === normalizeLabel(raw),
+  );
+  if (exact) {
+    return exact;
+  }
+  const lower = normalizeLabel(raw);
+  if (lower.includes('melayu') || lower === 'bm') return 'Bahasa Melayu';
+  if (lower.includes('inggeris') || lower.includes('english') || lower === 'bi') {
+    return 'Bahasa Inggeris';
+  }
+  if (lower.includes('matematik') || lower.includes('math') || lower === 'mt') {
+    return 'Matematik';
+  }
+  if (lower.includes('sejarah') || lower === 'sj') return 'Sejarah';
+  if (lower.includes('sains') || lower.includes('science') || lower === 'sn') {
+    return 'Sains';
   }
   return '';
+}
+
+function resolveDbRpmReference(item: unknown): string {
+  if (!item || typeof item !== 'object') {
+    return '';
+  }
+  const rec = item as { rujukan?: unknown };
+  return typeof rec.rujukan === 'string' ? rec.rujukan : '';
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function renderHighlightedText(text: string | number, query: string): React.ReactNode {
+  const content = String(text);
+  const trimmed = query.trim();
+  if (!trimmed || !content) {
+    return content;
+  }
+
+  const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
+  const parts = content.split(regex);
+  if (parts.length === 1) {
+    return content;
+  }
+
+  const lowerQuery = trimmed.toLowerCase();
+  return parts.map((part, idx) =>
+    part.toLowerCase() === lowerQuery ? (
+      <span key={`${part}-${idx}`} className="font-medium text-emerald-600">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={`${part}-${idx}`}>{part}</React.Fragment>
+    ),
+  );
+}
+
+function DropdownTriangle() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none select-none text-[10px] leading-none text-slate-600 sm:text-xs"
+    >
+      ▼
+    </span>
+  );
 }
 
 export function RpmMainContainer({
   className = '',
   slots,
-  datasets,
   defaultCohortLabel,
   defaultSubject,
-  defaultWeek = 'all',
+  defaultWeek,
   defaultClassName,
   onSelectSlot,
 }: RpmMainContainerProps) {
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [dbRpmRows, setDbRpmRows] = useState<SupabaseRpmDbRow[]>([]);
+  const [matchedClassIds, setMatchedClassIds] = useState<string[]>([]);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const catalog: readonly RptCurriculumDataset[] = useMemo(() => {
-    if (datasets && datasets.length > 0) {
-      return datasets;
-    }
-    return loadDefaultRptDatasets();
-  }, [datasets]);
-
-  const cohortOptions = useMemo(() => {
-    return Array.from(new Set(catalog.map((d) => d.cohortLabel)));
-  }, [catalog]);
-
-  const [selectedCohort, setSelectedCohort] = useState<string>(
-    () => defaultCohortLabel ?? '',
+  const [selectedTahun, setSelectedTahun] = useState<string>(() =>
+    normalizeCohortLabel(defaultCohortLabel),
   );
 
-  const activeCohort = cohortOptions.includes(selectedCohort)
-    ? selectedCohort
-    : (cohortOptions[0] ?? '');
-
-  const subjectOptions = useMemo(() => {
-    return Array.from(
-      new Set(
-        catalog
-          .filter((d) => !activeCohort || d.cohortLabel === activeCohort)
-          .map((d) => d.subject),
-      ),
-    );
-  }, [catalog, activeCohort]);
-
-  const [selectedSubject, setSelectedSubject] = useState<string>(
-    () => defaultSubject ?? '',
+  const [selectedSubject, setSelectedSubject] = useState<string>(() =>
+    normalizeSubjectValue(defaultSubject),
   );
 
-  const activeSubject = subjectOptions.includes(selectedSubject)
+  const activeTahun = TAHUN_OPTIONS.includes(
+    selectedTahun as (typeof TAHUN_OPTIONS)[number],
+  )
+    ? selectedTahun
+    : '';
+
+  const activeSubject = SUBJECT_OPTIONS.includes(
+    selectedSubject as (typeof SUBJECT_OPTIONS)[number],
+  )
     ? selectedSubject
-    : (subjectOptions[0] ?? '');
+    : '';
 
-  const activeDataset = useMemo(() => {
-    return (
-      catalog.find(
-        (d) =>
-          d.subject === activeSubject &&
-          (!activeCohort || d.cohortLabel === activeCohort),
-      ) ?? null
-    );
-  }, [catalog, activeSubject, activeCohort]);
+  useEffect(() => {
+    let active = true;
+    async function loadRpmFromSupabase(): Promise<void> {
+      try {
+        const supabase = getSupabaseBrowserClient();
+        const { data, error } = await supabase.auth.getUser();
+        if (error || !data.user) {
+          if (active) {
+            setDbRpmRows([]);
+            setMatchedClassIds([]);
+          }
+          return;
+        }
+
+        const kelasRows = await fetchUserKelasList(data.user.id);
+        if (!active) {
+          return;
+        }
+
+        const filteredKelas = kelasRows.filter((k) => {
+          const cohortOk =
+            !activeTahun || normalizeCohortLabel(k.tahun) === activeTahun;
+          const subjectOk =
+            !activeSubject ||
+            normalizeSubjectValue(k.subjek) === activeSubject;
+          return cohortOk && subjectOk;
+        });
+
+        const targetKelas =
+          filteredKelas.length > 0 ? filteredKelas : kelasRows;
+        const ids = targetKelas.map((k) => k.id);
+        setMatchedClassIds(ids);
+
+        if (ids.length === 0) {
+          setDbRpmRows([]);
+          return;
+        }
+
+        const nestedRows = await Promise.all(
+          ids.map(async (kelasId) => {
+            const items = await fetchClassRptItemsFromDb(kelasId);
+            return items.map((item, idx) => ({
+              id: item.id || `db-${kelasId}-w${item.week}-${idx}`,
+              classId: kelasId,
+              minggu: item.week,
+              tema: item.theme ?? '',
+              tajukAktiviti: item.topic ?? '',
+              standardKandungan: item.contentStandard ?? '',
+              standardPembelajaran: item.learningStandard ?? '',
+              rujukan: resolveDbRpmReference(item),
+              status: item.status === 'Done' ? ('Done' as const) : ('Progress' as const),
+            }));
+          }),
+        );
+
+        if (active) {
+          setDbRpmRows(nestedRows.flat());
+        }
+      } catch {
+        if (active) {
+          setDbRpmRows([]);
+          setMatchedClassIds([]);
+        }
+      }
+    }
+
+    void loadRpmFromSupabase();
+    return () => {
+      active = false;
+    };
+  }, [activeTahun, activeSubject]);
 
   const maxWeek = useMemo(() => {
     let highest = 0;
-    if (activeDataset) {
-      for (const item of activeDataset.items) {
-        if (item.week > highest) {
-          highest = item.week;
-        }
+    for (const r of dbRpmRows) {
+      if (r.minggu > highest) {
+        highest = r.minggu;
       }
     }
     if (slots) {
@@ -180,7 +351,7 @@ export function RpmMainContainer({
       }
     }
     return Math.max(highest, DEFAULT_MAX_WEEK);
-  }, [activeDataset, slots]);
+  }, [dbRpmRows, slots]);
 
   const weekOptions = useMemo(() => {
     const list: number[] = [];
@@ -190,85 +361,77 @@ export function RpmMainContainer({
     return list;
   }, [maxWeek]);
 
-  const [selectedWeek, setSelectedWeek] = useState<number | 'all'>(defaultWeek);
+  const initialWeek: number = useMemo(() => {
+    const parsedDefault = parseWeekInput(defaultWeek);
+    if (parsedDefault !== undefined) {
+      return parsedDefault;
+    }
+    return getCurrentWeekFromDate(new Date(), maxWeek);
+  }, [defaultWeek, maxWeek]);
 
-  const activeWeek: number | 'all' =
-    selectedWeek === 'all' || weekOptions.includes(selectedWeek)
-      ? selectedWeek
-      : 'all';
+  const [selectedWeek, setSelectedWeek] = useState<number>(initialWeek);
 
-  const allWeeksRows: readonly RpmWeeklyRow[] = useMemo(() => {
-    const rows: RpmWeeklyRow[] = [];
+  const activeWeek: number = weekOptions.includes(selectedWeek)
+    ? selectedWeek
+    : (weekOptions[0] ?? 1);
 
-    for (let weekNum = 1; weekNum <= maxWeek; weekNum += 1) {
-      const weekUnits = (activeDataset?.items ?? []).filter(
-        (item) => item.week === weekNum,
-      );
-      const weekSlots = (slots ?? []).filter((s) => s.minggu === weekNum);
-
-      if (weekUnits.length > 0) {
-        weekUnits.forEach((unit, uIdx) => {
-          rows.push({
-            id: `rpm-w${weekNum}-u${uIdx}`,
-            minggu: weekNum,
-            tema: unit.theme || '',
-            tajukAktiviti: unit.topic || '',
-            standardKandungan: unit.contentStandard || '',
-            standardPembelajaran: unit.learningStandard || '',
-            rujukan: resolveUnitReference(unit),
-            unit,
-          });
-        });
-      } else if (weekSlots.length > 0) {
-        weekSlots.forEach((slot, sIdx) => {
-          rows.push({
-            id: slot.id || `rpm-w${weekNum}-s${sIdx}`,
-            minggu: weekNum,
-            tema: slot.tema || '',
-            tajukAktiviti: slot.tajuk || slot.fokus || '',
-            standardKandungan: slot.standardKandungan || '',
-            standardPembelajaran: slot.standardPembelajaran || '',
-            rujukan: resolveUnitReference(undefined, slot),
-          });
-        });
-      } else {
-        rows.push({
-          id: `rpm-w${weekNum}-empty`,
-          minggu: weekNum,
-          tema: '',
-          tajukAktiviti: '',
-          standardKandungan: '',
-          standardPembelajaran: '',
-          rujukan: '',
-        });
-      }
+  const currentWeekRows: readonly RpmWeeklyRow[] = useMemo(() => {
+    const weekDbRows = dbRpmRows.filter((row) => row.minggu === activeWeek);
+    if (weekDbRows.length > 0) {
+      return weekDbRows.map((row) => ({
+        id: row.id,
+        minggu: row.minggu,
+        tema: row.tema,
+        tajukAktiviti: row.tajukAktiviti,
+        standardKandungan: row.standardKandungan,
+        standardPembelajaran: row.standardPembelajaran,
+        rujukan: row.rujukan,
+        status: row.status,
+      }));
     }
 
-    return rows.sort((a, b) => a.minggu - b.minggu);
-  }, [activeDataset, slots, maxWeek]);
+    const weekSlots = (slots ?? []).filter(
+      (s) =>
+        s.minggu === activeWeek &&
+        (matchedClassIds.length === 0 || matchedClassIds.includes(s.id)),
+    );
+    if (weekSlots.length > 0) {
+      return weekSlots.map((slot, sIdx) => ({
+        id: slot.id || `rpm-w${activeWeek}-s${sIdx}`,
+        minggu: activeWeek,
+        tema: slot.tema || '',
+        tajukAktiviti: slot.tajuk || slot.fokus || '',
+        standardKandungan: slot.standardKandungan || '',
+        standardPembelajaran: slot.standardPembelajaran || '',
+        rujukan: slot.rujukan || '',
+        status: 'Progress' as const,
+      }));
+    }
+
+    return [];
+  }, [dbRpmRows, slots, activeWeek, matchedClassIds]);
 
   const visibleRows = useMemo(() => {
     const normalizedSearch = searchQuery.trim().toLowerCase();
-    return allWeeksRows.filter((row) => {
-      if (activeWeek !== 'all' && row.minggu !== activeWeek) {
-        return false;
-      }
-      if (!normalizedSearch) {
-        return true;
-      }
-      const haystack = [
+    if (!normalizedSearch) {
+      return currentWeekRows;
+    }
+
+    return currentWeekRows.filter((row) => {
+      const displayedText = [
         String(row.minggu),
         row.tema,
         row.tajukAktiviti,
         row.standardKandungan,
         row.standardPembelajaran,
         row.rujukan,
+        row.status ?? 'Progress',
       ]
         .join(' ')
         .toLowerCase();
-      return haystack.includes(normalizedSearch);
+      return displayedText.includes(normalizedSearch);
     });
-  }, [allWeeksRows, activeWeek, searchQuery]);
+  }, [currentWeekRows, searchQuery]);
 
   const handleRowSelect = (row: RpmWeeklyRow, index: number): void => {
     if (!onSelectSlot) {
@@ -277,7 +440,7 @@ export function RpmMainContainer({
     const slot: RpmScheduleSlot = {
       id: row.id,
       hari: WEEKDAY_ROTATION[index % WEEKDAY_ROTATION.length] ?? 'Isnin',
-      kelas: defaultClassName?.trim() || activeCohort || 'Kelas',
+      kelas: defaultClassName?.trim() || activeTahun || 'Kelas',
       masa: String(row.minggu),
       tajuk: row.tajukAktiviti,
       fokus: row.standardKandungan,
@@ -290,91 +453,130 @@ export function RpmMainContainer({
     onSelectSlot(slot, row.unit);
   };
 
+  const isSearchEmpty = searchQuery.length === 0;
+
   return (
     <section
       aria-label="Rancangan Pengajaran Mingguan"
       style={{ fontFamily: 'var(--neu-font-family)' }}
-      className={`uni-font-scope -mx-4 flex w-[calc(100%+2rem)] min-w-0 flex-col gap-4 rounded-none border border-[#0000ff] bg-white p-1.5 font-normal sm:mx-auto sm:w-[210mm] sm:max-w-full sm:shrink-0 sm:p-[1.5rem] ${className}`.trim()}
+      className={`uni-font-scope neu-card -mx-4 flex w-[calc(100%+2rem)] min-w-0 flex-col gap-4 rounded-[var(--neu-border-radius-lg)] p-1.5 font-normal sm:mx-auto sm:w-[210mm] sm:max-w-full sm:shrink-0 sm:p-[1.5rem] ${className}`.trim()}
     >
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <select
-          value={activeCohort}
-          onChange={(e) => setSelectedCohort(e.target.value)}
-          aria-label="Tahun"
-          disabled={cohortOptions.length === 0}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-normal text-slate-900 focus:border-slate-500 focus:outline-none disabled:opacity-50"
-        >
-          {cohortOptions.map((cohort) => (
-            <option key={cohort} value={cohort}>
-              {cohort}
-            </option>
-          ))}
-        </select>
+      <div className="flex w-full min-w-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto sm:gap-2">
+        <div className="neu-flat relative inline-flex min-w-0 shrink-0 items-center rounded-[var(--neu-border-radius-md)] border border-slate-300/80">
+          <select
+            value={activeTahun}
+            onChange={(e) => setSelectedTahun(e.target.value)}
+            aria-label="Tahun"
+            className="min-w-0 cursor-pointer appearance-none bg-transparent py-1 pl-1.5 pr-5 font-normal text-slate-900 focus:outline-none sm:py-1.5 sm:pl-3 sm:pr-7"
+          >
+            <option value="">Pilih Tahun</option>
+            {TAHUN_OPTIONS.map((thn) => (
+              <option key={thn} value={thn}>
+                {thn}
+              </option>
+            ))}
+          </select>
+          <span className="pointer-events-none absolute right-1.5 flex items-center sm:right-2">
+            <DropdownTriangle />
+          </span>
+        </div>
 
-        <select
-          value={activeSubject}
-          onChange={(e) => setSelectedSubject(e.target.value)}
-          aria-label="Subjek"
-          disabled={subjectOptions.length === 0}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-normal text-slate-900 focus:border-slate-500 focus:outline-none disabled:opacity-50"
-        >
-          {subjectOptions.map((subj) => (
-            <option key={subj} value={subj}>
-              {subj}
-            </option>
-          ))}
-        </select>
+        <div className="neu-flat relative inline-flex min-w-0 shrink-0 items-center rounded-[var(--neu-border-radius-md)] border border-slate-300/80">
+          <select
+            value={activeSubject}
+            onChange={(e) => setSelectedSubject(e.target.value)}
+            aria-label="Subjek"
+            className="min-w-0 cursor-pointer appearance-none bg-transparent py-1 pl-1.5 pr-5 font-normal text-slate-900 focus:outline-none sm:py-1.5 sm:pl-3 sm:pr-7"
+          >
+            <option value="">Pilih Subjek</option>
+            {SUBJECT_OPTIONS.map((subj) => (
+              <option key={subj} value={subj}>
+                {subj}
+              </option>
+            ))}
+          </select>
+          <span className="pointer-events-none absolute right-1.5 flex items-center sm:right-2">
+            <DropdownTriangle />
+          </span>
+        </div>
 
-        <select
-          value={activeWeek === 'all' ? 'all' : String(activeWeek)}
-          onChange={(e) =>
-            setSelectedWeek(
-              e.target.value === 'all' ? 'all' : Number(e.target.value),
-            )
-          }
-          aria-label="Minggu"
-          disabled={weekOptions.length === 0}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-normal text-slate-900 focus:border-slate-500 focus:outline-none disabled:opacity-50"
-        >
-          <option value="all">Semua Minggu</option>
-          {weekOptions.map((wk) => (
-            <option key={wk} value={wk}>
-              Minggu {wk}
-            </option>
-          ))}
-        </select>
+        <div className="neu-flat relative inline-flex min-w-0 shrink-0 items-center rounded-[var(--neu-border-radius-md)] border border-slate-300/80">
+          <select
+            value={String(activeWeek)}
+            onChange={(e) => setSelectedWeek(Number(e.target.value))}
+            aria-label="Minggu"
+            disabled={weekOptions.length === 0}
+            className="min-w-0 cursor-pointer appearance-none bg-transparent py-1 pl-1.5 pr-5 font-normal text-slate-900 focus:outline-none disabled:opacity-50 sm:py-1.5 sm:pl-3 sm:pr-7"
+          >
+            {weekOptions.map((wk) => (
+              <option key={wk} value={wk}>
+                Minggu {wk}
+              </option>
+            ))}
+          </select>
+          <span className="pointer-events-none absolute right-1.5 flex items-center sm:right-2">
+            <DropdownTriangle />
+          </span>
+        </div>
 
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search"
-          aria-label="Search"
-          className="min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-normal text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:outline-none sm:max-w-64"
-        />
+        <div className="neu-flat relative flex min-w-20 flex-1 items-center rounded-[var(--neu-border-radius-md)] border border-slate-300/80 px-2 py-1 sm:max-w-64 sm:px-3 sm:py-1.5">
+          {isSearchEmpty ? (
+            <img
+              src="/icons/search.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none mr-1.5 h-3.5 w-3.5 shrink-0 opacity-60 sm:h-4 sm:w-4"
+            />
+          ) : null}
+          <input
+            ref={searchInputRef}
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search"
+            aria-label="Search"
+            className="pointer-events-auto w-full min-w-0 bg-transparent font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none"
+          />
+          {!isSearchEmpty ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                searchInputRef.current?.focus();
+              }}
+              aria-label="Clear search"
+              className="ml-1 shrink-0 cursor-pointer text-xs leading-none text-slate-500 hover:text-slate-800 focus:outline-none sm:text-sm"
+            >
+              ×
+            </button>
+          ) : null}
+        </div>
       </div>
 
-      <div className="w-full min-w-0 overflow-x-auto">
-        <table className="w-full table-fixed border-collapse border border-slate-300 bg-white text-left font-normal text-slate-900">
+      <div className="neu-deboss w-full min-w-0 overflow-hidden rounded-[var(--neu-border-radius-lg)] p-1.5 sm:p-2">
+        <table className="max-sm:uni-font-tiny w-full table-fixed overflow-hidden rounded-[var(--neu-border-radius-md)] border-collapse border border-slate-300 bg-white text-left font-normal text-slate-900">
           <thead>
             <tr className="bg-slate-100">
-              <th className="w-[8%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                Minggu
+              <th className="w-[8%] break-words border border-slate-300 px-1.5 py-1.5 text-center font-normal sm:px-3 sm:py-2">
+                M
               </th>
               <th className="w-[15%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
                 Tema
               </th>
-              <th className="w-[20%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
+              <th className="w-[18%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
                 Tajuk / Aktiviti
               </th>
-              <th className="w-[22%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
+              <th className="w-[20%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
                 Standard Kandungan
               </th>
-              <th className="w-[23%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
+              <th className="w-[20%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
                 Standard Pembelajaran
               </th>
-              <th className="w-[12%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
+              <th className="w-[10%] break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
                 Rujukan
+              </th>
+              <th className="w-[9%] break-words border border-slate-300 px-1.5 py-1.5 text-center font-normal sm:px-2 sm:py-2">
+                Status
               </th>
             </tr>
           </thead>
@@ -382,6 +584,7 @@ export function RpmMainContainer({
             {visibleRows.length > 0 ? (
               visibleRows.map((row, idx) => {
                 const rowFillColor = getWeekFillColor(row.minggu);
+                const isDone = row.status === 'Done';
                 return (
                   <tr
                     key={row.id}
@@ -403,23 +606,34 @@ export function RpmMainContainer({
                         : ''
                     }`}
                   >
-                    <td className="break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.minggu}
+                    <td className="break-words border border-slate-300 px-1.5 py-1.5 text-center font-normal sm:px-3 sm:py-2">
+                      {renderHighlightedText(row.minggu, searchQuery)}
                     </td>
                     <td className="break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.tema}
+                      {renderHighlightedText(row.tema, searchQuery)}
                     </td>
                     <td className="break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.tajukAktiviti}
+                      {renderHighlightedText(row.tajukAktiviti, searchQuery)}
                     </td>
                     <td className="break-words whitespace-pre-line border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.standardKandungan}
+                      {renderHighlightedText(row.standardKandungan, searchQuery)}
                     </td>
                     <td className="break-words whitespace-pre-line border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.standardPembelajaran}
+                      {renderHighlightedText(row.standardPembelajaran, searchQuery)}
                     </td>
                     <td className="break-words border border-slate-300 px-1.5 py-1.5 font-normal sm:px-3 sm:py-2">
-                      {row.rujukan}
+                      {renderHighlightedText(row.rujukan, searchQuery)}
+                    </td>
+                    <td className="break-words border border-slate-300 px-1 py-1.5 text-center font-normal sm:px-2 sm:py-2">
+                      <span
+                        className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium sm:text-xs ${
+                          isDone
+                            ? 'border-emerald-700/30 bg-emerald-600 text-white'
+                            : 'border-amber-700/30 bg-amber-100 text-amber-900'
+                        }`}
+                      >
+                        {isDone ? 'Done' : 'Progress'}
+                      </span>
                     </td>
                   </tr>
                 );
@@ -427,7 +641,7 @@ export function RpmMainContainer({
             ) : (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={7}
                   className="break-words border border-slate-300 px-3 py-6 text-center font-normal text-slate-500"
                 >
                   Tiada rekod ditemui.
