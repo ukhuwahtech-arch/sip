@@ -30,7 +30,8 @@ Thumbs.db
 .DS_Store
 Thumbs.db
 
-# Python / Bytecode cache
+# Local helper scripts & Python cache
+dev-py/
 __pycache__/
 *.py[cod]
 *$py.class
