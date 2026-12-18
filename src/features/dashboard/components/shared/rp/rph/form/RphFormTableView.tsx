@@ -42,9 +42,78 @@ import {
   RPH_TABLE_CLASSES,
 } from "./rphFormTableStyles";
 
+interface SubjectSelectOption {
+  value: string;
+  label: string;
+  mobileLabel: string;
+  disabled: boolean;
+}
+
+const SUBJECT_OPTIONS: readonly SubjectSelectOption[] = [
+  {
+    value: "Bahasa Melayu",
+    label: "Bahasa Melayu",
+    mobileLabel: "B. Melayu",
+    disabled: false,
+  },
+  {
+    value: "Bahasa Inggeris",
+    label: "Bahasa Inggeris",
+    mobileLabel: "B. Inggeris",
+    disabled: true,
+  },
+  {
+    value: "Matematik",
+    label: "Matematik",
+    mobileLabel: "Matematik",
+    disabled: true,
+  },
+  {
+    value: "Sejarah",
+    label: "Sejarah",
+    mobileLabel: "Sejarah",
+    disabled: true,
+  },
+  {
+    value: "Sains",
+    label: "Sains",
+    mobileLabel: "Sains",
+    disabled: true,
+  },
+] as const;
+
+function normalizeSubjectOptionValue(rawValue: string): string {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return "";
+
+  const lower = trimmed.toLowerCase();
+  if (lower === "b. melayu" || lower === "bm" || lower === "bahasa melayu") {
+    return "Bahasa Melayu";
+  }
+  if (
+    lower === "b. inggeris" ||
+    lower === "bi" ||
+    lower === "english" ||
+    lower === "bahasa inggeris"
+  ) {
+    return "Bahasa Inggeris";
+  }
+  if (lower === "matematik" || lower === "math" || lower === "maths") {
+    return "Matematik";
+  }
+  if (lower === "sejarah") {
+    return "Sejarah";
+  }
+  if (lower === "sains" || lower === "science") {
+    return "Sains";
+  }
+  return trimmed;
+}
+
 export interface RphFormTableViewProps {
   headerColor: string;
   showErrors: boolean;
+  isGuest?: boolean;
   todayIso: string;
   tarikh?: string;
   currentHari: string;
@@ -82,6 +151,7 @@ const CONSTRAINED_INPUT_WRAPPER_CLASS =
 export function RphFormTableView({
   headerColor,
   showErrors,
+  isGuest = false,
   todayIso,
   tarikh,
   currentHari,
@@ -141,7 +211,59 @@ export function RphFormTableView({
     const fieldValue = formatInputValueForField(field, rawFieldValue);
     const cellInnerClass = `${RPH_TABLE_CLASSES.valueInner} ${CONSTRAINED_INPUT_WRAPPER_CLASS}`;
 
-    if (field.key === "kelas" && !resolveTopSlot) {
+    if (field.key === "subjek" && !resolveTopSlot) {
+      const normalizedValue = normalizeSubjectOptionValue(fieldValue);
+      const hasCustomFetchedValue =
+        Boolean(normalizedValue) &&
+        !SUBJECT_OPTIONS.some((opt) => opt.value === normalizedValue);
+      const selectBorderClass = topErrors[field.key]
+        ? "border border-red-600 focus:border-red-600"
+        : "border border-slate-200 focus:border-slate-400";
+
+      return (
+        <div className={cellInnerClass}>
+          <div className="relative flex w-full min-w-0 max-w-full items-center bg-white p-0.5">
+            <select
+              name={`${field.key}Select`}
+              aria-label={field.label}
+              aria-invalid={Boolean(topErrors[field.key])}
+              value={normalizedValue}
+              onChange={(e) => onTopFieldChange(field.key, e.target.value)}
+              style={{ fontFamily: "var(--neu-font-family)" }}
+              className={`block min-h-[2em] w-full min-w-0 max-w-full appearance-none rounded-[0.25rem] ${selectBorderClass} bg-white py-[0.125rem] pr-5 pl-[0.25rem] text-left font-normal leading-tight text-slate-900 focus:outline-none sm:py-[0.1875rem] sm:pr-7 sm:pl-[0.5rem]`}
+            >
+              <option value="">Pilih Subjek</option>
+              {hasCustomFetchedValue && (
+                <option value={normalizedValue}>{normalizedValue}</option>
+              )}
+              {SUBJECT_OPTIONS.map((opt) => (
+                <option
+                  key={opt.value}
+                  value={opt.value}
+                  disabled={opt.disabled}
+                >
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+
+            <span className="pointer-events-none absolute right-1.5 flex items-center sm:right-2">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 12 12"
+                fill="currentColor"
+                className="h-2.5 w-2.5 shrink-0 text-slate-600 sm:h-3 sm:w-3"
+              >
+                <path d="M2.25 4.25L6 8.5L9.75 4.25H2.25Z" />
+              </svg>
+            </span>
+          </div>
+          {renderFieldError(topErrors[field.key], showErrors)}
+        </div>
+      );
+    }
+
+    if (field.key === "kelas" && !isGuest && !resolveTopSlot) {
       const hasNoRegisteredClasses =
         hasLoadedClasses && classDropdownItems.length === 0;
 
@@ -228,7 +350,7 @@ export function RphFormTableView({
               options={[...temaDropdownOptions]}
               emptyPlaceholder="-- Pilih Tema / Tajuk --"
               onChange={(nextVal) => onMidFieldChange(field.key, nextVal)}
-              onTrace={onTraceTemaFromRpt}
+              {...(!isGuest ? { onTrace: onTraceTemaFromRpt } : {})}
               isTracing={isTracingTema}
             />
             {renderFieldError(combinedTemaError, showErrors)}

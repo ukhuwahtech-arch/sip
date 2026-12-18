@@ -297,6 +297,7 @@ export async function fetchClassRptItemsForWeek(params: {
   week?: number | string | undefined;
   subject?: string | undefined;
   ignoreWeek?: boolean | undefined;
+  strictWeek?: boolean | undefined;
 }): Promise<TraceRptItemRow[]> {
   const supabase = getSupabaseBrowserClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
@@ -309,18 +310,24 @@ export async function fetchClassRptItemsForWeek(params: {
   const numericWeek = parsePositiveWeek(params.week);
   const hasWeek = !params.ignoreWeek && numericWeek !== null;
 
+  if (params.strictWeek && !hasWeek) {
+    return [];
+  }
+
   const rawAttempts: Array<{ useClassId: boolean; useWeek: boolean }> =
     params.ignoreWeek
       ? [
           { useClassId: hasClass, useWeek: false },
           { useClassId: false, useWeek: false },
         ]
-      : [
-          { useClassId: hasClass, useWeek: hasWeek },
-          { useClassId: hasClass, useWeek: false },
-          { useClassId: false, useWeek: hasWeek },
-          { useClassId: false, useWeek: false },
-        ];
+      : params.strictWeek
+        ? [{ useClassId: hasClass, useWeek: true }]
+        : [
+            { useClassId: hasClass, useWeek: hasWeek },
+            { useClassId: hasClass, useWeek: false },
+            { useClassId: false, useWeek: hasWeek },
+            { useClassId: false, useWeek: false },
+          ];
 
   const seenAttempts = new Set<string>();
   const uniqueAttempts = rawAttempts.filter((attempt) => {
@@ -367,7 +374,11 @@ export async function fetchClassRptItemsForWeek(params: {
       })
     : rows;
 
-  const finalRows = subjectFiltered.length > 0 ? subjectFiltered : rows;
+  const finalRows = params.strictWeek
+    ? subjectFiltered
+    : subjectFiltered.length > 0
+      ? subjectFiltered
+      : rows;
 
   return finalRows.map((row) => ({
     id: toText(row.id),

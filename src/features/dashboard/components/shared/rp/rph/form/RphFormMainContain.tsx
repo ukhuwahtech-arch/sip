@@ -80,7 +80,7 @@ import { useRphBotTable } from "./bot-helper/useRphBotTable";
 export const NO_LESSON_TODAY_MESSAGE =
   "Tiada pengajaran dijumpai pada hari ini";
 
-const AUTO_FETCHED_TOP_KEYS = new Set<RphTopFieldKey>([
+const DB_LOCKED_TOP_KEYS = new Set<RphTopFieldKey>([
   "nama",
   "subjek",
   "hari",
@@ -140,6 +140,7 @@ export interface RphFormMainContainProps {
   className?: string;
   headerColor?: string;
   showErrors?: boolean;
+  isGuest?: boolean | undefined;
   selectedClassId?: string;
   minggu?: number | string;
   onMingguChange?: (nextMinggu: number) => void;
@@ -175,6 +176,7 @@ export function RphFormMainContain({
   className = "",
   headerColor = "#dcfce7",
   showErrors = true,
+  isGuest = false,
   selectedClassId,
   minggu,
   onMingguChange,
@@ -207,6 +209,11 @@ export function RphFormMainContain({
   const [isTracingTema, setIsTracingTema] = useState<boolean>(false);
   const [temaTraceError, setTemaTraceError] = useState<string | null>(null);
 
+  const lockedTopKeys = useMemo<Set<RphTopFieldKey>>(
+    () => (isGuest ? new Set<RphTopFieldKey>() : DB_LOCKED_TOP_KEYS),
+    [isGuest],
+  );
+
   useEffect(() => {
     if (selectedClassId !== undefined) {
       setResolvedClassId(selectedClassId);
@@ -214,6 +221,12 @@ export function RphFormMainContain({
   }, [selectedClassId]);
 
   useEffect(() => {
+    if (isGuest) {
+      setClassOptions([]);
+      setHasLoadedClasses(true);
+      return;
+    }
+
     let active = true;
     void fetchTeacherClassesList().then((list) => {
       if (!active) return;
@@ -223,7 +236,7 @@ export function RphFormMainContain({
     return () => {
       active = false;
     };
-  }, []);
+  }, [isGuest]);
 
   const effectiveInitialTopValues = useMemo<Partial<RphTopValues>>(
     () => ({
@@ -248,6 +261,11 @@ export function RphFormMainContain({
   const activeClassId = resolvedClassId ?? selectedClassId;
 
   useEffect(() => {
+    if (isGuest) {
+      setStudentCount(null);
+      return;
+    }
+
     let active = true;
     void fetchClassStudentCount(activeClassId).then((count) => {
       if (!active) return;
@@ -256,7 +274,7 @@ export function RphFormMainContain({
     return () => {
       active = false;
     };
-  }, [activeClassId]);
+  }, [activeClassId, isGuest]);
 
   const activeTarikh = useMemo(() => {
     const raw =
@@ -361,7 +379,7 @@ export function RphFormMainContain({
 
   const handleTopFieldChange = useCallback(
     (key: RphTopFieldKey, nextVal: string) => {
-      if (AUTO_FETCHED_TOP_KEYS.has(key)) {
+      if (lockedTopKeys.has(key)) {
         return;
       }
 
@@ -387,7 +405,7 @@ export function RphFormMainContain({
         if (matched?.subject) {
           selectedSubjekRef.current = matched.subject;
           setTopFieldRef.current("subjek", matched.subject);
-        } else {
+        } else if (!isGuest) {
           selectedSubjekRef.current = "";
           setTopFieldRef.current("subjek", "");
           setTopFieldRef.current("masa", "");
@@ -395,7 +413,7 @@ export function RphFormMainContain({
         }
       }
     },
-    [onTarikhChange, classOptions],
+    [lockedTopKeys, onTarikhChange, classOptions, isGuest],
   );
 
   useEffect(() => {
@@ -447,7 +465,7 @@ export function RphFormMainContain({
   });
 
   useEffect(() => {
-    if (!autoPullTopOnMount || didAutoPullTopRef.current) {
+    if (isGuest || !autoPullTopOnMount || didAutoPullTopRef.current) {
       return;
     }
     didAutoPullTopRef.current = true;
@@ -461,6 +479,7 @@ export function RphFormMainContain({
       setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
     });
   }, [
+    isGuest,
     autoPullTopOnMount,
     effectiveTopFetcher,
     currentTarikh,
@@ -470,6 +489,7 @@ export function RphFormMainContain({
 
   useEffect(() => {
     if (
+      !isGuest &&
       activeClassId &&
       activeClassId !== lastClassPullIdRef.current &&
       didAutoPullTopRef.current
@@ -487,9 +507,14 @@ export function RphFormMainContain({
         setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
       });
     }
-  }, [activeClassId, effectiveTopFetcher, currentTarikh]);
+  }, [isGuest, activeClassId, effectiveTopFetcher, currentTarikh]);
 
   useEffect(() => {
+    if (isGuest) {
+      setDaySlots([]);
+      return;
+    }
+
     const jadualKey = `${activeClassId ?? ""}::${currentHari}::${currentTarikh}`;
     if (lastJadualSyncKeyRef.current === jadualKey) {
       return;
@@ -522,9 +547,15 @@ export function RphFormMainContain({
         setTopFieldRef.current("hingga", "");
       }
     });
-  }, [activeClassId, currentHari, currentTarikh, syncMasaAndHinggaFromSlots]);
+  }, [isGuest, activeClassId, currentHari, currentTarikh, syncMasaAndHinggaFromSlots]);
 
   useEffect(() => {
+    if (isGuest) {
+      setRptItems([]);
+      setAllRptItems([]);
+      return;
+    }
+
     const seq = ++rptRequestSeqRef.current;
     void Promise.all([
       fetchClassRptItemsForWeek({
@@ -542,7 +573,7 @@ export function RphFormMainContain({
       setRptItems(weekItems);
       setAllRptItems(fullItems.length > 0 ? fullItems : weekItems);
     });
-  }, [activeClassId, minggu, topTable.values.subjek]);
+  }, [isGuest, activeClassId, minggu, topTable.values.subjek]);
 
   const effectiveRptSource = useMemo<TraceRptItemRow[]>(
     () => (allRptItems.length > 0 ? allRptItems : rptItems),
@@ -681,7 +712,7 @@ export function RphFormMainContain({
   ]);
 
   useEffect(() => {
-    if (!autoPullMidOnMount) {
+    if (isGuest || !autoPullMidOnMount) {
       return;
     }
 
@@ -704,6 +735,7 @@ export function RphFormMainContain({
       }
     });
   }, [
+    isGuest,
     autoPullMidOnMount,
     effectiveMidFetcher,
     activeClassId,
@@ -796,18 +828,20 @@ export function RphFormMainContain({
 
   const classDropdownItems = useMemo<DropdownOptionItem[]>(
     () =>
-      classOptions.map((c) => {
-        const displayLabel = formatClassDisplayLabel(c);
-        return {
-          value: displayLabel,
-          label: displayLabel,
-        };
-      }),
-    [classOptions],
+      isGuest
+        ? []
+        : classOptions.map((c) => {
+            const displayLabel = formatClassDisplayLabel(c);
+            return {
+              value: displayLabel,
+              label: displayLabel,
+            };
+          }),
+    [isGuest, classOptions],
   );
 
   const renderTopCell = (field: RphTopFieldMeta) => {
-    const isAutoFetchedDisabled = AUTO_FETCHED_TOP_KEYS.has(field.key);
+    const isAutoFetchedDisabled = lockedTopKeys.has(field.key);
     const rawFieldValue =
       field.key === "tarikh"
         ? topTable.values.tarikh || tarikh || todayIso
@@ -816,7 +850,7 @@ export function RphFormMainContain({
           : topTable.values[field.key];
     const fieldValue = formatInputValueForField(field, rawFieldValue);
 
-    if (field.key === "kelas" && !resolveTopSlot) {
+    if (field.key === "kelas" && !isGuest && !resolveTopSlot) {
       const hasNoRegisteredClasses =
         hasLoadedClasses && classDropdownItems.length === 0;
 
@@ -1005,12 +1039,6 @@ export function RphFormMainContain({
     };
   };
 
-  const handleResetAll = () => {
-    topTable.resetValues();
-    midTable.resetValues();
-    botTable.resetValues();
-  };
-
   return (
     <div
       data-pulling={isAnyPulling ? "true" : "false"}
@@ -1018,7 +1046,7 @@ export function RphFormMainContain({
       style={{ fontFamily: "var(--neu-font-family)" }}
       className={`uni-font-scope w-full min-w-0 max-w-full overflow-hidden font-normal ${className}`.trim()}
     >
-      {showErrors && pullErrors.length > 0 && (
+      {showErrors && !isGuest && pullErrors.length > 0 && (
         <div
           role="status"
           aria-live="polite"
@@ -1035,7 +1063,6 @@ export function RphFormMainContain({
           aria-label="Jadual Rancangan Pengajaran Harian"
           data-has-pull-handler={Boolean(handlePullAll)}
           data-has-validate-handler={Boolean(handleValidateAll)}
-          data-has-reset-handler={Boolean(handleResetAll)}
           className="w-full min-w-0 max-w-full table-fixed border-collapse border border-slate-300 bg-white font-normal text-slate-900"
         >
           <colgroup>
@@ -1149,3 +1176,4 @@ export function RphFormMainContain({
 }
 
 export default RphFormMainContain;
+ 

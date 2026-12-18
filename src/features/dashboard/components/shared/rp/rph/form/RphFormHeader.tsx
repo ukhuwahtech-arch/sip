@@ -74,13 +74,18 @@ export function RphFormHeader({
   };
 
   const handleDocx = (): void => {
-    void exportRphToDocx(resolvedData);
+    const latest = pdfOptions?.getLatestData?.();
+    void exportRphToDocx({
+      ...resolvedData,
+      ...(latest ?? {}),
+    });
     setIsOpen(false);
   };
 
   const handlePdf = (): void => {
     void exportRphToPdf({
       data: resolvedData,
+      headerColor: tableHeaderColor,
       ...pdfOptions,
     });
     setIsOpen(false);

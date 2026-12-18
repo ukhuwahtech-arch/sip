@@ -17,6 +17,7 @@ import {
 } from './KelasCardEdit';
 import { KelasCardMuridSection } from './KelasCardMuridSection';
 import { KelasCardRpmSection } from './KelasCardRpmSection';
+import type { MuridTableLayoutConfig } from '../murid/MuridTable';
 import {
   loadKelasFromStorage,
   saveKelasToStorage,
@@ -41,7 +42,10 @@ export interface KelasMuridEntry {
   id: string;
   nama: string;
   markah?: number | string | undefined;
+  noKadPengenalanOrId?: string | undefined;
   tahapPenguasaan?: string | undefined;
+  catatan?: string | undefined;
+  customFields?: Record<string, string> | undefined;
 }
 
 export interface KelasCardData {
@@ -54,6 +58,7 @@ export interface KelasCardData {
   rpmList?: readonly KelasRpmEntry[] | undefined;
   muridList?: readonly KelasMuridEntry[] | undefined;
   theme?: KelasCardTheme | undefined;
+  tableLayout?: MuridTableLayoutConfig | undefined;
 }
 
 export interface KelasCardProps {
@@ -656,7 +661,8 @@ export function KelasCard({
   );
 
   const resolvedTableHeaderBg = activeHeaderColor ?? activeTheme.headerHex;
-  const displayedSubjek = selectedSlot?.subjek || targetActionKelas.subjek || localKelas.subjek;
+  const displayedSubjek =
+    selectedSlot?.subjek || targetActionKelas.subjek || localKelas.subjek;
 
   const handleSelectSlot = (
     slot: JadualSubjekSlot,
@@ -666,6 +672,19 @@ export function KelasCard({
 
     if (slotColor) {
       setActiveHeaderColor(slotColor);
+    }
+
+    if (typeof window !== 'undefined') {
+      const slotMeta = slot as NormalizableJadualSlot;
+      window.dispatchEvent(
+        new CustomEvent('erph:jadual:slot-selected', {
+          detail: {
+            subjek: slot.subjek || localKelas.subjek,
+            kelasId: slotMeta.kelasId,
+            slot,
+          },
+        }),
+      );
     }
   };
 
@@ -844,8 +863,12 @@ export function KelasCard({
         <KelasCardMuridSection
           namaKelas={targetActionKelas.namaKelas}
           muridEntries={muridEntries}
-          accentHex={activeTheme.headerHex}
+          accentHex={resolvedTableHeaderBg}
           defaultExpanded={defaultExpanded}
+          {...(targetActionKelas.tableLayout !== undefined
+            ? { tableLayout: targetActionKelas.tableLayout }
+            : {})}
+          onAddMuridRow={() => setIsEditingCard(true)}
         />
       </div>
 

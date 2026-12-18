@@ -13,6 +13,10 @@ import type { DropdownOptionItem } from "./rphFormHelperTimeAndClass";
 
 const MANUAL_ENTRY_SENTINEL = "__MANUAL_ENTRY__";
 
+export type SelectableDropdownOption = DropdownOptionItem & {
+  disabled?: boolean;
+};
+
 function DropdownTriangleIcon() {
   return (
     <svg
@@ -365,12 +369,12 @@ export interface SelectableOrManualFieldProps {
   placeholder: string;
   value: string;
   error?: string;
-  options: DropdownOptionItem[];
+  options: SelectableDropdownOption[];
   emptyPlaceholder: string;
   allowManual?: boolean;
   disabled?: boolean;
   onChange: (value: string) => void;
-  onSelectOption?: (option: DropdownOptionItem) => void;
+  onSelectOption?: (option: SelectableDropdownOption) => void;
   minHeightClass?: string;
   className?: string;
 }
@@ -440,7 +444,11 @@ export function SelectableOrManualField({
           >
             <option value="">{emptyPlaceholder}</option>
             {options.map((opt, idx) => (
-              <option key={`${opt.value}-${idx}`} value={opt.value}>
+              <option
+                key={`${opt.value}-${idx}`}
+                value={opt.value}
+                disabled={Boolean(opt.disabled)}
+              >
                 {opt.subLabel ? `${opt.label} (${opt.subLabel})` : opt.label}
               </option>
             ))}
@@ -512,23 +520,22 @@ export function RphTopFieldInput({
           return;
         }
       } catch {
-        // Fallback to focus/click on iOS Safari and older browsers
+        // Fallback to focus on browsers that block showPicker()
       }
       inputEl.focus();
-      inputEl.click();
     };
 
     return (
       <div
-        className={`relative box-border flex min-h-[2em] w-full min-w-0 max-w-full items-center justify-start overflow-hidden rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} ${className}`.trim()}
+        onClick={openNativeDatePicker}
+        className={`relative box-border flex min-h-[2em] w-full min-w-0 max-w-full cursor-pointer items-center justify-start rounded-[0.25rem] ${borderStateClass} ${stateSurfaceClass} ${responsiveSpacingClass} ${className}`.trim()}
       >
         <span
-          onClick={openNativeDatePicker}
           style={{
             fontFamily: "var(--neu-font-family)",
             textAlign: "left",
           }}
-          className={`pointer-events-auto block w-full min-w-0 flex-1 truncate text-left font-normal leading-tight ${
+          className={`pointer-events-none block w-full min-w-0 flex-1 truncate text-left font-normal leading-tight ${
             formattedDisplay ? "text-slate-900" : "text-slate-400"
           }`}
         >
@@ -550,7 +557,7 @@ export function RphTopFieldInput({
             fontFamily: "var(--neu-font-family)",
             textAlign: "left",
           }}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+          className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         />
       </div>
     );

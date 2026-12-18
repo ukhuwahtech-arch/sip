@@ -2,6 +2,26 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+const SUPABASE_AUTH_COOKIE_PATTERN = /^sb-.*-auth-token(?:\.\d+)?$/;
+
+function hasSupabaseAuthCookie(request: NextRequest): boolean {
+  return request.cookies
+    .getAll()
+    .some((cookie) => SUPABASE_AUTH_COOKIE_PATTERN.test(cookie.name));
+}
+
+function isMissingSessionError(error: {
+  name?: string | undefined;
+  code?: string | undefined;
+  message?: string | undefined;
+}): boolean {
+  return (
+    error.name === 'AuthSessionMissingError' ||
+    error.code === 'session_not_found' ||
+    error.message === 'Auth session missing!'
+  );
+}
+
 export async function middleware(request: NextRequest): Promise<NextResponse> {
   let response = NextResponse.next({
     request: {
@@ -41,15 +61,17 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   });
 
   let user = null;
-  try {
-    const { data, error } = await supabase.auth.getUser();
-    if (!error) {
-      user = data.user;
-    } else {
-      console.error('Middleware supabase.auth.getUser error:', error.message);
+  if (hasSupabaseAuthCookie(request)) {
+    try {
+      const { data, error } = await supabase.auth.getUser();
+      if (!error) {
+        user = data.user;
+      } else if (!isMissingSessionError(error)) {
+        console.error('Middleware supabase.auth.getUser error:', error.message);
+      }
+    } catch (err) {
+      console.error('Middleware supabase.auth.getUser exception:', err);
     }
-  } catch (err) {
-    console.error('Middleware supabase.auth.getUser exception:', err);
   }
 
   const { pathname, search } = request.nextUrl;

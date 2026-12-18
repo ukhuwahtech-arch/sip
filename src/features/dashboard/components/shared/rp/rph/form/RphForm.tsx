@@ -1,7 +1,7 @@
 // src/features/dashboard/components/shared/rp/rph/form/RphForm.tsx
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RphFormHeader } from "./RphFormHeader";
 import {
   RphMainContainer,
@@ -10,7 +10,10 @@ import {
 import { RphFormFooter } from "./RphFormFooter";
 import { formatIsoDateLocal, resolveRphMinggu } from "./rphWeekCalendar";
 import type { RphDocxData } from "./RphFormExportDocx";
-import type { RphPdfOptions } from "./RphFormExportPdf";
+import type {
+  RphExtendedExportData,
+  RphPdfOptions,
+} from "./RphFormExportPdf";
 
 export interface RphFormProps {
   minggu?: number | string | undefined;
@@ -23,6 +26,8 @@ export interface RphFormProps {
   onDelete?: (() => void) | undefined;
   deleteDisabled?: boolean | undefined;
   downloadDisabled?: boolean | undefined;
+  isGuest?: boolean | undefined;
+  disableDbSave?: boolean | undefined;
   className?: string | undefined;
 }
 
@@ -36,6 +41,8 @@ export function RphForm({
   onDelete,
   deleteDisabled = false,
   downloadDisabled = false,
+  isGuest = false,
+  disableDbSave = false,
   className = "",
 }: RphFormProps) {
   const [headerColor, setHeaderColor] = useState("#dcfce7");
@@ -67,11 +74,59 @@ export function RphForm({
     [minggu, activeTarikh],
   );
 
+  const liveFormSnapshotRef = useRef<RphExtendedExportData>({});
+  const headerColorRef = useRef<string>(headerColor);
+  headerColorRef.current = headerColor;
+  const activeMingguRef = useRef<number | string>(activeMinggu);
+  activeMingguRef.current = activeMinggu;
+  const activeTarikhRef = useRef<string>(activeTarikh);
+  activeTarikhRef.current = activeTarikh;
+
+  const handleLiveValuesChange = useCallback(
+    (snapshot: RphExtendedExportData) => {
+      liveFormSnapshotRef.current = snapshot;
+    },
+    [],
+  );
+
+  const getLatestExportData = useCallback((): RphExtendedExportData => {
+    const externalLatest = pdfOptions?.getLatestData?.();
+    const resolvedMinggu = resolveRphMinggu(
+      liveFormSnapshotRef.current.minggu ??
+        externalLatest?.minggu ??
+        activeMingguRef.current,
+      liveFormSnapshotRef.current.tarikh ??
+        externalLatest?.tarikh ??
+        activeTarikhRef.current,
+    );
+
+    return {
+      ...(data ?? {}),
+      ...(pdfOptions?.data ?? {}),
+      ...liveFormSnapshotRef.current,
+      ...(externalLatest ?? {}),
+      minggu: resolvedMinggu,
+      tarikh:
+        liveFormSnapshotRef.current.tarikh ??
+        externalLatest?.tarikh ??
+        activeTarikhRef.current,
+      headerColor: headerColorRef.current,
+    };
+  }, [data, pdfOptions]);
+
   const syncedData: RphDocxData = {
     ...data,
     tarikh: activeTarikh,
     minggu: activeMinggu,
   };
+
+  const mergedPdfOptions: RphPdfOptions = {
+    ...pdfOptions,
+    headerColor,
+    getLatestData: getLatestExportData,
+  };
+
+  const isGuestMode = Boolean(isGuest || disableDbSave);
 
   return (
     <section
@@ -82,7 +137,7 @@ export function RphForm({
       <RphFormHeader
         minggu={activeMinggu}
         data={syncedData}
-        pdfOptions={pdfOptions}
+        pdfOptions={mergedPdfOptions}
         disabled={downloadDisabled}
         tableHeaderColor={headerColor}
         onTableHeaderColorChange={setHeaderColor}
@@ -94,6 +149,10 @@ export function RphForm({
         minggu={activeMinggu}
         tarikh={activeTarikh}
         onTarikhChange={setSelectedTarikh}
+        onLiveValuesChange={handleLiveValuesChange}
+        isGuest={isGuestMode}
+        autoPullTopOnMount={!isGuestMode}
+        autoPullMidOnMount={false}
         {...(selectedClassId !== undefined ? { selectedClassId } : {})}
         {...(topFetcher !== undefined ? { topFetcher } : {})}
         {...(midFetcher !== undefined ? { midFetcher } : {})}
@@ -101,7 +160,7 @@ export function RphForm({
 
       <RphFormFooter
         data={syncedData}
-        pdfOptions={pdfOptions}
+        pdfOptions={mergedPdfOptions}
         {...(onDelete !== undefined ? { onDelete } : {})}
         deleteDisabled={deleteDisabled}
         downloadDisabled={downloadDisabled}

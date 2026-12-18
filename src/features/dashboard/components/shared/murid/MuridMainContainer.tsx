@@ -15,6 +15,7 @@ import {
   type MuridClassCardData,
   type MuridStudentItem,
 } from './MuridCard';
+import type { MuridTableLayoutConfig } from './MuridTable';
 
 export interface MuridMainContainerProps {
   className?: string | undefined;
@@ -33,9 +34,31 @@ function isKumpulanLabel(value: string | undefined): boolean {
 }
 
 function mapKelasRecordToMuridCard(record: KelasRecordView): MuridClassCardData {
+  const rec = record as unknown as Record<string, unknown>;
+  const rawLayout = (rec.murid_table_layout ?? rec.tableLayout) as
+    | MuridTableLayoutConfig
+    | undefined;
+
   const muridList: MuridStudentItem[] = record.muridList.map((entry, index) => {
+    const entryRec = entry as unknown as Record<string, unknown>;
     const rawTp = entry.tahapPenguasaan?.trim() || undefined;
     const sanitizedTp = rawTp && !isKumpulanLabel(rawTp) ? rawTp : undefined;
+    const rawCustom = entryRec.custom_fields ?? entryRec.customFields;
+    const customFields: Record<string, string> =
+      typeof rawCustom === 'object' && rawCustom !== null
+        ? Object.fromEntries(
+            Object.entries(rawCustom as Record<string, unknown>).map(([k, v]) => [
+              k,
+              v == null
+                ? ''
+                : typeof v === 'string'
+                  ? v
+                  : typeof v === 'number' || typeof v === 'boolean'
+                    ? String(v)
+                    : JSON.stringify(v),
+            ]),
+          )
+        : {};
 
     return {
       id: entry.id ?? `${record.id}-murid-${String(index)}`,
@@ -45,6 +68,7 @@ function mapKelasRecordToMuridCard(record: KelasRecordView): MuridClassCardData 
         : {}),
       ...(sanitizedTp !== undefined ? { tahapPenguasaan: sanitizedTp } : {}),
       ...(entry.catatan ? { catatan: entry.catatan } : {}),
+      customFields,
     };
   });
 
@@ -54,6 +78,7 @@ function mapKelasRecordToMuridCard(record: KelasRecordView): MuridClassCardData 
     subjek: record.subjek,
     muridList,
     theme: record.theme,
+    ...(rawLayout ? { tableLayout: rawLayout } : {}),
   };
 }
 
@@ -145,6 +170,44 @@ export function MuridMainContainer({
     };
   }, [loadMuridFromSupabase]);
 
+  const handleSaveTableLayout = useCallback(
+    async (
+      layout: MuridTableLayoutConfig,
+      kelasMurid: MuridClassCardData,
+    ): Promise<void> => {
+      setErrorMessage(null);
+      setSyncingClassId(kelasMurid.id);
+
+      try {
+        const activeUserId = await ensureUserId();
+        if (activeUserId) {
+          const supabase = getSupabaseBrowserClient();
+          const { error } = await supabase
+            .from('teacher_classes')
+            .update({ murid_table_layout: layout } as never)
+            .eq('id', kelasMurid.id)
+            .eq('teacher_id', activeUserId);
+          if (error) {
+            throw new Error(error.message);
+          }
+        }
+
+        setFetchedMuridList((prev) =>
+          prev.map((card) =>
+            card.id !== kelasMurid.id ? card : { ...card, tableLayout: layout },
+          ),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Gagal menyimpan susun atur jadual.',
+        );
+      } finally {
+        setSyncingClassId(null);
+      }
+    },
+    [ensureUserId],
+  );
+
   const handleUpdateMurid = useCallback(
     async (
       updatedStudent: MuridStudentItem,
@@ -190,6 +253,18 @@ export function MuridMainContainer({
           tahapPenguasaan: cleanTp,
           catatan: normalizedStudent.catatan ?? '',
         });
+
+        if (normalizedStudent.customFields !== undefined) {
+          const supabase = getSupabaseBrowserClient();
+          const { error: customError } = await supabase
+            .from('murid')
+            .update({ custom_fields: normalizedStudent.customFields } as never)
+            .eq('id', saved.id)
+            .eq('user_id', activeUserId);
+          if (customError) {
+            throw new Error(customError.message);
+          }
+        }
 
         setFetchedMuridList((prev) =>
           prev.map((card) =>
@@ -267,6 +342,18 @@ export function MuridMainContainer({
           sortOrder: kelasMurid.muridList.length,
         });
 
+        if (normalizedStudent.customFields !== undefined) {
+          const supabase = getSupabaseBrowserClient();
+          const { error: customError } = await supabase
+            .from('murid')
+            .update({ custom_fields: normalizedStudent.customFields } as never)
+            .eq('id', created.id)
+            .eq('user_id', activeUserId);
+          if (customError) {
+            throw new Error(customError.message);
+          }
+        }
+
         const persistedStudent: MuridStudentItem = {
           id: created.id,
           nama: created.nama,
@@ -275,6 +362,7 @@ export function MuridMainContainer({
             ? { tahapPenguasaan: created.tahapPenguasaan }
             : {}),
           ...(created.catatan ? { catatan: created.catatan } : {}),
+          customFields: normalizedStudent.customFields ?? {},
         };
 
         setFetchedMuridList((prev) =>
@@ -425,7 +513,7 @@ export function MuridMainContainer({
             value={selectedKelas}
             onChange={(e) => setSelectedKelas(e.target.value)}
             aria-label="Tapis kelas"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none"
+            className="rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none"
           >
             {kelasOptions.map((kelasName) => (
               <option key={kelasName} value={kelasName}>
@@ -440,7 +528,7 @@ export function MuridMainContainer({
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Cari kelas, subjek atau murid"
             placeholder="Cari kelas, subjek atau murid..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none sm:w-60"
+            className="w-full rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-slate-500 focus:outline-none sm:w-60"
           />
         </div>
       </div>
@@ -456,7 +544,7 @@ export function MuridMainContainer({
 
       <div className="grid min-w-0 grid-cols-1 gap-4 px-[1.5rem]">
         {isLoading ? (
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+          <div className="rounded-[var(--neu-border-radius-md)] border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
             Memuatkan senarai murid...
           </div>
         ) : filteredClassCards.length > 0 ? (
@@ -472,12 +560,14 @@ export function MuridMainContainer({
                     onUpdateMurid: handleUpdateMurid,
                     onAddMurid: handleAddMurid,
                     onDeleteMurid: handleDeleteMurid,
+                    onSaveTableLayout: handleSaveTableLayout,
+                    onResetTableLayout: handleSaveTableLayout,
                   }
                 : {})}
             />
           ))
         ) : (
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+          <div className="rounded-[var(--neu-border-radius-md)] border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
             Tiada rekod kelas atau murid ditemui.
           </div>
         )}

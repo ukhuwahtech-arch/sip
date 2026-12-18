@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { BotNavTabItem, BotNavTabKey } from '@/components/layout/BotNavBar';
 
@@ -112,13 +113,20 @@ export function SiteHeader({
               className="h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10"
             />
           ) : (
-            <img
-              src={JATA_KEDAH_SRC}
-              alt="Jata Negeri Kedah"
-              width={40}
-              height={40}
-              className="h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10"
-            />
+            <Link
+              href="/"
+              aria-label="Kembali ke laman utama"
+              title="Kembali ke laman utama"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg transition-transform hover:scale-105 focus:outline-none"
+            >
+              <img
+                src={JATA_KEDAH_SRC}
+                alt="Jata Negeri Kedah"
+                width={40}
+                height={40}
+                className="h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10"
+              />
+            </Link>
           )}
 
           <p

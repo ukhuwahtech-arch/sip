@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   RphForm,
   type RphFormProps,
@@ -12,6 +13,7 @@ import { DskpMainContainer } from '@/features/dashboard/components/shared/rp/dsk
 import { ElementMainContainer } from '@/features/dashboard/components/shared/rp/element/ElementMainContainer';
 
 export const RP_MAIN_MAINTAINER = 'RpMainContainer';
+export const GUEST_ACCESS_MESSAGE = 'Anda perlukan akaun untuk akses ini';
 
 export type RpCategoryKey = 'harian' | 'mingguan' | 'tahunan' | 'dskp' | 'element';
 
@@ -38,12 +40,66 @@ export interface RpMainContainerProps {
   defaultCategory?: RpCategoryKey | undefined;
   category?: RpCategoryKey | undefined;
   onCategoryChange?: ((category: RpCategoryKey) => void) | undefined;
+  isGuest?: boolean | undefined;
   minggu?: RphFormProps['minggu'];
   data?: RphFormProps['data'];
   pdfOptions?: RphFormProps['pdfOptions'];
   onDelete?: RphFormProps['onDelete'];
   deleteDisabled?: RphFormProps['deleteDisabled'];
   downloadDisabled?: RphFormProps['downloadDisabled'];
+}
+
+interface GuestLockBoxProps {
+  isGuest: boolean;
+  label: string;
+  children: React.ReactNode;
+}
+
+function GuestLockBox({ isGuest, label, children }: GuestLockBoxProps) {
+  const [showError, setShowError] = useState(false);
+
+  if (!isGuest) {
+    return <>{children}</>;
+  }
+
+  const blockAction = (event: React.SyntheticEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setShowError(true);
+  };
+
+  return (
+    <div className="space-y-2">
+      <div
+        aria-disabled="true"
+        aria-label={`${label} dikunci`}
+        onClickCapture={blockAction}
+        onKeyDownCapture={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            blockAction(event);
+          }
+        }}
+        className="cursor-not-allowed select-none opacity-60 [&_a]:pointer-events-none [&_button]:pointer-events-none [&_input]:pointer-events-none [&_select]:pointer-events-none [&_textarea]:pointer-events-none"
+      >
+        {children}
+      </div>
+
+      {showError ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-600"
+        >
+          <span>{GUEST_ACCESS_MESSAGE}</span>
+          <Link
+            href="/login"
+            className="underline decoration-rose-600/60 underline-offset-2 hover:text-rose-700"
+          >
+            Log masuk / Daftar
+          </Link>
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 function renderResolvedComponent(
@@ -74,6 +130,7 @@ export function RpMainContainer({
   defaultCategory = 'harian',
   category,
   onCategoryChange,
+  isGuest = false,
   minggu,
   data,
   pdfOptions,
@@ -139,19 +196,36 @@ export function RpMainContainer({
               ...(onDelete !== undefined ? { onDelete } : {}),
               ...(deleteDisabled !== undefined ? { deleteDisabled } : {}),
               ...(downloadDisabled !== undefined ? { downloadDisabled } : {}),
+              ...(isGuest ? { isGuest: true, disableDbSave: true } : {}),
             })}
           </div>
         );
       case 'mingguan':
-        return renderResolvedComponent(RpmMainContainer, 'RpmMainContainer');
+        return (
+          <GuestLockBox isGuest={isGuest} label="Rancangan Pengajaran Mingguan">
+            {renderResolvedComponent(RpmMainContainer, 'RpmMainContainer')}
+          </GuestLockBox>
+        );
       case 'tahunan':
-        return renderResolvedComponent(RptMainContainer, 'RptMainContainer');
+        return (
+          <GuestLockBox isGuest={isGuest} label="Rancangan Pengajaran Tahunan">
+            {renderResolvedComponent(RptMainContainer, 'RptMainContainer')}
+          </GuestLockBox>
+        );
       case 'dskp':
-        return renderResolvedComponent(DskpMainContainer, 'DskpMainContainer');
+        return (
+          <GuestLockBox isGuest={isGuest} label="DSKP">
+            {renderResolvedComponent(DskpMainContainer, 'DskpMainContainer')}
+          </GuestLockBox>
+        );
       case 'element':
-        return renderResolvedComponent(
-          ElementMainContainer,
-          'ElementMainContainer',
+        return (
+          <GuestLockBox isGuest={isGuest} label="Elemen">
+            {renderResolvedComponent(
+              ElementMainContainer,
+              'ElementMainContainer',
+            )}
+          </GuestLockBox>
         );
     }
   };

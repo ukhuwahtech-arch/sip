@@ -5,9 +5,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { formatIsoDateLocal, getMalayDayFromDate } from "./form/rphWeekCalendar";
 import {
   fetchClassRptItemsForWeek,
+  parsePositiveWeek,
   runTemaTraceFromRpt,
   type TraceRptItemRow,
 } from "./form/rphFormHelperTemaTrace";
+import { loadGuestRptItems } from "./form/guestRptLoader";
 import {
   fetchClassStudentCount,
   fetchKelasJadualSlotsForDay,
@@ -72,14 +74,14 @@ import {
 } from "./form/bot-helper/rphBotFields";
 import type { RphBotPullFetcher } from "./form/bot-helper/rphBotPull";
 import { useRphBotTable } from "./form/bot-helper/useRphBotTable";
+import type { RphExtendedExportData } from "./form/RphFormExportPdf";
 
 export const NO_LESSON_TODAY_MESSAGE =
   "Tiada pengajaran dijumpai pada hari ini";
 
-const AUTO_FETCHED_TOP_KEYS = new Set<RphTopFieldKey>([
-  "masa",
-  "hingga",
-]);
+export const GUEST_AI_TRACE_MESSAGE = "Sila daftar akaun untuk guna";
+
+const AUTO_FETCHED_TOP_KEYS = new Set<RphTopFieldKey>();
 
 export type {
   RphFieldInputProps,
@@ -133,6 +135,7 @@ export interface RphMainContainerProps {
   className?: string;
   headerColor?: string;
   showErrors?: boolean;
+  isGuest?: boolean | undefined;
   selectedClassId?: string;
   minggu?: number | string;
   onMingguChange?: (nextMinggu: number) => void;
@@ -143,6 +146,7 @@ export interface RphMainContainerProps {
   }) => void;
   tarikh?: string;
   onTarikhChange?: (nextTarikh: string) => void;
+  onLiveValuesChange?: ((snapshot: RphExtendedExportData) => void) | undefined;
   midTableName?: string;
   autoPullTopOnMount?: boolean;
   autoPullMidOnMount?: boolean;
@@ -170,12 +174,14 @@ export function RphMainContainer({
   className = "",
   headerColor = "#dcfce7",
   showErrors = true,
+  isGuest = false,
   selectedClassId,
   minggu,
   onMingguChange,
   onWeekDateJump,
   tarikh,
   onTarikhChange,
+  onLiveValuesChange,
   autoPullTopOnMount = true,
   autoPullMidOnMount = false,
   initialTopValues,
@@ -209,6 +215,12 @@ export function RphMainContainer({
   }, [selectedClassId]);
 
   useEffect(() => {
+    if (isGuest) {
+      setClassOptions([]);
+      setHasLoadedClasses(true);
+      return;
+    }
+
     let active = true;
     void fetchTeacherClassesList().then((list) => {
       if (!active) return;
@@ -218,7 +230,7 @@ export function RphMainContainer({
     return () => {
       active = false;
     };
-  }, []);
+  }, [isGuest]);
 
   const effectiveInitialTopValues = useMemo<Partial<RphTopValues>>(
     () => ({
@@ -243,6 +255,11 @@ export function RphMainContainer({
   const activeClassId = resolvedClassId ?? selectedClassId;
 
   useEffect(() => {
+    if (isGuest) {
+      setStudentCount(null);
+      return;
+    }
+
     let active = true;
     void fetchClassStudentCount(activeClassId).then((count) => {
       if (!active) return;
@@ -251,7 +268,7 @@ export function RphMainContainer({
     return () => {
       active = false;
     };
-  }, [activeClassId]);
+  }, [activeClassId, isGuest]);
 
   const activeTarikh = useMemo(() => {
     const raw =
@@ -324,8 +341,6 @@ export function RphMainContainer({
   const syncMasaAndHinggaFromSlots = useCallback(
     (slots: JadualTimeSlot[], preferredMasa?: string) => {
       if (slots.length === 0) {
-        setTopFieldRef.current("masa", "");
-        setTopFieldRef.current("hingga", "");
         return;
       }
 
@@ -384,15 +399,13 @@ export function RphMainContainer({
         if (matched?.subject) {
           selectedSubjekRef.current = matched.subject;
           setTopFieldRef.current("subjek", matched.subject);
-        } else {
+        } else if (!isGuest) {
           selectedSubjekRef.current = "";
           setTopFieldRef.current("subjek", "");
-          setTopFieldRef.current("masa", "");
-          setTopFieldRef.current("hingga", "");
         }
       }
     },
-    [onTarikhChange, classOptions],
+    [onTarikhChange, classOptions, isGuest],
   );
 
   useEffect(() => {
@@ -444,7 +457,41 @@ export function RphMainContainer({
   });
 
   useEffect(() => {
-    if (!autoPullTopOnMount || didAutoPullTopRef.current) {
+    if (!onLiveValuesChange) {
+      return;
+    }
+    onLiveValuesChange({
+      ...(minggu !== undefined ? { minggu } : {}),
+      nama: topTable.values.nama,
+      subjek: topTable.values.subjek,
+      kelas: topTable.values.kelas,
+      hari: topTable.values.hari || currentHari,
+      tarikh: currentTarikh,
+      masa: topTable.values.masa,
+      hingga: topTable.values.hingga,
+      temaBidangTajuk: midTable.values.temaBidangTajuk,
+      standardKandungan: midTable.values.standardKandungan,
+      standardPembelajaran: midTable.values.standardPembelajaran,
+      objektifPembelajaran: botTable.values.objektifPembelajaran,
+      aktivitiPdpc: botTable.values.aktivitiPdpc,
+      refleksi: botTable.values.refleksi,
+      objektif: botTable.values.objektifPembelajaran,
+      aktiviti: botTable.values.aktivitiPdpc,
+      headerColor,
+    });
+  }, [
+    onLiveValuesChange,
+    minggu,
+    topTable.values,
+    midTable.values,
+    botTable.values,
+    currentHari,
+    currentTarikh,
+    headerColor,
+  ]);
+
+  useEffect(() => {
+    if (isGuest || !autoPullTopOnMount || didAutoPullTopRef.current) {
       return;
     }
     didAutoPullTopRef.current = true;
@@ -452,12 +499,11 @@ export function RphMainContainer({
       if (!selectedClassId && !(initialTopValues?.kelas ?? "").trim()) {
         setTopFieldRef.current("kelas", selectedKelasRef.current || "");
         setTopFieldRef.current("subjek", selectedSubjekRef.current || "");
-        setTopFieldRef.current("masa", "");
-        setTopFieldRef.current("hingga", "");
       }
       setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
     });
   }, [
+    isGuest,
     autoPullTopOnMount,
     effectiveTopFetcher,
     currentTarikh,
@@ -467,6 +513,7 @@ export function RphMainContainer({
 
   useEffect(() => {
     if (
+      !isGuest &&
       activeClassId &&
       activeClassId !== lastClassPullIdRef.current &&
       didAutoPullTopRef.current
@@ -484,9 +531,14 @@ export function RphMainContainer({
         setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
       });
     }
-  }, [activeClassId, effectiveTopFetcher, currentTarikh]);
+  }, [isGuest, activeClassId, effectiveTopFetcher, currentTarikh]);
 
   useEffect(() => {
+    if (isGuest) {
+      setDaySlots([]);
+      return;
+    }
+
     const jadualKey = `${activeClassId ?? ""}::${currentHari}::${currentTarikh}`;
     if (lastJadualSyncKeyRef.current === jadualKey) {
       return;
@@ -514,20 +566,30 @@ export function RphMainContainer({
         if (currentTemaRef.current === NO_LESSON_TODAY_MESSAGE) {
           setMidFieldRef.current?.("temaBidangTajuk", "");
         }
-      } else {
-        setTopFieldRef.current("masa", "");
-        setTopFieldRef.current("hingga", "");
       }
     });
-  }, [activeClassId, currentHari, currentTarikh, syncMasaAndHinggaFromSlots]);
+  }, [isGuest, activeClassId, currentHari, currentTarikh, syncMasaAndHinggaFromSlots]);
 
   useEffect(() => {
+    if (isGuest) {
+      const guestResult = loadGuestRptItems({
+        subject: topTable.values.subjek,
+        kelas: topTable.values.kelas,
+        minggu,
+      });
+      setRptItems(guestResult.items);
+      setAllRptItems(guestResult.items);
+      setTemaTraceError(guestResult.errorMessage);
+      return;
+    }
+
     const seq = ++rptRequestSeqRef.current;
     void Promise.all([
       fetchClassRptItemsForWeek({
         classId: activeClassId,
         week: minggu,
         subject: topTable.values.subjek,
+        strictWeek: true,
       }),
       fetchClassRptItemsForWeek({
         classId: activeClassId,
@@ -536,15 +598,35 @@ export function RphMainContainer({
       }),
     ]).then(([weekItems, fullItems]) => {
       if (rptRequestSeqRef.current !== seq) return;
+      // Keep weekItems strictly for the current-week dropdown; keep fullItems for AI trace.
       setRptItems(weekItems);
       setAllRptItems(fullItems.length > 0 ? fullItems : weekItems);
     });
-  }, [activeClassId, minggu, topTable.values.subjek]);
+  }, [
+    isGuest,
+    activeClassId,
+    minggu,
+    topTable.values.subjek,
+    topTable.values.kelas,
+  ]);
 
-  const effectiveRptSource = useMemo<TraceRptItemRow[]>(
-    () => (allRptItems.length > 0 ? allRptItems : rptItems),
-    [allRptItems, rptItems],
-  );
+  const activeWeekNum = useMemo(() => parsePositiveWeek(minggu), [minggu]);
+
+  const effectiveRptSource = useMemo<TraceRptItemRow[]>(() => {
+    if (isGuest) {
+      return rptItems.length > 0 ? rptItems : allRptItems;
+    }
+    const strictWeekRows =
+      activeWeekNum === null
+        ? rptItems
+        : rptItems.filter((row) => row.week === activeWeekNum);
+    if (strictWeekRows.length > 0) {
+      return strictWeekRows;
+    }
+    // If the current week has no rows in DB yet, fall back to allRptItems only
+    // if strict week returned nothing so the dropdown is not completely dead.
+    return allRptItems;
+  }, [isGuest, activeWeekNum, rptItems, allRptItems]);
 
   const temaDropdownOptions = useMemo<DropdownOptionItem[]>(
     () => buildTemaDropdownOptions(effectiveRptSource, NO_LESSON_TODAY_MESSAGE),
@@ -621,6 +703,11 @@ export function RphMainContainer({
   );
 
   const handleTraceTemaFromRpt = useCallback(async () => {
+    if (isGuest) {
+      setTemaTraceError(GUEST_AI_TRACE_MESSAGE);
+      return;
+    }
+
     if (isTracingTema) return;
     setIsTracingTema(true);
 
@@ -634,7 +721,7 @@ export function RphMainContainer({
         currentTema: midTable.values.temaBidangTajuk,
         minggu,
         currentTarikh,
-        effectiveRptSource,
+        effectiveRptSource: allRptItems.length > 0 ? allRptItems : rptItems,
         onAllRptItemsLoaded: setAllRptItems,
         onJumpWeekDate: ({ week, date, day }) => {
           jumpingToWeekRef.current = true;
@@ -663,6 +750,7 @@ export function RphMainContainer({
       setIsTracingTema(false);
     }
   }, [
+    isGuest,
     isTracingTema,
     activeClassId,
     topTable.values.kelas,
@@ -670,7 +758,8 @@ export function RphMainContainer({
     midTable.values.temaBidangTajuk,
     minggu,
     currentTarikh,
-    effectiveRptSource,
+    allRptItems,
+    rptItems,
     onMingguChange,
     onTarikhChange,
     onWeekDateJump,
@@ -678,7 +767,7 @@ export function RphMainContainer({
   ]);
 
   useEffect(() => {
-    if (!autoPullMidOnMount) {
+    if (isGuest || !autoPullMidOnMount) {
       return;
     }
 
@@ -701,6 +790,7 @@ export function RphMainContainer({
       }
     });
   }, [
+    isGuest,
     autoPullMidOnMount,
     effectiveMidFetcher,
     activeClassId,
@@ -749,14 +839,16 @@ export function RphMainContainer({
 
   const classDropdownItems = useMemo<DropdownOptionItem[]>(
     () =>
-      classOptions.map((c) => {
-        const displayLabel = formatClassDisplayLabel(c);
-        return {
-          value: displayLabel,
-          label: displayLabel,
-        };
-      }),
-    [classOptions],
+      isGuest
+        ? []
+        : classOptions.map((c) => {
+            const displayLabel = formatClassDisplayLabel(c);
+            return {
+              value: displayLabel,
+              label: displayLabel,
+            };
+          }),
+    [isGuest, classOptions],
   );
 
   const pullErrors = [
@@ -809,7 +901,7 @@ export function RphMainContainer({
       style={{ fontFamily: "var(--neu-font-family)" }}
       className={`uni-font-scope w-full min-w-0 max-w-full overflow-hidden font-normal ${className}`.trim()}
     >
-      {showErrors && pullErrors.length > 0 && (
+      {showErrors && !isGuest && pullErrors.length > 0 && (
         <div
           role="status"
           aria-live="polite"
@@ -824,6 +916,7 @@ export function RphMainContainer({
       <RphFormTableView
         headerColor={headerColor}
         showErrors={showErrors}
+        isGuest={isGuest}
         todayIso={todayIso}
         {...(tarikh !== undefined ? { tarikh } : {})}
         currentHari={currentHari}
@@ -835,7 +928,7 @@ export function RphMainContainer({
         botValues={botTable.values}
         botErrors={botTable.errors}
         hasLoadedClasses={hasLoadedClasses}
-        classOptions={classOptions}
+        classOptions={isGuest ? [] : classOptions}
         classDropdownItems={classDropdownItems}
         temaDropdownOptions={temaDropdownOptions}
         skDropdownOptions={skDropdownOptions}

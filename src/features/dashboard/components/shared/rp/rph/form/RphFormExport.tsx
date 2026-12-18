@@ -60,7 +60,11 @@ export function RphFormExport({
   };
 
   const handleDocxClick = (): void => {
-    void exportRphToDocx(data);
+    const latest = pdfOptions?.getLatestData?.();
+    void exportRphToDocx({
+      ...(data ?? {}),
+      ...(latest ?? {}),
+    });
     setIsOpen(false);
   };
 

@@ -103,6 +103,36 @@ function resolveReferenceFromItem(item: RptUnitItem): string {
   return typeof raw.rujukan === 'string' ? raw.rujukan.trim() : '';
 }
 
+function isValidDbWeek(week: unknown): week is number {
+  const num = Number(week);
+  return Number.isInteger(num) && num >= 1 && num <= 52;
+}
+
+function sanitizeRptItemsForDb(
+  items: readonly RptUnitItem[],
+  context: { classId: string; cohortLabel: string; subjectLabel: string },
+): RptUnitItem[] {
+  const valid: RptUnitItem[] = [];
+  const invalidWeeks: unknown[] = [];
+
+  for (const item of items) {
+    if (isValidDbWeek(item.week)) {
+      valid.push({ ...item, week: Number(item.week) });
+    } else {
+      invalidWeeks.push(item.week);
+    }
+  }
+
+  if (invalidWeeks.length > 0) {
+    console.warn(
+      '[rptSync] Skipped class_rpt_items outside week 1..52 check:',
+      { ...context, invalidWeeks },
+    );
+  }
+
+  return valid;
+}
+
 export function findRptDatasetForClass(
   tahun: number | string | undefined,
   subjek: string | undefined,
@@ -150,7 +180,16 @@ export async function syncClassRptEntriesOnCreate(params: {
   const cohortLabel = normalizeCohortLabelForRpt(params.tahun);
   const subjectLabel = normalizeSubjectForRpt(params.subjek);
 
-  const sortedItems = [...dataset.items].sort((a, b) => a.week - b.week);
+  const validItems = sanitizeRptItemsForDb(dataset.items, {
+    classId: params.classId,
+    cohortLabel,
+    subjectLabel,
+  });
+  if (validItems.length === 0) {
+    return;
+  }
+
+  const sortedItems = [...validItems].sort((a, b) => a.week - b.week);
   const payload: ClassRptItemInsert[] = sortedItems.map((item, index) => ({
     class_id: params.classId,
     teacher_id: params.teacherId,
@@ -197,9 +236,9 @@ export async function syncClassRptEntriesOnUpdate(params: {
   const previousStatusByWeek = new Map<number, RptRowStatus>();
   for (const row of existingRows ?? []) {
     const rec = row as { week?: unknown; status?: unknown };
-    if (typeof rec.week === 'number') {
+    if (isValidDbWeek(rec.week)) {
       previousStatusByWeek.set(
-        rec.week,
+        Number(rec.week),
         rec.status === 'Done' ? 'Done' : 'Progress',
       );
     }
@@ -219,7 +258,16 @@ export async function syncClassRptEntriesOnUpdate(params: {
     return;
   }
 
-  const sortedItems = [...dataset.items].sort((a, b) => a.week - b.week);
+  const validItems = sanitizeRptItemsForDb(dataset.items, {
+    classId: params.classId,
+    cohortLabel: nextCohort,
+    subjectLabel: nextSubject,
+  });
+  if (validItems.length === 0) {
+    return;
+  }
+
+  const sortedItems = [...validItems].sort((a, b) => a.week - b.week);
   const payload: ClassRptItemInsert[] = sortedItems.map((item, index) => ({
     class_id: params.classId,
     teacher_id: params.teacherId,

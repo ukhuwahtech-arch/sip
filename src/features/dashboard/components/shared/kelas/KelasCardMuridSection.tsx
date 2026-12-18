@@ -1,7 +1,12 @@
 // src/features/dashboard/components/shared/kelas/KelasCardMuridSection.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import {
+  MuridTable,
+  type MuridStudentItem,
+  type MuridTableLayoutConfig,
+} from '../murid/MuridTable';
 import type { KelasMuridEntry } from './KelasCard';
 
 export interface KelasCardMuridSectionProps {
@@ -9,6 +14,8 @@ export interface KelasCardMuridSectionProps {
   muridEntries: readonly KelasMuridEntry[];
   accentHex?: string | undefined;
   defaultExpanded?: boolean | undefined;
+  tableLayout?: MuridTableLayoutConfig | undefined;
+  onAddMuridRow?: (() => void) | undefined;
 }
 
 function HideIcon() {
@@ -35,8 +42,30 @@ export function KelasCardMuridSection({
   muridEntries,
   accentHex = '#cbd5e1',
   defaultExpanded = false,
+  tableLayout,
+  onAddMuridRow,
 }: KelasCardMuridSectionProps) {
   const [showMurid, setShowMurid] = useState<boolean>(defaultExpanded);
+
+  const students = useMemo<MuridStudentItem[]>(
+    () =>
+      muridEntries.map((murid, index) => ({
+        id: murid.id || `${namaKelas}-murid-${String(index)}`,
+        nama: murid.nama,
+        ...(murid.markah !== undefined ? { markah: murid.markah } : {}),
+        ...(murid.noKadPengenalanOrId !== undefined
+          ? { noKadPengenalanOrId: murid.noKadPengenalanOrId }
+          : {}),
+        ...(murid.tahapPenguasaan !== undefined
+          ? { tahapPenguasaan: murid.tahapPenguasaan }
+          : {}),
+        ...(murid.catatan !== undefined ? { catatan: murid.catatan } : {}),
+        ...(murid.customFields !== undefined
+          ? { customFields: murid.customFields }
+          : {}),
+      })),
+    [muridEntries, namaKelas],
+  );
 
   return (
     <div className="min-w-0 space-y-2 border-t border-slate-300/70 pt-3">
@@ -66,46 +95,17 @@ export function KelasCardMuridSection({
         </button>
       </div>
 
-      {showMurid && (
-        <>
-          {muridEntries.length > 0 ? (
-            <div className="divide-y divide-slate-200 rounded-[var(--neu-border-radius-md)] border border-slate-300/80 bg-white/90 font-normal text-slate-900">
-              {muridEntries.map((murid, index) => (
-                <div
-                  key={murid.id}
-                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
-                >
-                  <div className="min-w-0">
-                    <span className="mr-2 font-normal text-slate-500">
-                      {index + 1}.
-                    </span>
-                    <span className="font-normal text-slate-900">
-                      {murid.nama}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 font-normal text-slate-600">
-                    {murid.markah !== undefined ? (
-                      <span className="tabular-nums">
-                        Markah: {murid.markah}
-                      </span>
-                    ) : null}
-                    {murid.tahapPenguasaan ? (
-                      <span className="rounded-[var(--neu-border-radius-sm)] border border-slate-300 bg-slate-100 px-2 py-0.5 font-normal text-slate-700">
-                        {murid.tahapPenguasaan}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-[var(--neu-border-radius-md)] border border-slate-300/80 bg-white/80 px-3 py-3 text-center font-normal text-slate-500">
-              Tiada rekod murid untuk kelas ini.
-            </div>
-          )}
-        </>
-      )}
+      {showMurid ? (
+        <MuridTable
+          students={students}
+          kelasLabel={namaKelas}
+          headerBgColor={accentHex}
+          emptyText="Tiada rekod murid untuk kelas ini."
+          isEditing={false}
+          {...(tableLayout !== undefined ? { layout: tableLayout } : {})}
+          {...(onAddMuridRow !== undefined ? { onAddRow: onAddMuridRow } : {})}
+        />
+      ) : null}
     </div>
   );
 }
