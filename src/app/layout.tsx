@@ -1,3 +1,4 @@
+// src/app/layout.tsx
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import './globals.css';
@@ -10,8 +11,18 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'eRPH KPM Guest Dashboard',
-  description: 'A neumorphic guest dashboard built with Next.js and Tailwind CSS',
+  title: 'eRPH Online',
+  description: 'Sistem Integrasi Pengajaran',
+  icons: {
+    icon: '/images/jata-kedah.png',
+    apple: '/images/jata-kedah.png',
+  },
+  openGraph: {
+    title: 'eRPH Online',
+    description: 'Sistem Integrasi Pengajaran',
+    siteName: 'eRPH Online',
+    images: ['/images/jata-kedah.png'],
+  },
 };
 
 export interface LayoutProps {
