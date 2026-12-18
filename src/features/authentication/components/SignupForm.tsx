@@ -192,7 +192,6 @@ export function SignupForm({ className = '' }: SignupFormProps) {
           required
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          placeholder="Cikgu Ahmad bin Ali"
           className="neu-input font-normal"
           disabled={isPending}
         />
@@ -214,7 +213,6 @@ export function SignupForm({ className = '' }: SignupFormProps) {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="nama@sekolah.edu.my"
           className="neu-input font-normal"
           disabled={isPending}
         />
@@ -241,19 +239,21 @@ export function SignupForm({ className = '' }: SignupFormProps) {
           disabled={isPending}
         />
 
-        <div className="space-y-1 pt-1" aria-live="polite">
-          <div className="neu-deboss h-2 w-full overflow-hidden rounded-full p-0.5">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ease-out ${strength.barClass}`}
-              style={{ width: `${strength.widthPercent}%` }}
-            />
+        {password.length > 0 ? (
+          <div className="space-y-1 pt-1" aria-live="polite">
+            <div className="neu-deboss h-2 w-full overflow-hidden rounded-full p-0.5">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ease-out ${strength.barClass}`}
+                style={{ width: `${strength.widthPercent}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className={strength.textClass}>
+                Kekuatan kata laluan: {strength.label}
+              </span>
+            </div>
           </div>
-          <div className="flex items-center justify-between text-xs">
-            <span className={strength.textClass}>
-              Kekuatan kata laluan: {strength.label}
-            </span>
-          </div>
-        </div>
+        ) : null}
       </div>
 
       <div className="space-y-1.5">
@@ -272,7 +272,6 @@ export function SignupForm({ className = '' }: SignupFormProps) {
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="Masukkan semula kata laluan"
           className="neu-input font-normal"
           disabled={isPending}
         />

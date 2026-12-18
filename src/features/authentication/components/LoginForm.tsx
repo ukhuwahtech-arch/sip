@@ -85,11 +85,8 @@ export function LoginForm({
     >
       <div className="space-y-1">
         <h1 className="m-0 text-lg font-normal" style={{ color: 'var(--neu-text-primary)' }}>
-          Log Masuk Guru
+          Log Masuk
         </h1>
-        <p className="m-0 text-sm font-normal" style={{ color: 'var(--neu-text-secondary)' }}>
-          Akses workspace eRPH, jadual, kelas, dan senarai murid anda.
-        </p>
       </div>
 
       {errorMessage ? (
