@@ -749,9 +749,11 @@ export function RphBotFieldInput({
           requestAnimationFrame(syncHeight);
         }}
         onBlur={(e) => {
-          const formatted = formatNumberedSubItems(e.target.value);
-          if (formatted !== e.target.value) {
-            onChange?.(formatted);
+          if (field.key === "aktivitiPdpc") {
+            const formatted = formatNumberedSubItems(e.target.value);
+            if (formatted !== e.target.value) {
+              onChange?.(formatted);
+            }
           }
           requestAnimationFrame(syncHeight);
         }}

@@ -141,6 +141,7 @@ export interface RphFormMainContainProps {
   headerColor?: string;
   showErrors?: boolean;
   isGuest?: boolean | undefined;
+  teacherName?: string | null | undefined;
   selectedClassId?: string;
   minggu?: number | string;
   onMingguChange?: (nextMinggu: number) => void;
@@ -177,6 +178,7 @@ export function RphFormMainContain({
   headerColor = "#dcfce7",
   showErrors = true,
   isGuest = false,
+  teacherName,
   selectedClassId,
   minggu,
   onMingguChange,
@@ -238,14 +240,20 @@ export function RphFormMainContain({
     };
   }, [isGuest]);
 
+  const trimmedTeacherName =
+    typeof teacherName === "string" && teacherName.trim().length > 0
+      ? teacherName.trim()
+      : undefined;
+
   const effectiveInitialTopValues = useMemo<Partial<RphTopValues>>(
     () => ({
       tarikh: tarikh ?? initialTopValues?.tarikh ?? todayIso,
       hari: getMalayDayFromDate(tarikh ?? initialTopValues?.tarikh ?? todayIso),
       ...initialTopValues,
+      ...(trimmedTeacherName ? { nama: trimmedTeacherName } : {}),
       kelas: initialTopValues?.kelas ?? "",
     }),
-    [tarikh, initialTopValues, todayIso],
+    [tarikh, initialTopValues, todayIso, trimmedTeacherName],
   );
 
   const effectiveInitialMidValues = useMemo<Partial<RphMidValues>>(
@@ -343,6 +351,12 @@ export function RphFormMainContain({
       setTopFieldRef.current("hari", getMalayDayFromDate(tarikh));
     }
   }, [tarikh, topTable.values.tarikh]);
+
+  useEffect(() => {
+    if (trimmedTeacherName && topTable.values.nama !== trimmedTeacherName) {
+      setTopFieldRef.current("nama", trimmedTeacherName);
+    }
+  }, [trimmedTeacherName, topTable.values.nama]);
 
   const syncMasaAndHinggaFromSlots = useCallback(
     (slots: JadualTimeSlot[], preferredMasa?: string) => {
@@ -470,6 +484,9 @@ export function RphFormMainContain({
     }
     didAutoPullTopRef.current = true;
     void pullTopDataRef.current(effectiveTopFetcher).then(() => {
+      if (trimmedTeacherName) {
+        setTopFieldRef.current("nama", trimmedTeacherName);
+      }
       if (!selectedClassId && !(initialTopValues?.kelas ?? "").trim()) {
         setTopFieldRef.current("kelas", selectedKelasRef.current || "");
         setTopFieldRef.current("subjek", selectedSubjekRef.current || "");
@@ -485,6 +502,7 @@ export function RphFormMainContain({
     currentTarikh,
     selectedClassId,
     initialTopValues?.kelas,
+    trimmedTeacherName,
   ]);
 
   useEffect(() => {
@@ -498,6 +516,9 @@ export function RphFormMainContain({
       const preservedKelas = selectedKelasRef.current;
       const preservedSubjek = selectedSubjekRef.current;
       void pullTopDataRef.current(effectiveTopFetcher).then(() => {
+        if (trimmedTeacherName) {
+          setTopFieldRef.current("nama", trimmedTeacherName);
+        }
         if (preservedKelas) {
           setTopFieldRef.current("kelas", preservedKelas);
         }
@@ -507,7 +528,13 @@ export function RphFormMainContain({
         setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
       });
     }
-  }, [isGuest, activeClassId, effectiveTopFetcher, currentTarikh]);
+  }, [
+    isGuest,
+    activeClassId,
+    effectiveTopFetcher,
+    currentTarikh,
+    trimmedTeacherName,
+  ]);
 
   useEffect(() => {
     if (isGuest) {
@@ -843,11 +870,13 @@ export function RphFormMainContain({
   const renderTopCell = (field: RphTopFieldMeta) => {
     const isAutoFetchedDisabled = lockedTopKeys.has(field.key);
     const rawFieldValue =
-      field.key === "tarikh"
-        ? topTable.values.tarikh || tarikh || todayIso
-        : field.key === "hari"
-          ? topTable.values.hari || currentHari
-          : topTable.values[field.key];
+      field.key === "nama"
+        ? trimmedTeacherName ?? topTable.values.nama
+        : field.key === "tarikh"
+          ? topTable.values.tarikh || tarikh || todayIso
+          : field.key === "hari"
+            ? topTable.values.hari || currentHari
+            : topTable.values[field.key];
     const fieldValue = formatInputValueForField(field, rawFieldValue);
 
     if (field.key === "kelas" && !isGuest && !resolveTopSlot) {
@@ -1176,4 +1205,3 @@ export function RphFormMainContain({
 }
 
 export default RphFormMainContain;
- 

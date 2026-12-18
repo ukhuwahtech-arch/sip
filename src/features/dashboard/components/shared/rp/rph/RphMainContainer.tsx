@@ -136,6 +136,7 @@ export interface RphMainContainerProps {
   headerColor?: string;
   showErrors?: boolean;
   isGuest?: boolean | undefined;
+  teacherName?: string | null | undefined;
   selectedClassId?: string;
   minggu?: number | string;
   onMingguChange?: (nextMinggu: number) => void;
@@ -175,6 +176,7 @@ export function RphMainContainer({
   headerColor = "#dcfce7",
   showErrors = true,
   isGuest = false,
+  teacherName,
   selectedClassId,
   minggu,
   onMingguChange,
@@ -208,6 +210,14 @@ export function RphMainContainer({
   const [isTracingTema, setIsTracingTema] = useState<boolean>(false);
   const [temaTraceError, setTemaTraceError] = useState<string | null>(null);
 
+  const trimmedTeacherName = useMemo(() => {
+    const raw =
+      typeof teacherName === "string" && teacherName.trim().length > 0
+        ? teacherName.trim()
+        : undefined;
+    return raw;
+  }, [teacherName]);
+
   useEffect(() => {
     if (selectedClassId !== undefined) {
       setResolvedClassId(selectedClassId);
@@ -237,9 +247,10 @@ export function RphMainContainer({
       tarikh: tarikh ?? initialTopValues?.tarikh ?? todayIso,
       hari: getMalayDayFromDate(tarikh ?? initialTopValues?.tarikh ?? todayIso),
       ...initialTopValues,
+      ...(trimmedTeacherName ? { nama: trimmedTeacherName } : {}),
       kelas: initialTopValues?.kelas ?? "",
     }),
-    [tarikh, initialTopValues, todayIso],
+    [tarikh, initialTopValues, todayIso, trimmedTeacherName],
   );
 
   const effectiveInitialMidValues = useMemo<Partial<RphMidValues>>(
@@ -337,6 +348,12 @@ export function RphMainContainer({
       setTopFieldRef.current("hari", getMalayDayFromDate(tarikh));
     }
   }, [tarikh, topTable.values.tarikh]);
+
+  useEffect(() => {
+    if (trimmedTeacherName && topTable.values.nama !== trimmedTeacherName) {
+      setTopFieldRef.current("nama", trimmedTeacherName);
+    }
+  }, [trimmedTeacherName, topTable.values.nama]);
 
   const syncMasaAndHinggaFromSlots = useCallback(
     (slots: JadualTimeSlot[], preferredMasa?: string) => {
@@ -462,7 +479,7 @@ export function RphMainContainer({
     }
     onLiveValuesChange({
       ...(minggu !== undefined ? { minggu } : {}),
-      nama: topTable.values.nama,
+      nama: trimmedTeacherName ?? topTable.values.nama,
       subjek: topTable.values.subjek,
       kelas: topTable.values.kelas,
       hari: topTable.values.hari || currentHari,
@@ -482,6 +499,7 @@ export function RphMainContainer({
   }, [
     onLiveValuesChange,
     minggu,
+    trimmedTeacherName,
     topTable.values,
     midTable.values,
     botTable.values,
@@ -496,6 +514,9 @@ export function RphMainContainer({
     }
     didAutoPullTopRef.current = true;
     void pullTopDataRef.current(effectiveTopFetcher).then(() => {
+      if (trimmedTeacherName) {
+        setTopFieldRef.current("nama", trimmedTeacherName);
+      }
       if (!selectedClassId && !(initialTopValues?.kelas ?? "").trim()) {
         setTopFieldRef.current("kelas", selectedKelasRef.current || "");
         setTopFieldRef.current("subjek", selectedSubjekRef.current || "");
@@ -509,6 +530,7 @@ export function RphMainContainer({
     currentTarikh,
     selectedClassId,
     initialTopValues?.kelas,
+    trimmedTeacherName,
   ]);
 
   useEffect(() => {
@@ -522,6 +544,9 @@ export function RphMainContainer({
       const preservedKelas = selectedKelasRef.current;
       const preservedSubjek = selectedSubjekRef.current;
       void pullTopDataRef.current(effectiveTopFetcher).then(() => {
+        if (trimmedTeacherName) {
+          setTopFieldRef.current("nama", trimmedTeacherName);
+        }
         if (preservedKelas) {
           setTopFieldRef.current("kelas", preservedKelas);
         }
@@ -531,7 +556,13 @@ export function RphMainContainer({
         setTopFieldRef.current("hari", getMalayDayFromDate(currentTarikh));
       });
     }
-  }, [isGuest, activeClassId, effectiveTopFetcher, currentTarikh]);
+  }, [
+    isGuest,
+    activeClassId,
+    effectiveTopFetcher,
+    currentTarikh,
+    trimmedTeacherName,
+  ]);
 
   useEffect(() => {
     if (isGuest) {
@@ -598,7 +629,6 @@ export function RphMainContainer({
       }),
     ]).then(([weekItems, fullItems]) => {
       if (rptRequestSeqRef.current !== seq) return;
-      // Keep weekItems strictly for the current-week dropdown; keep fullItems for AI trace.
       setRptItems(weekItems);
       setAllRptItems(fullItems.length > 0 ? fullItems : weekItems);
     });
@@ -623,8 +653,6 @@ export function RphMainContainer({
     if (strictWeekRows.length > 0) {
       return strictWeekRows;
     }
-    // If the current week has no rows in DB yet, fall back to allRptItems only
-    // if strict week returned nothing so the dropdown is not completely dead.
     return allRptItems;
   }, [isGuest, activeWeekNum, rptItems, allRptItems]);
 
@@ -894,6 +922,14 @@ export function RphMainContainer({
     botTable.resetValues();
   }, [topTable, midTable, botTable]);
 
+  const effectiveTopValues = useMemo<RphTopValues>(
+    () => ({
+      ...topTable.values,
+      ...(trimmedTeacherName ? { nama: trimmedTeacherName } : {}),
+    }),
+    [topTable.values, trimmedTeacherName],
+  );
+
   return (
     <div
       data-pulling={isAnyPulling ? "true" : "false"}
@@ -917,11 +953,12 @@ export function RphMainContainer({
         headerColor={headerColor}
         showErrors={showErrors}
         isGuest={isGuest}
+        teacherName={trimmedTeacherName}
         todayIso={todayIso}
         {...(tarikh !== undefined ? { tarikh } : {})}
         currentHari={currentHari}
         autoFetchedTopKeys={AUTO_FETCHED_TOP_KEYS}
-        topValues={topTable.values}
+        topValues={effectiveTopValues}
         topErrors={topTable.errors}
         midValues={midTable.values}
         midErrors={midTable.errors}

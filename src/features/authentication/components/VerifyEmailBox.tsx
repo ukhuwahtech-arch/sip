@@ -3,7 +3,6 @@
 
 import React from 'react';
 import { formatMaskedEmail } from '@/features/authentication/helpers/authenticationMaskEmail';
-import { ResendVerifyButton } from '@/features/authentication/components/ResendVerifyButton';
 
 export interface VerifyEmailBoxProps {
   email?: string | undefined;
@@ -31,8 +30,6 @@ export function VerifyEmailBox({
             : 'Kami telah menghantar pautan pengesahan ke peti masuk emel anda. Selepas disahkan, anda akan dibawa ke Dashboard.'}
         </p>
       </div>
-
-      <ResendVerifyButton email={email} />
 
       <div className="pt-1 text-center">
         <a

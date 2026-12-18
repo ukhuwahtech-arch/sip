@@ -12,6 +12,7 @@ export interface SideNavBarProps {
   activeTab: BotNavTabKey;
   onSelectTab: (tab: BotNavTabKey) => void;
   tabs?: readonly BotNavTabItem[];
+  lockedTabs?: readonly BotNavTabKey[];
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export function SideNavBar({
   activeTab,
   onSelectTab,
   tabs = DEFAULT_BOT_NAV_TABS,
+  lockedTabs = [],
   className = '',
 }: SideNavBarProps) {
   return (
@@ -31,15 +33,17 @@ export function SideNavBar({
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
           const isDisabled = Boolean(tab.disabled);
+          const isLocked = lockedTabs.includes(tab.key);
 
           return (
             <button
               key={tab.key}
+              aria-disabled={isLocked || undefined}
               aria-selected={isActive}
               disabled={isDisabled}
               className={`neu-button w-full justify-start gap-[0.625rem] px-[0.75rem] py-[0.5rem] font-normal ${
                 isActive ? 'neu-button-pressed' : 'neu-button-secondary'
-              }`}
+              } ${isLocked ? 'opacity-75' : ''}`}
               role="tab"
               type="button"
               onClick={() => {

@@ -47,12 +47,28 @@ function mapRowToProfile(
       ? rowRecord.email
       : fallbackEmail;
 
+  const username =
+    typeof rowRecord.username === 'string' ? rowRecord.username : null;
+  const alamatSekolah =
+    typeof rowRecord.alamat_sekolah === 'string' ? rowRecord.alamat_sekolah : null;
+  const avatarUrl =
+    typeof rowRecord.avatar_url === 'string' ? rowRecord.avatar_url : null;
+  const isVerified =
+    typeof rowRecord.is_verified === 'boolean' ? rowRecord.is_verified : null;
+  const verifiedAt =
+    typeof rowRecord.verified_at === 'string' ? rowRecord.verified_at : null;
+
   return {
     id: row.id,
     email: rowEmail,
     fullName: row.full_name ?? null,
-    schoolName: row.school_name ?? null,
+    username,
     role: normalizeUserRole(row.role, fallbackRole),
+    schoolName: row.school_name ?? null,
+    alamatSekolah,
+    avatarUrl,
+    isVerified,
+    verifiedAt,
     subscriptionTier: normalizeTier(
       rowRecord.subscription_tier ?? rowRecord.subscriptionTier
     ),
@@ -122,13 +138,23 @@ export class SupabaseUserRepository implements UserRepository {
     const normalizedRole = normalizeUserRole(input.role, 'teacher');
     const nowIso = new Date().toISOString();
 
-    const payload = {
+    const payload: Record<string, unknown> = {
       id: input.id,
-      full_name: input.fullName,
+      full_name: input.fullName ?? null,
       school_name: input.schoolName ?? null,
       role: normalizedRole,
       updated_at: nowIso,
     };
+
+    if (input.username !== undefined) {
+      payload.username = input.username;
+    }
+    if (input.alamatSekolah !== undefined) {
+      payload.alamat_sekolah = input.alamatSekolah;
+    }
+    if (input.avatarUrl !== undefined) {
+      payload.avatar_url = input.avatarUrl;
+    }
 
     const { data, error } = await supabase
       .from('profiles')
@@ -147,7 +173,13 @@ export class SupabaseUserRepository implements UserRepository {
 
   async updateTeacherProfile(
     userId: string,
-    patch: { fullName?: string; schoolName?: string | null }
+    patch: {
+      fullName?: string | null | undefined;
+      username?: string | null | undefined;
+      schoolName?: string | null | undefined;
+      alamatSekolah?: string | null | undefined;
+      avatarUrl?: string | null | undefined;
+    }
   ): Promise<UserProfileDTO> {
     const supabase = createServerSupabaseClient();
     const nowIso = new Date().toISOString();
@@ -158,8 +190,17 @@ export class SupabaseUserRepository implements UserRepository {
     if (patch.fullName !== undefined) {
       updatePayload.full_name = patch.fullName;
     }
+    if (patch.username !== undefined) {
+      updatePayload.username = patch.username;
+    }
     if (patch.schoolName !== undefined) {
       updatePayload.school_name = patch.schoolName;
+    }
+    if (patch.alamatSekolah !== undefined) {
+      updatePayload.alamat_sekolah = patch.alamatSekolah;
+    }
+    if (patch.avatarUrl !== undefined) {
+      updatePayload.avatar_url = patch.avatarUrl;
     }
 
     const { data, error } = await supabase

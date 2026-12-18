@@ -41,6 +41,7 @@ export interface RpMainContainerProps {
   category?: RpCategoryKey | undefined;
   onCategoryChange?: ((category: RpCategoryKey) => void) | undefined;
   isGuest?: boolean | undefined;
+  teacherName?: RphFormProps['teacherName'];
   minggu?: RphFormProps['minggu'];
   data?: RphFormProps['data'];
   pdfOptions?: RphFormProps['pdfOptions'];
@@ -131,6 +132,7 @@ export function RpMainContainer({
   category,
   onCategoryChange,
   isGuest = false,
+  teacherName,
   minggu,
   data,
   pdfOptions,
@@ -193,6 +195,7 @@ export function RpMainContainer({
               ...(minggu !== undefined ? { minggu } : {}),
               ...(data !== undefined ? { data } : {}),
               ...(pdfOptions !== undefined ? { pdfOptions } : {}),
+              ...(teacherName !== undefined ? { teacherName } : {}),
               ...(onDelete !== undefined ? { onDelete } : {}),
               ...(deleteDisabled !== undefined ? { deleteDisabled } : {}),
               ...(downloadDisabled !== undefined ? { downloadDisabled } : {}),

@@ -195,8 +195,9 @@ export async function signupWithEmailAction(
       };
     }
 
+    const normalizedEmail = parsed.data.email.toLowerCase();
     const rate = checkRateLimit(
-      `signup:${parsed.data.email.toLowerCase()}`,
+      `signup:${normalizedEmail}`,
       5,
       15 * 60 * 1000
     );
@@ -211,7 +212,7 @@ export async function signupWithEmailAction(
 
     const supabase = createServerSupabaseClient();
     const { data, error } = await supabase.auth.signUp({
-      email: parsed.data.email,
+      email: normalizedEmail,
       password: parsed.data.password,
       options: {
         emailRedirectTo,
@@ -224,13 +225,44 @@ export async function signupWithEmailAction(
     });
 
     if (error) {
+      const lowerMessage = error.message.toLowerCase();
+      if (lowerMessage.includes('already registered') || lowerMessage.includes('exists')) {
+        return {
+          ok: false,
+          error: {
+            code: 'EMAIL_ALREADY_EXISTS',
+            message:
+              'Emel ini sudah digunakan untuk pendaftaran. Sila log masuk atau hantar semula emel pengesahan jika belum disahkan.',
+            status: 409,
+          },
+        };
+      }
       throw error;
+    }
+
+    // Supabase returns a user with empty identities when an account already exists
+    // (commonly unverified when email enumeration protection is enabled).
+    const isExistingAccount =
+      Boolean(data.user) &&
+      Array.isArray(data.user?.identities) &&
+      data.user.identities.length === 0;
+
+    if (isExistingAccount) {
+      return {
+        ok: false,
+        error: {
+          code: 'EMAIL_UNVERIFIED',
+          message:
+            'Emel ini sudah digunakan untuk pendaftaran tetapi belum disahkan. Gunakan pilihan hantar semula emel pengesahan.',
+          status: 409,
+        },
+      };
     }
 
     if (data.user && data.session) {
       await supabaseUserRepository.upsertUserProfile({
         id: data.user.id,
-        email: parsed.data.email,
+        email: normalizedEmail,
         fullName: parsed.data.fullName,
         schoolName: parsed.data.schoolName ?? null,
         role: assignedRole,
@@ -242,11 +274,11 @@ export async function signupWithEmailAction(
     return {
       ok: true,
       redirectTo: requiresEmailVerification
-        ? `/verify-email?email=${encodeURIComponent(parsed.data.email)}`
+        ? `/verify-email?email=${encodeURIComponent(normalizedEmail)}`
         : '/dashboard',
       data: {
         requiresEmailVerification,
-        email: parsed.data.email,
+        email: normalizedEmail,
         role: assignedRole,
       },
     };

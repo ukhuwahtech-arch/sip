@@ -3,7 +3,7 @@
 
 import type { ReactNode } from 'react';
 
-export type BotNavTabKey = 'home' | 'jadual' | 'kelas' | 'murid';
+export type BotNavTabKey = 'home' | 'jadual' | 'kelas' | 'murid' | 'profil';
 
 export interface BotNavTabItem {
   key: BotNavTabKey;
@@ -24,6 +24,7 @@ export const DEFAULT_BOT_NAV_TABS: readonly BotNavTabItem[] = [
   { key: 'jadual', label: 'Jadual' },
   { key: 'kelas', label: 'Kelas' },
   { key: 'murid', label: 'Murid' },
+  { key: 'profil', label: 'Profil' },
 ];
 
 export function renderBotNavIcon(tab: BotNavTabKey, isActive: boolean): ReactNode {
@@ -97,6 +98,22 @@ export function renderBotNavIcon(tab: BotNavTabKey, isActive: boolean): ReactNod
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       );
+    case 'profil':
+      return (
+        <svg
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={strokeWidth}
+          viewBox="0 0 24 24"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20a8 8 0 0 1 16 0" />
+        </svg>
+      );
   }
 }
 
@@ -113,7 +130,7 @@ export function BotNavBar({
       className={`uni-font-scope pointer-events-none sticky bottom-[0.5rem] z-30 w-full px-[0.75rem] pb-[0.25rem] font-normal lg:hidden ${className}`.trim()}
     >
       <div
-        className="neu-flat neu-emboss pointer-events-auto mx-auto grid w-full max-w-2xl grid-cols-4 items-center justify-items-center gap-[0.375rem] rounded-full p-[0.375rem]"
+        className="neu-flat neu-emboss pointer-events-auto mx-auto grid w-full max-w-2xl grid-cols-5 items-center justify-items-center gap-[0.375rem] rounded-full p-[0.375rem]"
         role="tablist"
         aria-label="Tab Workspace"
       >

@@ -143,6 +143,49 @@ export function parseMasaAndHingga(row: {
   return { masa, hingga };
 }
 
+export async function fetchTeacherFullNameFromSupabase(): Promise<string> {
+  const supabase = getSupabaseBrowserClient();
+  const { data: authData, error: authError } = await supabase.auth.getUser();
+  if (authError || !authData.user) {
+    return "";
+  }
+
+  const user = authData.user;
+  const metadataName =
+    toText(user.user_metadata?.full_name).trim() ||
+    toText(user.user_metadata?.name).trim();
+
+  const { data: byId, error: byIdError } = await supabase
+    .from("profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!byIdError && byId) {
+    const profileName = toText((byId as Record<string, unknown>).full_name).trim();
+    if (profileName) {
+      return profileName;
+    }
+  }
+
+  const { data: byUserId, error: byUserIdError } = await supabase
+    .from("profiles")
+    .select("full_name")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!byUserIdError && byUserId) {
+    const profileName = toText(
+      (byUserId as Record<string, unknown>).full_name,
+    ).trim();
+    if (profileName) {
+      return profileName;
+    }
+  }
+
+  return metadataName;
+}
+
 export async function fetchClassStudentCount(
   classId: string | undefined,
 ): Promise<number | null> {

@@ -114,6 +114,7 @@ export interface RphFormTableViewProps {
   headerColor: string;
   showErrors: boolean;
   isGuest?: boolean;
+  teacherName?: string | null | undefined;
   todayIso: string;
   tarikh?: string;
   currentHari: string;
@@ -152,6 +153,7 @@ export function RphFormTableView({
   headerColor,
   showErrors,
   isGuest = false,
+  teacherName,
   todayIso,
   tarikh,
   currentHari,
@@ -199,15 +201,21 @@ export function RphFormTableView({
   const refleksiField = RPH_BOT_FIELDS[2]!;
 
   const headerCellStyle = buildRphHeaderCellStyle(headerColor);
+  const trimmedTeacherName =
+    typeof teacherName === "string" && teacherName.trim().length > 0
+      ? teacherName.trim()
+      : undefined;
 
   const renderTopCell = (field: RphTopFieldMeta) => {
     const isAutoFetchedDisabled = autoFetchedTopKeys.has(field.key);
     const rawFieldValue =
-      field.key === "tarikh"
-        ? topValues.tarikh || tarikh || todayIso
-        : field.key === "hari"
-          ? topValues.hari || currentHari
-          : topValues[field.key];
+      field.key === "nama"
+        ? trimmedTeacherName ?? topValues.nama
+        : field.key === "tarikh"
+          ? topValues.tarikh || tarikh || todayIso
+          : field.key === "hari"
+            ? topValues.hari || currentHari
+            : topValues[field.key];
     const fieldValue = formatInputValueForField(field, rawFieldValue);
     const cellInnerClass = `${RPH_TABLE_CLASSES.valueInner} ${CONSTRAINED_INPUT_WRAPPER_CLASS}`;
 

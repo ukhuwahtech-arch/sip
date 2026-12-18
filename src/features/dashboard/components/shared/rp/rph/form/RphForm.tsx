@@ -19,6 +19,7 @@ export interface RphFormProps {
   minggu?: number | string | undefined;
   data?: RphDocxData | undefined;
   pdfOptions?: RphPdfOptions | undefined;
+  teacherName?: string | null | undefined;
   selectedClassId?: string | undefined;
   midTableName?: string | undefined;
   topFetcher?: RphMainContainerProps["topFetcher"];
@@ -35,6 +36,7 @@ export function RphForm({
   minggu,
   data,
   pdfOptions,
+  teacherName,
   selectedClassId,
   topFetcher,
   midFetcher,
@@ -89,6 +91,18 @@ export function RphForm({
     [],
   );
 
+  const resolvedTeacherName = useMemo(() => {
+    const fromProp =
+      typeof teacherName === "string" && teacherName.trim().length > 0
+        ? teacherName.trim()
+        : undefined;
+    const fromData =
+      typeof data?.nama === "string" && data.nama.trim().length > 0
+        ? data.nama.trim()
+        : undefined;
+    return fromProp ?? fromData;
+  }, [teacherName, data?.nama]);
+
   const getLatestExportData = useCallback((): RphExtendedExportData => {
     const externalLatest = pdfOptions?.getLatestData?.();
     const resolvedMinggu = resolveRphMinggu(
@@ -105,6 +119,7 @@ export function RphForm({
       ...(pdfOptions?.data ?? {}),
       ...liveFormSnapshotRef.current,
       ...(externalLatest ?? {}),
+      ...(resolvedTeacherName ? { nama: resolvedTeacherName } : {}),
       minggu: resolvedMinggu,
       tarikh:
         liveFormSnapshotRef.current.tarikh ??
@@ -112,10 +127,11 @@ export function RphForm({
         activeTarikhRef.current,
       headerColor: headerColorRef.current,
     };
-  }, [data, pdfOptions]);
+  }, [data, pdfOptions, resolvedTeacherName]);
 
   const syncedData: RphDocxData = {
     ...data,
+    ...(resolvedTeacherName ? { nama: resolvedTeacherName } : {}),
     tarikh: activeTarikh,
     minggu: activeMinggu,
   };
@@ -151,6 +167,7 @@ export function RphForm({
         onTarikhChange={setSelectedTarikh}
         onLiveValuesChange={handleLiveValuesChange}
         isGuest={isGuestMode}
+        teacherName={resolvedTeacherName}
         autoPullTopOnMount={!isGuestMode}
         autoPullMidOnMount={false}
         {...(selectedClassId !== undefined ? { selectedClassId } : {})}

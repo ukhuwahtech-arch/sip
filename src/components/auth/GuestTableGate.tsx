@@ -1,9 +1,11 @@
+// src/components/auth/GuestTableGate.tsx
 'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { GUEST_LOCK_MESSAGE } from './guestLock';
 
-export const GUEST_LOCK_MESSAGE = 'Anda perlukan akaun untuk akses ini';
+export { GUEST_LOCK_MESSAGE };
 
 export interface GuestTableGateProps {
   isGuest: boolean;

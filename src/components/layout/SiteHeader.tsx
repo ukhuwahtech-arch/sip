@@ -10,6 +10,7 @@ export interface SiteHeaderProps {
   title?: string;
   subtitle?: string;
   userName?: string | null;
+  userAvatarUrl?: string | null;
   activeTab?: BotNavTabKey;
   onSelectTab?: (tab: BotNavTabKey) => void;
   navTabs?: readonly BotNavTabItem[];
@@ -29,6 +30,7 @@ const DEFAULT_HEADER_LABEL = 'SISTEM INTEGRASI PENGAJARAN';
 export function SiteHeader({
   subtitle = DEFAULT_HEADER_LABEL,
   userName = null,
+  userAvatarUrl = null,
   isAuthenticated = false,
   loginHref = '/login',
   onOpenSettings,
@@ -42,7 +44,12 @@ export function SiteHeader({
     pathname === '/dashboard' || pathname.startsWith('/dashboard/');
 
   const [dashboardMenuOpen, setDashboardMenuOpen] = useState(false);
+  const [avatarLoadFailed, setAvatarLoadFailed] = useState(false);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setAvatarLoadFailed(false);
+  }, [userAvatarUrl]);
 
   useEffect(() => {
     if (!dashboardMenuOpen) {
@@ -66,6 +73,10 @@ export function SiteHeader({
 
   const resolvedDashboardLabel =
     userName && userName.trim().length > 0 ? userName.trim() : 'Username';
+
+  const trimmedAvatarUrl = userAvatarUrl?.trim() || '';
+  const showCustomAvatar =
+    isDashboardRoute && trimmedAvatarUrl.length > 0 && !avatarLoadFailed;
 
   const displayLabel = isDashboardRoute
     ? resolvedDashboardLabel
@@ -106,11 +117,20 @@ export function SiteHeader({
         <div className="flex min-w-0 items-center gap-3">
           {isDashboardRoute ? (
             <img
-              src={CIRCLE_USER_ICON_SRC}
+              src={showCustomAvatar ? trimmedAvatarUrl : CIRCLE_USER_ICON_SRC}
               alt={resolvedDashboardLabel}
               width={40}
               height={40}
-              className="h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10"
+              onError={() => {
+                if (showCustomAvatar) {
+                  setAvatarLoadFailed(true);
+                }
+              }}
+              className={
+                showCustomAvatar
+                  ? 'h-11 w-11 shrink-0 rounded-full border border-slate-200 object-cover sm:h-10 sm:w-10'
+                  : 'h-11 w-11 shrink-0 object-contain sm:h-10 sm:w-10'
+              }
             />
           ) : (
             <Link

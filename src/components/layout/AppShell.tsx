@@ -20,6 +20,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { JadualMainContainer } from '@/features/dashboard/components/shared/jadual/JadualMainContainer';
 import { KelasMainContainer } from '@/features/dashboard/components/shared/kelas/KelasMainContainer';
 import { MuridMainContainer } from '@/features/dashboard/components/shared/murid/MuridMainContainer';
+import { ProfilMainContainer } from '@/features/dashboard/components/shared/profil/ProfilMainContainer';
 import { RpMainContainer } from '@/features/dashboard/components/shared/rp/RpMainContainer';
 import { signOutAction } from '@/features/authentication/actions/authenticationSessionActions';
 
@@ -33,6 +34,7 @@ export interface AppShellProps {
   pageSubtitle?: string;
   userName?: string | null;
   userEmail?: string | null;
+  userAvatarUrl?: string | null;
   isAuthenticated?: boolean;
   roleLabel?: string;
   isSigningOut?: boolean;
@@ -53,6 +55,8 @@ function renderActiveMainContainer(activeTab: BotNavTabKey): ReactNode {
       return <KelasMainContainer />;
     case 'murid':
       return <MuridMainContainer />;
+    case 'profil':
+      return <ProfilMainContainer profile={null} />;
   }
 }
 
@@ -66,6 +70,7 @@ export function AppShell({
   pageSubtitle,
   userName = null,
   userEmail = null,
+  userAvatarUrl = null,
   isAuthenticated: controlledIsAuthenticated,
   roleLabel = 'Tetamu',
   isSigningOut: controlledIsSigningOut = false,
@@ -163,6 +168,10 @@ export function AppShell({
       return;
     }
 
+    if (action === 'profile') {
+      handleTabSelect('profil');
+    }
+
     handleCloseSettings();
   };
 
@@ -182,6 +191,7 @@ export function AppShell({
           {...(pageTitle !== undefined ? { title: pageTitle } : {})}
           {...(pageSubtitle !== undefined ? { subtitle: pageSubtitle } : {})}
           userName={userName}
+          userAvatarUrl={userAvatarUrl}
           isAuthenticated={resolvedAuthenticated}
           isSigningOut={isSigningOut}
           onOpenSettings={handleToggleSettings}
